@@ -6,1049 +6,1797 @@
 
 <head>
 
-  <meta charset="UTF-8">
+<meta charset="UTF-8">
 
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <meta name="theme-color" content="#090b09">
+<meta name="theme-color" content="#090b09">
 
-  <meta name="description" content="VIGORX Fitness — suplementos, acessórios e equipamentos para acompanhar sua evolução.">
+<meta name="description" content="VIGORX Fitness — Sua força. Sua evolução.">
 
-  <title>VIGORX Fitness | Sua força. Sua evolução.</title>
+<title>VIGORX Fitness | Sua força. Sua evolução.</title>
 
-  <style>
+<style>
 
-    :root {
+:root {
 
-      --bg: #090b09;
+  --bg:#090b09;
 
-      --surface: #141814;
+  --surface:#141814;
 
-      --surface2: #1c221c;
+  --surface2:#1c221c;
 
-      --green: #c6ff35;
+  --green:#c6ff35;
 
-      --white: #f5f7f2;
+  --white:#f5f7f2;
 
-      --muted: #a0a69b;
+  --muted:#a0a69b;
 
-      --border: #2b3329;
+  --border:#2b3329;
 
-    }
+}
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+* {
 
-    body {
+  box-sizing:border-box;
 
-      background: var(--bg);
+  margin:0;
 
-      color: var(--white);
+  padding:0;
 
-      font-family: Arial, Helvetica, sans-serif;
+}
 
-      line-height: 1.5;
+html { scroll-behavior:smooth; }
 
-    }
+body {
 
-    button, input { font: inherit; }
+  background:var(--bg);
 
-    button { cursor: pointer; }
+  color:var(--white);
 
-    header {
+  font-family:Arial,Helvetica,sans-serif;
 
-      background: rgba(9,11,9,.97);
+  line-height:1.5;
 
-      border-bottom: 1px solid var(--border);
+}
 
-      position: sticky;
+body.locked { overflow:hidden; }
 
-      top: 0;
+button,input { font:inherit; }
 
-      z-index: 10;
+button { cursor:pointer; }
 
-    }
+/* ABERTURA ANIMADA */
 
-    .topbar {
+.splash {
 
-      max-width: 1200px;
+  position:fixed;
 
-      margin: auto;
+  inset:0;
 
-      padding: 17px 22px;
+  z-index:1000;
 
-      display: flex;
+  background:#070907;
 
-      align-items: center;
+  display:flex;
 
-      justify-content: space-between;
+  align-items:center;
 
-      gap: 15px;
+  justify-content:center;
 
-    }
+  flex-direction:column;
 
-    .logo {
+  transition:opacity .7s ease, visibility .7s ease;
 
-      color: var(--green);
+}
 
-      font-size: 27px;
+.splash.hide {
 
-      font-weight: 900;
+  opacity:0;
 
-      letter-spacing: 3px;
+  visibility:hidden;
 
-    }
+  pointer-events:none;
 
-    .logo span { color: white; }
+}
 
-    .cart-button {
+.splash-content {
 
-      background: var(--green);
+  text-align:center;
 
-      color: #10140a;
+  animation:splashEntrance 1.2s cubic-bezier(.2,.8,.2,1) both;
 
-      border: 0;
+}
 
-      border-radius: 8px;
+.splash-logo {
 
-      padding: 10px 15px;
+  font-size:clamp(58px,15vw,100px);
 
-      font-weight: 800;
+  font-weight:1000;
 
-    }
+  letter-spacing:8px;
 
-    .hero {
+  color:var(--green);
 
-      max-width: 1200px;
+  text-shadow:0 0 15px #c6ff3566, 0 0 45px #c6ff3544;
 
-      margin: auto;
+  animation:logoPulse 1.8s ease-in-out infinite;
 
-      padding: 75px 22px 65px;
+}
 
-      min-height: 390px;
+.splash-logo span { color:white; }
 
-      display: flex;
+.splash-line {
 
-      align-items: center;
+  height:3px;
 
-      background:
+  width:0;
 
-        radial-gradient(ellipse at 85% 40%, rgba(198,255,53,.16), transparent 40%);
+  background:var(--green);
 
-    }
+  margin:12px auto;
 
-    .hero-content { max-width: 650px; }
+  box-shadow:0 0 15px var(--green);
 
-    .eyebrow {
+  animation:lineGrow 1.2s .4s ease forwards;
 
-      color: var(--green);
+}
 
-      font-size: 12px;
+.splash-slogan {
 
-      font-weight: bold;
+  color:white;
 
-      letter-spacing: 3px;
+  font-size:12px;
 
-      text-transform: uppercase;
+  letter-spacing:4px;
 
-    }
+  opacity:0;
 
-    h1 {
+  animation:fadeUp .8s .7s forwards;
 
-      font-size: clamp(42px, 8vw, 76px);
+}
 
-      line-height: 1.02;
+.splash-loading {
 
-      margin: 18px 0;
+  position:absolute;
 
-      font-weight: 900;
+  bottom:13%;
 
-      letter-spacing: -2px;
+  color:var(--muted);
 
-    }
+  font-size:10px;
 
-    h1 span { color: var(--green); }
+  letter-spacing:3px;
 
-    .hero p {
+  animation:loadingPulse 1s infinite alternate;
 
-      color: var(--muted);
+}
 
-      font-size: 17px;
+@keyframes splashEntrance {
 
-      max-width: 490px;
+  from { opacity:0; transform:scale(.75) translateY(25px); }
 
-      margin-bottom: 27px;
+  to { opacity:1; transform:scale(1) translateY(0); }
 
-    }
+}
 
-    .primary-button {
+@keyframes logoPulse {
 
-      display: inline-block;
+  0%,100% { text-shadow:0 0 15px #c6ff3566,0 0 35px #c6ff3533; }
 
-      background: var(--green);
+  50% { text-shadow:0 0 25px #c6ff35,0 0 65px #c6ff3588; }
 
-      color: #10140a;
+}
 
-      border: 0;
+@keyframes lineGrow {
 
-      border-radius: 7px;
+  to { width:100%; }
 
-      padding: 14px 22px;
+}
 
-      font-weight: 900;
+@keyframes fadeUp {
 
-      text-decoration: none;
+  to { opacity:1; transform:translateY(0); }
 
-    }
+}
 
-    .benefits {
+@keyframes loadingPulse {
 
-      border-top: 1px solid var(--border);
+  from { opacity:.35; }
 
-      border-bottom: 1px solid var(--border);
+  to { opacity:1; }
 
-      display: grid;
+}
 
-      grid-template-columns: repeat(3, 1fr);
+/* CABEÇALHO */
 
-      max-width: 1200px;
+header {
 
-      margin: auto;
+  background:rgba(9,11,9,.98);
 
-      padding: 19px 12px;
+  border-bottom:1px solid var(--border);
 
-      text-align: center;
+  position:sticky;
 
-      color: var(--muted);
+  top:0;
 
-      font-size: 13px;
+  z-index:20;
 
-      gap: 10px;
+}
 
-    }
+.topbar {
 
-    .benefits strong { color: var(--green); display: block; }
+  max-width:1200px;
 
-    main {
+  margin:auto;
 
-      max-width: 1200px;
+  padding:13px 22px;
 
-      margin: auto;
+  display:flex;
 
-      padding: 48px 22px;
+  align-items:center;
 
-    }
+  justify-content:space-between;
 
-    .section-heading {
+  gap:15px;
 
-      display: flex;
+}
 
-      align-items: end;
+.brand {
 
-      justify-content: space-between;
+  display:flex;
 
-      gap: 15px;
+  flex-direction:column;
 
-      margin-bottom: 22px;
+  gap:1px;
 
-    }
+}
 
-    h2 { font-size: 28px; }
+.brand-name {
 
-    .section-heading p { color: var(--muted); font-size: 14px; }
+  color:var(--green);
 
-    .categories {
+  font-size:27px;
 
-      display: flex;
+  font-weight:900;
 
-      flex-wrap: wrap;
+  letter-spacing:3px;
 
-      gap: 9px;
+}
 
-      margin-bottom: 28px;
+.brand-tagline {
 
-    }
+  color:var(--white);
 
-    .category {
+  font-size:10px;
 
-      background: var(--surface);
+  letter-spacing:1.5px;
 
-      border: 1px solid var(--border);
+  font-weight:bold;
 
-      color: var(--white);
+}
 
-      border-radius: 30px;
+.header-actions {
 
-      padding: 9px 15px;
+  display:flex;
 
-      font-size: 13px;
+  align-items:center;
 
-    }
+  gap:10px;
 
-    .category.active {
+}
 
-      background: var(--green);
+.menu-toggle {
 
-      color: #10140a;
+  background:transparent;
 
-      border-color: var(--green);
+  color:var(--green);
 
-      font-weight: bold;
+  border:1px solid var(--border);
 
-    }
+  border-radius:8px;
 
-    .products {
+  width:44px;
 
-      display: grid;
+  height:42px;
 
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+  font-size:25px;
 
-      gap: 16px;
+}
 
-    }
+.cart-button {
 
-    .product {
+  background:var(--green);
 
-      background: var(--surface);
+  color:#10140a;
 
-      border: 1px solid var(--border);
+  border:0;
 
-      border-radius: 12px;
+  border-radius:8px;
 
-      overflow: hidden;
+  padding:10px 13px;
 
-      transition: transform .2s, border-color .2s;
+  font-weight:800;
 
-    }
+}
 
-    .product:hover {
+.menu-links {
 
-      transform: translateY(-3px);
+  display:none;
 
-      border-color: var(--green);
+  position:absolute;
 
-    }
+  top:100%;
 
-    .product-visual {
+  right:12px;
 
-      min-height: 145px;
+  width:230px;
 
-      display: grid;
+  background:#141814;
 
-      place-items: center;
+  border:1px solid #39432e;
 
-      background: linear-gradient(145deg, #20291d, #101410);
+  border-radius:10px;
 
-      font-size: 49px;
+  padding:9px;
 
-    }
+  box-shadow:0 12px 30px #0009;
 
-    .product-info { padding: 15px; }
+}
 
-    .product-info small { color: var(--green); font-size: 11px; }
+.menu-links.open {
 
-    .product-info h3 { font-size: 15px; min-height: 44px; margin: 5px 0; }
+  display:flex;
 
-    .price { font-size: 19px; font-weight: 900; margin: 10px 0; }
+  flex-direction:column;
 
-    .add-button {
+}
 
-      width: 100%;
+.menu-links a,
 
-      border: 1px solid var(--green);
+.menu-links button {
 
-      color: var(--green);
+  display:block;
 
-      background: transparent;
+  width:100%;
 
-      border-radius: 7px;
+  text-align:left;
 
-      padding: 10px;
+  color:white;
 
-      font-weight: bold;
+  background:transparent;
 
-    }
+  border:0;
 
-    .add-button:hover {
+  padding:13px;
 
-      background: var(--green);
+  text-decoration:none;
 
-      color: #10140a;
+  border-radius:6px;
 
-    }
+  font-size:14px;
 
-    .kits {
+}
 
-      display: grid;
+.menu-links a:hover,
 
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+.menu-links button:hover {
 
-      gap: 15px;
+  background:#26321b;
 
-    }
+  color:var(--green);
 
-    .kit {
+}
 
-      background: var(--surface);
+/* BANNER */
 
-      border: 1px solid var(--border);
+.hero {
 
-      border-radius: 12px;
+  max-width:1200px;
 
-      padding: 20px;
+  margin:auto;
 
-    }
+  padding:75px 22px 65px;
 
-    .kit-icon { font-size: 30px; }
+  min-height:390px;
 
-    .kit h3 { margin: 10px 0 5px; }
+  display:flex;
 
-    .kit p { color: var(--muted); font-size: 13px; min-height: 42px; }
+  align-items:center;
 
-    .kit .price { color: var(--green); }
+  background:radial-gradient(
 
-    .kit .add-button { margin-top: 8px; }
+    ellipse at 85% 40%,
 
-    .notice {
+    rgba(198,255,53,.16),
 
-      margin-top: 28px;
+    transparent 40%
 
-      background: #151c10;
+  );
 
-      border: 1px solid #394b20;
+}
 
-      color: #d9e7c4;
+.hero-content { max-width:650px; }
 
-      border-radius: 10px;
+.eyebrow {
 
-      padding: 17px;
+  color:var(--green);
 
-      font-size: 13px;
+  font-size:12px;
 
-    }
+  font-weight:bold;
 
-    footer {
+  letter-spacing:3px;
 
-      border-top: 1px solid var(--border);
+  text-transform:uppercase;
 
-      padding: 30px 22px;
+}
 
-      text-align: center;
+h1 {
 
-      color: var(--muted);
+  font-size:clamp(42px,8vw,76px);
 
-      font-size: 13px;
+  line-height:1.02;
 
-    }
+  margin:18px 0;
 
-    footer strong { color: var(--green); }
+  font-weight:900;
 
-    .cart-panel {
+  letter-spacing:-2px;
 
-      position: fixed;
+}
 
-      inset: 0;
+h1 span { color:var(--green); }
 
-      z-index: 30;
+.hero p {
 
-      background: rgba(0,0,0,.7);
+  color:var(--muted);
 
-      display: none;
+  font-size:17px;
 
-      justify-content: flex-end;
+  max-width:490px;
 
-    }
+  margin-bottom:27px;
 
-    .cart-panel.open { display: flex; }
+}
 
-    .cart-content {
+.primary-button {
 
-      background: var(--surface);
+  display:inline-block;
 
-      width: min(420px, 100%);
+  background:var(--green);
 
-      height: 100%;
+  color:#10140a;
 
-      padding: 22px;
+  border:0;
 
-      overflow-y: auto;
+  border-radius:7px;
 
-      border-left: 1px solid var(--border);
+  padding:14px 22px;
 
-    }
+  font-weight:900;
 
-    .cart-header {
+  text-decoration:none;
 
-      display: flex;
+}
 
-      justify-content: space-between;
+.benefits {
 
-      align-items: center;
+  border-top:1px solid var(--border);
 
-      margin-bottom: 22px;
+  border-bottom:1px solid var(--border);
 
-    }
+  display:grid;
 
-    .close-button {
+  grid-template-columns:repeat(3,1fr);
 
-      background: transparent;
+  max-width:1200px;
 
-      border: 0;
+  margin:auto;
 
-      color: white;
+  padding:19px 12px;
 
-      font-size: 25px;
+  text-align:center;
 
-    }
+  color:var(--muted);
 
-    .cart-item {
+  font-size:13px;
 
-      display: flex;
+  gap:10px;
 
-      justify-content: space-between;
+}
 
-      gap: 12px;
+.benefits strong {
 
-      padding: 13px 0;
+  color:var(--green);
 
-      border-bottom: 1px solid var(--border);
+  display:block;
 
-      font-size: 14px;
+}
 
-    }
+/* PRODUTOS */
 
-    .cart-item button {
+main {
 
-      background: transparent;
+  max-width:1200px;
 
-      color: #ff7777;
+  margin:auto;
 
-      border: 0;
+  padding:48px 22px;
 
-      font-size: 12px;
+}
 
-    }
+.section-heading {
 
-    .cart-total {
+  display:flex;
 
-      display: flex;
+  align-items:end;
 
-      justify-content: space-between;
+  justify-content:space-between;
 
-      margin: 24px 0;
+  gap:15px;
 
-      font-size: 19px;
+  margin-bottom:22px;
 
-      font-weight: bold;
+}
 
-    }
+h2 { font-size:28px; }
 
-    .empty-cart { color: var(--muted); padding: 20px 0; }
+.section-heading p {
 
-    .checkout-button {
+  color:var(--muted);
 
-      width: 100%;
+  font-size:14px;
 
-      background: var(--green);
+}
 
-      border: 0;
+.categories {
 
-      border-radius: 8px;
+  display:flex;
 
-      padding: 14px;
+  flex-wrap:wrap;
 
-      font-weight: 900;
+  gap:9px;
 
-      color: #10140a;
+  margin-bottom:28px;
 
-    }
+}
 
-    .checkout-note {
+.category {
 
-      color: var(--muted);
+  background:var(--surface);
 
-      font-size: 12px;
+  border:1px solid var(--border);
 
-      margin-top: 12px;
+  color:var(--white);
 
-    }
+  border-radius:30px;
 
-    @media (max-width: 850px) {
+  padding:9px 15px;
 
-      .products { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  font-size:13px;
 
-      .kits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 
-    }
+.category.active {
 
-    @media (max-width: 520px) {
+  background:var(--green);
 
-      .hero { padding-top: 55px; min-height: 350px; }
+  color:#10140a;
 
-      .benefits { font-size: 11px; }
+  border-color:var(--green);
 
-      .kits { grid-template-columns: 1fr; }
+  font-weight:bold;
 
-      h2 { font-size: 24px; }
+}
 
-      .section-heading { align-items: start; flex-direction: column; }
+.products {
 
-      .product-visual { min-height: 120px; }
+  display:grid;
 
-    }
+  grid-template-columns:repeat(4,minmax(0,1fr));
 
-  </style>
+  gap:16px;
+
+}
+
+.product {
+
+  background:var(--surface);
+
+  border:1px solid var(--border);
+
+  border-radius:12px;
+
+  overflow:hidden;
+
+  transition:transform .2s,border-color .2s;
+
+}
+
+.product:hover {
+
+  transform:translateY(-3px);
+
+  border-color:var(--green);
+
+}
+
+.product-visual {
+
+  min-height:145px;
+
+  display:grid;
+
+  place-items:center;
+
+  background:linear-gradient(145deg,#20291d,#101410);
+
+  font-size:49px;
+
+}
+
+.product-info { padding:15px; }
+
+.product-info small {
+
+  color:var(--green);
+
+  font-size:11px;
+
+}
+
+.product-info h3 {
+
+  font-size:15px;
+
+  min-height:44px;
+
+  margin:5px 0;
+
+}
+
+.price {
+
+  font-size:19px;
+
+  font-weight:900;
+
+  margin:10px 0;
+
+}
+
+.add-button {
+
+  width:100%;
+
+  border:1px solid var(--green);
+
+  color:var(--green);
+
+  background:transparent;
+
+  border-radius:7px;
+
+  padding:10px;
+
+  font-weight:bold;
+
+}
+
+.add-button:hover {
+
+  background:var(--green);
+
+  color:#10140a;
+
+}
+
+/* KITS */
+
+.kits {
+
+  display:grid;
+
+  grid-template-columns:repeat(3,minmax(0,1fr));
+
+  gap:15px;
+
+}
+
+.kit {
+
+  background:var(--surface);
+
+  border:1px solid var(--border);
+
+  border-radius:12px;
+
+  padding:20px;
+
+}
+
+.kit-icon { font-size:30px; }
+
+.kit h3 { margin:10px 0 5px; }
+
+.kit p {
+
+  color:var(--muted);
+
+  font-size:13px;
+
+  min-height:42px;
+
+}
+
+.kit .price { color:var(--green); }
+
+.kit .add-button { margin-top:8px; }
+
+.notice {
+
+  margin-top:28px;
+
+  background:#151c10;
+
+  border:1px solid #394b20;
+
+  color:#d9e7c4;
+
+  border-radius:10px;
+
+  padding:17px;
+
+  font-size:13px;
+
+}
+
+/* RODAPÉ */
+
+footer {
+
+  border-top:1px solid var(--border);
+
+  padding:30px 22px;
+
+  text-align:center;
+
+  color:var(--muted);
+
+  font-size:13px;
+
+}
+
+footer strong { color:var(--green); }
+
+/* CARRINHO */
+
+.cart-panel {
+
+  position:fixed;
+
+  inset:0;
+
+  z-index:30;
+
+  background:rgba(0,0,0,.7);
+
+  display:none;
+
+  justify-content:flex-end;
+
+}
+
+.cart-panel.open { display:flex; }
+
+.cart-content {
+
+  background:var(--surface);
+
+  width:min(440px,100%);
+
+  height:100%;
+
+  padding:22px;
+
+  overflow-y:auto;
+
+  border-left:1px solid var(--border);
+
+}
+
+.cart-header {
+
+  display:flex;
+
+  justify-content:space-between;
+
+  align-items:center;
+
+  margin-bottom:22px;
+
+}
+
+.close-button {
+
+  background:transparent;
+
+  border:0;
+
+  color:white;
+
+  font-size:28px;
+
+}
+
+.cart-item {
+
+  display:flex;
+
+  justify-content:space-between;
+
+  align-items:flex-start;
+
+  gap:12px;
+
+  padding:15px 0;
+
+  border-bottom:1px solid var(--border);
+
+  font-size:14px;
+
+}
+
+.cart-item-info {
+
+  flex:1;
+
+  min-width:0;
+
+}
+
+.cart-item-info strong { display:block; }
+
+.cart-item-price {
+
+  text-align:right;
+
+  white-space:nowrap;
+
+}
+
+.cart-item-price strong {
+
+  color:var(--green);
+
+}
+
+.quantity-controls {
+
+  display:flex;
+
+  align-items:center;
+
+  gap:10px;
+
+  margin-top:10px;
+
+}
+
+.quantity-controls button {
+
+  width:32px;
+
+  height:32px;
+
+  border-radius:6px;
+
+  border:1px solid var(--green);
+
+  background:transparent;
+
+  color:var(--green);
+
+  font-size:20px;
+
+  font-weight:bold;
+
+}
+
+.quantity-controls button:hover {
+
+  background:var(--green);
+
+  color:#10140a;
+
+}
+
+.quantity-controls span {
+
+  min-width:22px;
+
+  text-align:center;
+
+  font-weight:bold;
+
+}
+
+.remove-button {
+
+  background:transparent;
+
+  border:0;
+
+  color:#ff7777;
+
+  font-size:12px;
+
+  margin-top:9px;
+
+}
+
+.cart-total {
+
+  display:flex;
+
+  justify-content:space-between;
+
+  margin:24px 0;
+
+  font-size:19px;
+
+  font-weight:bold;
+
+}
+
+.cart-total span:last-child { color:var(--green); }
+
+.checkout-button {
+
+  width:100%;
+
+  background:var(--green);
+
+  border:0;
+
+  border-radius:8px;
+
+  padding:14px;
+
+  font-weight:900;
+
+  color:#10140a;
+
+}
+
+.checkout-note {
+
+  color:var(--muted);
+
+  font-size:12px;
+
+  margin-top:12px;
+
+}
+
+.empty-cart {
+
+  color:var(--muted);
+
+  padding:20px 0;
+
+}
+
+@media(max-width:850px) {
+
+  .products { grid-template-columns:repeat(2,minmax(0,1fr)); }
+
+  .kits { grid-template-columns:repeat(2,minmax(0,1fr)); }
+
+}
+
+@media(max-width:520px) {
+
+  .topbar { padding:12px 14px; }
+
+  .brand-name { font-size:24px; }
+
+  .brand-tagline { font-size:9px; letter-spacing:1px; }
+
+  .cart-button { padding:9px 10px; font-size:12px; }
+
+  .hero { padding-top:55px; min-height:350px; }
+
+  .benefits { font-size:11px; }
+
+  .kits { grid-template-columns:1fr; }
+
+  h2 { font-size:24px; }
+
+  .section-heading {
+
+    align-items:start;
+
+    flex-direction:column;
+
+  }
+
+  .product-visual { min-height:120px; }
+
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+  *,*::before,*::after {
+
+    animation-duration:.01ms!important;
+
+    animation-iteration-count:1!important;
+
+    scroll-behavior:auto!important;
+
+  }
+
+}
+
+</style>
 
 </head>
 
-<body>
+<body class="locked">
 
-  <header>
+<!-- TELA DE ABERTURA -->
 
-    <div class="topbar">
+<div class="splash" id="splash">
 
-      <div class="logo">VIGOR<span>X</span></div>
+  <div class="splash-content">
+
+    <div class="splash-logo">VIGOR<span>X</span></div>
+
+    <div class="splash-line"></div>
+
+    <div class="splash-slogan">SUA FORÇA. SUA EVOLUÇÃO.</div>
+
+  </div>
+
+  <div class="splash-loading">PREPARE-SE PARA EVOLUIR</div>
+
+</div>
+
+<!-- CABEÇALHO -->
+
+<header>
+
+  <div class="topbar">
+
+    <div class="brand">
+
+      <div class="brand-name">VIGORX</div>
+
+      <div class="brand-tagline">SUA FORÇA. SUA EVOLUÇÃO.</div>
+
+    </div>
+
+    <div class="header-actions">
 
       <button class="cart-button" onclick="toggleCart(true)">
 
-        🛒 Carrinho (<span id="cart-count">0</span>)
+        🛒 <span id="cart-count">0</span>
 
       </button>
 
-    </div>
+      <button
 
-  </header>
+        class="menu-toggle"
 
-  <section class="hero">
+        id="menu-toggle"
 
-    <div class="hero-content">
+        aria-label="Abrir menu"
 
-      <div class="eyebrow">Performance começa com atitude</div>
+        aria-expanded="false"
 
-      <h1>SUA FORÇA.<br><span>SUA EVOLUÇÃO.</span></h1>
+        onclick="toggleMenu()"
 
-      <p>Equipamentos, acessórios e produtos fitness para acompanhar cada etapa da sua jornada.</p>
-
-      <a href="#produtos" class="primary-button">EXPLORAR PRODUTOS</a>
-
-    </div>
-
-  </section>
-
-  <div class="benefits">
-
-    <div><strong>VIGORX</strong>Qualidade e praticidade</div>
-
-    <div><strong>30 PRODUTOS</strong>Para sua rotina</div>
-
-    <div><strong>KITS ESPECIAIS</strong>Combinações selecionadas</div>
-
-  </div>
-
-  <main>
-
-    <section id="produtos">
-
-      <div class="section-heading">
-
-        <div>
-
-          <div class="eyebrow">Escolha seu próximo passo</div>
-
-          <h2>Produtos em destaque</h2>
-
-        </div>
-
-        <p id="product-count">30 produtos</p>
-
-      </div>
-
-      <div class="categories" id="categories">
-
-        <button class="category active" data-category="Todos">Todos</button>
-
-        <button class="category" data-category="Suplementos">Suplementos</button>
-
-        <button class="category" data-category="Hidratação">Hidratação</button>
-
-        <button class="category" data-category="Força">Força</button>
-
-        <button class="category" data-category="Treino">Treino</button>
-
-        <button class="category" data-category="Recuperação">Recuperação</button>
-
-      </div>
-
-      <div class="products" id="products"></div>
-
-    </section>
-
-    <section style="margin-top:65px" id="kits">
-
-      <div class="section-heading">
-
-        <div>
-
-          <div class="eyebrow">Combinações VIGORX</div>
-
-          <h2>Kits especiais</h2>
-
-        </div>
-
-      </div>
-
-      <div class="kits" id="kits-list"></div>
-
-    </section>
-
-    <div class="notice">
-
-      <strong>Informações importantes:</strong> imagens ilustrativas. Produtos, disponibilidade, preços e condições comerciais deverão ser confirmados antes da abertura das vendas. Suplementos devem ser adquiridos de fornecedores regulares e comercializados conforme as normas aplicáveis.
-
-    </div>
-
-  </main>
-
-  <footer>
-
-    <div class="logo">VIGOR<span>X</span></div>
-
-    <p>Sua força. Sua evolução.</p>
-
-    <p style="margin-top:12px">© <span id="year"></span> VIGORX Fitness. Todos os direitos reservados.</p>
-
-  </footer>
-
-  <div class="cart-panel" id="cart-panel" onclick="outsideCart(event)">
-
-    <div class="cart-content">
-
-      <div class="cart-header">
-
-        <h2>Seu carrinho</h2>
-
-        <button class="close-button" onclick="toggleCart(false)">×</button>
-
-      </div>
-
-      <div id="cart-items"></div>
-
-      <div class="cart-total">
-
-        <span>Total</span>
-
-        <span id="cart-total">R$ 0,00</span>
-
-      </div>
-
-      <button class="checkout-button" onclick="checkout()">CONTINUAR</button>
-
-      <p class="checkout-note">Esta é uma demonstração inicial. O pagamento será ativado após a integração segura com a CashinPay.</p>
+      >☰</button>
 
     </div>
 
   </div>
 
-  <script>
+  <nav class="menu-links" id="menu-links">
 
-    const products = [
+    <a href="#inicio" onclick="closeMenu()">Início</a>
 
-      {id:1,name:"Creatina Monohidratada 100g",price:39.90,category:"Suplementos",icon:"⚡"},
+    <a href="#produtos" onclick="closeMenu()">Produtos</a>
 
-      {id:2,name:"Whey Protein Sachê",price:14.90,category:"Suplementos",icon:"🥤"},
+    <a href="#kits" onclick="closeMenu()">Kits especiais</a>
 
-      {id:3,name:"Barra de Proteína",price:9.90,category:"Suplementos",icon:"🍫"},
+    <button onclick="closeMenu();toggleCart(true)">
 
-      {id:4,name:"Cápsulas de Cafeína",price:34.90,category:"Suplementos",icon:"⚡"},
+      🛒 Meu carrinho (<span id="menu-cart-count">0</span>)
 
-      {id:5,name:"Multivitamínico",price:39.90,category:"Suplementos",icon:"💊"},
+    </button>
 
-      {id:6,name:"Beta-Alanina 100g",price:59.90,category:"Suplementos",icon:"🧪"},
+  </nav>
 
-      {id:7,name:"Sachês de Eletrólitos",price:24.90,category:"Suplementos",icon:"💧"},
+</header>
 
-      {id:8,name:"Pasta de Amendoim 500g",price:29.90,category:"Suplementos",icon:"🥜"},
+<!-- BANNER PRINCIPAL -->
 
-      {id:9,name:"Shaker 600ml",price:24.90,category:"Hidratação",icon:"🥤"},
+<section class="hero" id="inicio">
 
-      {id:10,name:"Squeeze 700ml",price:29.90,category:"Hidratação",icon:"🚰"},
+  <div class="hero-content">
 
-      {id:11,name:"Garrafa 2,2 Litros",price:69.90,category:"Hidratação",icon:"💧"},
+    <div class="eyebrow">Performance começa com atitude</div>
 
-      {id:12,name:"Toalha Fitness",price:24.90,category:"Hidratação",icon:"🏋️"},
+    <h1>SUA FORÇA.<br><span>SUA EVOLUÇÃO.</span></h1>
 
-      {id:13,name:"Luvas de Academia",price:34.90,category:"Força",icon:"🥊"},
+    <p>
 
-      {id:14,name:"Straps de Musculação",price:39.90,category:"Força",icon:"💪"},
+      Equipamentos, acessórios e produtos fitness
 
-      {id:15,name:"Munhequeiras",price:24.90,category:"Força",icon:"🏋️"},
+      para acompanhar cada etapa da sua jornada.
 
-      {id:16,name:"Hand Grip Ajustável",price:24.90,category:"Força",icon:"✊"},
+    </p>
 
-      {id:17,name:"Cinturão de Musculação",price:79.90,category:"Força",icon:"🏋️"},
+    <a href="#produtos" class="primary-button">
 
-      {id:18,name:"Joelheiras de Suporte",price:39.90,category:"Força",icon:"🦵"},
+      EXPLORAR PRODUTOS
 
-      {id:19,name:"Caneleiras com Peso",price:69.90,category:"Treino",icon:"🦵"},
+    </a>
 
-      {id:20,name:"Kit Mini Bands",price:29.90,category:"Treino",icon:"🔄"},
+  </div>
 
-      {id:21,name:"Kit Faixas Elásticas",price:39.90,category:"Treino",icon:"〰️"},
+</section>
 
-      {id:22,name:"Corda de Pular",price:29.90,category:"Treino",icon:"➰"},
+<div class="benefits">
 
-      {id:23,name:"Roda Abdominal",price:49.90,category:"Treino",icon:"⭕"},
+  <div><strong>VIGORX</strong>Qualidade e praticidade</div>
 
-      {id:24,name:"Tapete de Yoga",price:79.90,category:"Treino",icon:"🧘"},
+  <div><strong>30 PRODUTOS</strong>Para sua rotina</div>
 
-      {id:25,name:"Pochete Esportiva",price:29.90,category:"Treino",icon:"🎽"},
+  <div><strong>KITS ESPECIAIS</strong>Combinações selecionadas</div>
 
-      {id:26,name:"Braçadeira para Celular",price:39.90,category:"Treino",icon:"📱"},
+</div>
 
-      {id:27,name:"Rolo de Liberação",price:69.90,category:"Recuperação",icon:"🧘"},
+<main>
 
-      {id:28,name:"Bola de Massagem",price:19.90,category:"Recuperação",icon:"🔵"},
+<!-- CATÁLOGO -->
 
-      {id:29,name:"Fita Métrica Corporal",price:14.90,category:"Recuperação",icon:"📏"},
+<section id="produtos">
 
-      {id:30,name:"Organizador de Cápsulas",price:14.90,category:"Recuperação",icon:"💊"}
+  <div class="section-heading">
 
-    ];
+    <div>
 
-    const kits = [
+      <div class="eyebrow">Escolha seu próximo passo</div>
 
-      {name:"VIGORX Iniciante",price:104.90,description:"Shaker, luvas, toalha e mini bands.",icon:"🚀"},
+      <h2>Produtos em destaque</h2>
 
-      {name:"VIGORX Força",price:154.90,description:"Straps, munhequeiras, hand grip e cinturão.",icon:"💪"},
+    </div>
 
-      {name:"VIGORX Home",price:184.90,description:"Tapete de yoga, mini bands, faixas e roda abdominal.",icon:"🏠"},
+    <p id="product-count">30 produtos</p>
 
-      {name:"VIGORX Cardio",price:104.90,description:"Corda, squeeze, pochete e toalha.",icon:"🏃"},
+  </div>
 
-      {name:"VIGORX Hidratação",price:114.90,description:"Garrafa, shaker, organizador e fita métrica.",icon:"💧"},
+  <div class="categories" id="categories">
 
-      {name:"VIGORX Recovery",price:144.90,description:"Rolo, bola de massagem, toalha e joelheiras.",icon:"🧘"},
+    <button class="category active" data-category="Todos">Todos</button>
 
-      {name:"VIGORX Nutrição",price:89.90,description:"Creatina, whey sachê, shaker e organizador.",icon:"🥤"}
+    <button class="category" data-category="Suplementos">Suplementos</button>
 
-    ];
+    <button class="category" data-category="Hidratação">Hidratação</button>
 
-    let cart = [];
+    <button class="category" data-category="Força">Força</button>
 
-    let currentCategory = "Todos";
+    <button class="category" data-category="Treino">Treino</button>
 
-    const money = value => value.toLocaleString("pt-BR", {
+    <button class="category" data-category="Recuperação">Recuperação</button>
 
-      style:"currency", currency:"BRL"
+  </div>
+
+  <div class="products" id="products"></div>
+
+</section>
+
+<!-- KITS -->
+
+<section style="margin-top:65px" id="kits">
+
+  <div class="section-heading">
+
+    <div>
+
+      <div class="eyebrow">Combinações VIGORX</div>
+
+      <h2>Kits especiais</h2>
+
+    </div>
+
+  </div>
+
+  <div class="kits" id="kits-list"></div>
+
+</section>
+
+<div class="notice">
+
+  <strong>Informações importantes:</strong>
+
+  Imagens ilustrativas. Produtos, disponibilidade, preços e condições
+
+  comerciais deverão ser confirmados antes da abertura das vendas.
+
+  Suplementos devem ser adquiridos de fornecedores regulares e
+
+  comercializados conforme as normas aplicáveis.
+
+</div>
+
+</main>
+
+<!-- RODAPÉ -->
+
+<footer>
+
+  <div class="brand-name">VIGORX</div>
+
+  <p>SUA FORÇA. SUA EVOLUÇÃO.</p>
+
+  <p style="margin-top:12px">
+
+    © <span id="year"></span> VIGORX Fitness.
+
+    Todos os direitos reservados.
+
+  </p>
+
+</footer>
+
+<!-- CARRINHO -->
+
+<div class="cart-panel" id="cart-panel" onclick="outsideCart(event)">
+
+  <div class="cart-content">
+
+    <div class="cart-header">
+
+      <h2>Meu carrinho</h2>
+
+      <button class="close-button" onclick="toggleCart(false)">×</button>
+
+    </div>
+
+    <div id="cart-items"></div>
+
+    <div class="cart-total">
+
+      <span>Total</span>
+
+      <span id="cart-total">R$ 0,00</span>
+
+    </div>
+
+    <button class="checkout-button" onclick="checkout()">
+
+      CONTINUAR
+
+    </button>
+
+    <p class="checkout-note">
+
+      O checkout e o pagamento PIX serão ativados após a
+
+      integração segura com a CashinPay.
+
+    </p>
+
+  </div>
+
+</div>
+
+<script>
+
+/* PRODUTOS */
+
+const products = [
+
+{id:1,name:"Creatina Monohidratada 100g",price:39.90,category:"Suplementos",icon:"⚡"},
+
+{id:2,name:"Whey Protein Sachê",price:14.90,category:"Suplementos",icon:"🥤"},
+
+{id:3,name:"Barra de Proteína",price:9.90,category:"Suplementos",icon:"🍫"},
+
+{id:4,name:"Cápsulas de Cafeína",price:34.90,category:"Suplementos",icon:"⚡"},
+
+{id:5,name:"Multivitamínico",price:39.90,category:"Suplementos",icon:"💊"},
+
+{id:6,name:"Beta-Alanina 100g",price:59.90,category:"Suplementos",icon:"🧪"},
+
+{id:7,name:"Sachês de Eletrólitos",price:24.90,category:"Suplementos",icon:"💧"},
+
+{id:8,name:"Pasta de Amendoim 500g",price:29.90,category:"Suplementos",icon:"🥜"},
+
+{id:9,name:"Shaker 600ml",price:24.90,category:"Hidratação",icon:"🥤"},
+
+{id:10,name:"Squeeze 700ml",price:29.90,category:"Hidratação",icon:"🚰"},
+
+{id:11,name:"Garrafa 2,2 Litros",price:69.90,category:"Hidratação",icon:"💧"},
+
+{id:12,name:"Toalha Fitness",price:24.90,category:"Hidratação",icon:"🏋️"},
+
+{id:13,name:"Luvas de Academia",price:34.90,category:"Força",icon:"🥊"},
+
+{id:14,name:"Straps de Musculação",price:39.90,category:"Força",icon:"💪"},
+
+{id:15,name:"Munhequeiras",price:24.90,category:"Força",icon:"🏋️"},
+
+{id:16,name:"Hand Grip Ajustável",price:24.90,category:"Força",icon:"✊"},
+
+{id:17,name:"Cinturão de Musculação",price:79.90,category:"Força",icon:"🏋️"},
+
+{id:18,name:"Joelheiras de Suporte",price:39.90,category:"Força",icon:"🦵"},
+
+{id:19,name:"Caneleiras com Peso",price:69.90,category:"Treino",icon:"🦵"},
+
+{id:20,name:"Kit Mini Bands",price:29.90,category:"Treino",icon:"🔄"},
+
+{id:21,name:"Kit Faixas Elásticas",price:39.90,category:"Treino",icon:"〰️"},
+
+{id:22,name:"Corda de Pular",price:29.90,category:"Treino",icon:"➰"},
+
+{id:23,name:"Roda Abdominal",price:49.90,category:"Treino",icon:"⭕"},
+
+{id:24,name:"Tapete de Yoga",price:79.90,category:"Treino",icon:"🧘"},
+
+{id:25,name:"Pochete Esportiva",price:29.90,category:"Treino",icon:"🎽"},
+
+{id:26,name:"Braçadeira para Celular",price:39.90,category:"Treino",icon:"📱"},
+
+{id:27,name:"Rolo de Liberação",price:69.90,category:"Recuperação",icon:"🧘"},
+
+{id:28,name:"Bola de Massagem",price:19.90,category:"Recuperação",icon:"🔵"},
+
+{id:29,name:"Fita Métrica Corporal",price:14.90,category:"Recuperação",icon:"📏"},
+
+{id:30,name:"Organizador de Cápsulas",price:14.90,category:"Recuperação",icon:"💊"}
+
+];
+
+/* KITS */
+
+const kits = [
+
+{name:"VIGORX Iniciante",price:104.90,description:"Shaker, luvas, toalha e mini bands.",icon:"🚀"},
+
+{name:"VIGORX Força",price:154.90,description:"Straps, munhequeiras, hand grip e cinturão.",icon:"💪"},
+
+{name:"VIGORX Home",price:184.90,description:"Tapete de yoga, mini bands, faixas e roda abdominal.",icon:"🏠"},
+
+{name:"VIGORX Cardio",price:104.90,description:"Corda, squeeze, pochete e toalha.",icon:"🏃"},
+
+{name:"VIGORX Hidratação",price:114.90,description:"Garrafa, shaker, organizador e fita métrica.",icon:"💧"},
+
+{name:"VIGORX Recovery",price:144.90,description:"Rolo, bola de massagem, toalha e joelheiras.",icon:"🧘"},
+
+{name:"VIGORX Nutrição",price:89.90,description:"Creatina, whey sachê, shaker e organizador.",icon:"🥤"}
+
+];
+
+let cart = [];
+
+let currentCategory = "Todos";
+
+/* FORMATAÇÃO DE PREÇO */
+
+const money = value => value.toLocaleString("pt-BR", {
+
+  style:"currency",
+
+  currency:"BRL"
+
+});
+
+/* ABERTURA ANIMADA */
+
+function finishSplash() {
+
+  const splash = document.getElementById("splash");
+
+  if (!splash) return;
+
+  splash.classList.add("hide");
+
+  document.body.classList.remove("locked");
+
+}
+
+window.addEventListener("load", () => {
+
+  setTimeout(finishSplash, 2600);
+
+});
+
+/* MENU */
+
+function toggleMenu() {
+
+  const menu = document.getElementById("menu-links");
+
+  const button = document.getElementById("menu-toggle");
+
+  const isOpen = menu.classList.toggle("open");
+
+  button.textContent = isOpen ? "✕" : "☰";
+
+  button.setAttribute("aria-expanded",isOpen);
+
+  button.setAttribute(
+
+    "aria-label",
+
+    isOpen ? "Fechar menu" : "Abrir menu"
+
+  );
+
+}
+
+function closeMenu() {
+
+  document.getElementById("menu-links").classList.remove("open");
+
+  const button = document.getElementById("menu-toggle");
+
+  button.textContent = "☰";
+
+  button.setAttribute("aria-expanded","false");
+
+  button.setAttribute("aria-label","Abrir menu");
+
+}
+
+/* MOSTRAR PRODUTOS */
+
+function renderProducts() {
+
+  const filtered = currentCategory === "Todos"
+
+    ? products
+
+    : products.filter(p => p.category === currentCategory);
+
+  document.getElementById("product-count").textContent =
+
+    filtered.length + (filtered.length === 1 ? " produto" : " produtos");
+
+  document.getElementById("products").innerHTML = filtered.map(p => `
+
+    <article class="product">
+
+      <div class="product-visual">${p.icon}</div>
+
+      <div class="product-info">
+
+        <small>${p.category.toUpperCase()}</small>
+
+        <h3>${p.name}</h3>
+
+        <div class="price">${money(p.price)}</div>
+
+        <button class="add-button" onclick="addToCart(${p.id})">
+
+          ADICIONAR AO CARRINHO
+
+        </button>
+
+      </div>
+
+    </article>
+
+  `).join("");
+
+}
+
+/* MOSTRAR KITS */
+
+function renderKits() {
+
+  document.getElementById("kits-list").innerHTML = kits.map((kit,index) => `
+
+    <article class="kit">
+
+      <div class="kit-icon">${kit.icon}</div>
+
+      <h3>${kit.name}</h3>
+
+      <p>${kit.description}</p>
+
+      <div class="price">${money(kit.price)}</div>
+
+      <button class="add-button" onclick="addKitToCart(${index})">
+
+        ADICIONAR KIT
+
+      </button>
+
+    </article>
+
+  `).join("");
+
+}
+
+/* ADICIONAR PRODUTOS */
+
+function addToCart(id) {
+
+  const product = products.find(p => p.id === id);
+
+  if (!product) return;
+
+  const existing = cart.find(item =>
+
+    item.id === id && !item.isKit
+
+  );
+
+  if (existing) {
+
+    existing.quantity++;
+
+  } else {
+
+    cart.push({
+
+      ...product,
+
+      quantity:1,
+
+      isKit:false
 
     });
 
-    function renderProducts() {
+  }
 
-      const filtered = currentCategory === "Todos"
+  updateCart();
 
-        ? products
+}
 
-        : products.filter(p => p.category === currentCategory);
+/* ADICIONAR KITS */
 
-      document.getElementById("product-count").textContent =
+function addKitToCart(index) {
 
-        filtered.length + (filtered.length === 1 ? " produto" : " produtos");
+  const kit = kits[index];
 
-      document.getElementById("products").innerHTML = filtered.map(p => `
+  if (!kit) return;
 
-        <article class="product">
+  const kitId = "kit-" + index;
 
-          <div class="product-visual">${p.icon}</div>
+  const existing = cart.find(item => item.id === kitId);
 
-          <div class="product-info">
+  if (existing) {
 
-            <small>${p.category.toUpperCase()}</small>
+    existing.quantity++;
 
-            <h3>${p.name}</h3>
+  } else {
 
-            <div class="price">${money(p.price)}</div>
+    cart.push({
 
-            <button class="add-button" onclick="addToCart(${p.id})">
+      id:kitId,
 
-              ADICIONAR
+      name:kit.name,
 
-            </button>
+      price:kit.price,
 
-          </div>
+      quantity:1,
 
-        </article>
-
-      `).join("");
-
-    }
-
-    function renderKits() {
-
-      document.getElementById("kits-list").innerHTML = kits.map((kit,index) => `
-
-        <article class="kit">
-
-          <div class="kit-icon">${kit.icon}</div>
-
-          <h3>${kit.name}</h3>
-
-          <p>${kit.description}</p>
-
-          <div class="price">${money(kit.price)}</div>
-
-          <button class="add-button" onclick="addKitToCart(${index})">
-
-            ADICIONAR KIT
-
-          </button>
-
-        </article>
-
-      `).join("");
-
-    }
-
-    function addToCart(id) {
-
-      const product = products.find(p => p.id === id);
-
-      const existing = cart.find(item => item.id === id && !item.isKit);
-
-      if (existing) {
-
-        existing.quantity++;
-
-      } else {
-
-        cart.push({...product,quantity:1,isKit:false});
-
-      }
-
-      updateCart();
-
-    }
-
-    function addKitToCart(index) {
-
-      const kit = kits[index];
-
-      cart.push({
-
-        id:"kit-"+index,
-
-        name:kit.name,
-
-        price:kit.price,
-
-        quantity:1,
-
-        isKit:true
-
-      });
-
-      updateCart();
-
-    }
-
-    function removeFromCart(index) {
-
-      cart.splice(index,1);
-
-      updateCart();
-
-    }
-
-    function updateCart() {
-
-      const count = cart.reduce((sum,item) => sum + item.quantity,0);
-
-      const total = cart.reduce((sum,item) => sum + item.price * item.quantity,0);
-
-      document.getElementById("cart-count").textContent = count;
-
-      document.getElementById("cart-total").textContent = money(total);
-
-      const container = document.getElementById("cart-items");
-
-      if (cart.length === 0) {
-
-        container.innerHTML = '<p class="empty-cart">Seu carrinho está vazio.</p>';
-
-      } else {
-
-        container.innerHTML = cart.map((item,index) => `
-
-          <div class="cart-item">
-
-            <div>
-
-              <strong>${item.name}</strong><br>
-
-              ${item.quantity} × ${money(item.price)}
-
-            </div>
-
-            <button onclick="removeFromCart(${index})">Remover</button>
-
-          </div>
-
-        `).join("");
-
-      }
-
-    }
-
-    function toggleCart(open) {
-
-      document.getElementById("cart-panel").classList.toggle("open",open);
-
-    }
-
-    function outsideCart(event) {
-
-      if (event.target.id === "cart-panel") toggleCart(false);
-
-    }
-
-    function checkout() {
-
-      if (cart.length === 0) {
-
-        alert("Adicione pelo menos um produto ao carrinho.");
-
-        return;
-
-      }
-
-      alert("Seu carrinho está funcionando! O checkout e o pagamento PIX serão ativados na próxima etapa, após a configuração segura da CashinPay.");
-
-    }
-
-    document.querySelectorAll(".category").forEach(button => {
-
-      button.addEventListener("click",() => {
-
-        document.querySelectorAll(".category").forEach(b => b.classList.remove("active"));
-
-        button.classList.add("active");
-
-        currentCategory = button.dataset.category;
-
-        renderProducts();
-
-      });
+      isKit:true
 
     });
 
-    document.getElementById("year").textContent = new Date().getFullYear();
+  }
+
+  updateCart();
+
+}
+
+/* AUMENTAR E DIMINUIR QUANTIDADE */
+
+function changeQuantity(index,amount) {
+
+  if (!cart[index]) return;
+
+  cart[index].quantity += amount;
+
+  if (cart[index].quantity <= 0) {
+
+    cart.splice(index,1);
+
+  }
+
+  updateCart();
+
+}
+
+/* REMOVER ITEM COMPLETO */
+
+function removeFromCart(index) {
+
+  if (index < 0 || index >= cart.length) return;
+
+  cart.splice(index,1);
+
+  updateCart();
+
+}
+
+/* ATUALIZAR CARRINHO */
+
+function updateCart() {
+
+  const count = cart.reduce(
+
+    (sum,item) => sum + item.quantity,0
+
+  );
+
+  const total = cart.reduce(
+
+    (sum,item) => sum + item.price * item.quantity,0
+
+  );
+
+  document.getElementById("cart-count").textContent = count;
+
+  document.getElementById("menu-cart-count").textContent = count;
+
+  document.getElementById("cart-total").textContent = money(total);
+
+  const container = document.getElementById("cart-items");
+
+  if (cart.length === 0) {
+
+    container.innerHTML =
+
+      '<p class="empty-cart">Seu carrinho está vazio.</p>';
+
+  } else {
+
+    container.innerHTML = cart.map((item,index) => `
+
+      <div class="cart-item">
+
+        <div class="cart-item-info">
+
+          <strong>${item.name}</strong>
+
+          <small>${money(item.price)} cada</small>
+
+          <div class="quantity-controls">
+
+            <button
+
+              onclick="changeQuantity(${index},-1)"
+
+              aria-label="Diminuir quantidade"
+
+            >−</button>
+
+            <span>${item.quantity}</span>
+
+            <button
+
+              onclick="changeQuantity(${index},1)"
+
+              aria-label="Aumentar quantidade"
+
+            >+</button>
+
+          </div>
+
+        </div>
+
+        <div class="cart-item-price">
+
+          <strong>${money(item.price * item.quantity)}</strong>
+
+          <br>
+
+          <button
+
+            class="remove-button"
+
+            onclick="removeFromCart(${index})"
+
+          >Remover item</button>
+
+        </div>
+
+      </div>
+
+    `).join("");
+
+  }
+
+}
+
+/* ABRIR E FECHAR CARRINHO */
+
+function toggleCart(open) {
+
+  document.getElementById("cart-panel").classList.toggle("open",open);
+
+}
+
+function outsideCart(event) {
+
+  if (event.target.id === "cart-panel") {
+
+    toggleCart(false);
+
+  }
+
+}
+
+/* CHECKOUT */
+
+function checkout() {
+
+  if (cart.length === 0) {
+
+    alert("Adicione pelo menos um produto ao carrinho.");
+
+    return;
+
+  }
+
+  alert(
+
+    "Seu carrinho está funcionando! " +
+
+    "O checkout e o pagamento PIX serão ativados " +
+
+    "na próxima etapa, após a configuração segura da CashinPay."
+
+  );
+
+}
+
+/* FILTROS */
+
+document.querySelectorAll(".category").forEach(button => {
+
+  button.addEventListener("click",() => {
+
+    document.querySelectorAll(".category").forEach(b => {
+
+      b.classList.remove("active");
+
+    });
+
+    button.classList.add("active");
+
+    currentCategory = button.dataset.category;
 
     renderProducts();
 
-    renderKits();
+  });
 
-    updateCart();
+});
 
-  </script>
+/* INICIALIZAÇÃO */
+
+document.getElementById("year").textContent =
+
+  new Date().getFullYear();
+
+renderProducts();
+
+renderKits();
+
+updateCart();
+
+</script>
 
 </body>
 
