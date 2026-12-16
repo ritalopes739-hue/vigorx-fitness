@@ -10,49 +10,51 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>VIGORX | Sua força. Sua evolução.</title>
-
 <meta name="description" content="VIGORX: produtos fitness, acessórios e kits para sua evolução.">
+
+<meta name="theme-color" content="#090b09">
+
+<title>VIGORX | Sua força. Sua evolução.</title>
 
 <style>
 
 :root{
 
- --bg:#090b09;--card:#151915;--green:#b7ff28;
+--bg:#090b09;--card:#151915;--green:#b7ff28;--white:#f5f5f2;
 
- --white:#f5f5f2;--muted:#a6ada3;--line:#293126;
-
- --red:#ff7777;
+--muted:#a6ada3;--line:#293126;--red:#ff7777;
 
 }
 
 *{box-sizing:border-box;margin:0;padding:0}
 
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
 
 body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--white)}
 
-button,input,textarea,select{font-family:inherit}
+button,input,select,textarea{font:inherit}
+
+button,a{-webkit-tap-highlight-color:transparent}
 
 button{cursor:pointer}
 
 a{color:inherit;text-decoration:none}
 
-header{position:sticky;top:0;z-index:20;background:#090b09ee;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+header{position:sticky;top:0;z-index:30;background:#090b09ee;border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
 
-.topbar{max-width:1200px;margin:auto;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.topbar{max-width:1200px;margin:auto;padding:13px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 
 .brand{font-size:27px;font-weight:900;letter-spacing:2px;color:var(--green);text-align:center}
 
-.brand small{display:block;font-size:10px;letter-spacing:1.5px;color:#fff;margin-top:4px;font-weight:500}
+.brand small{display:block;font-size:10px;letter-spacing:1.5px;color:white;margin-top:4px;font-weight:500}
 
-.header-actions{display:flex;align-items:center;gap:9px}
+.header-actions{display:flex;align-items:center;gap:8px}
 
 .icon-btn{background:#171d16;color:white;border:1px solid #35402f;border-radius:10px;padding:10px 13px;font-size:19px}
 
-.cart-top{font-size:13px;color:var(--green);font-weight:bold}
+.cart-top{font-size:12px;color:var(--green);font-weight:bold;white-space:nowrap}
 
-.menu{display:none;background:#111610;border-top:1px solid var(--line);padding:12px 20px}
+.menu{display:none;background:#111610;border-top:1px solid var(--line);padding:10px 20px}
 
 .menu.open{display:block}
 
@@ -72,23 +74,55 @@ header{position:sticky;top:0;z-index:20;background:#090b09ee;border-bottom:1px s
 
 .main-btn,.buy-btn{background:var(--green);color:#10140b;border:0;border-radius:9px;padding:13px 19px;font-weight:900}
 
-.section{max-width:1200px;margin:auto;padding:28px 18px 45px}
+.section{max-width:1200px;margin:auto;padding:30px 18px 42px}
 
 .section-title{font-size:27px;margin-bottom:8px}
 
-.section-sub{color:var(--muted);font-size:14px;margin-bottom:22px;line-height:1.5}
+.section-sub{color:var(--muted);font-size:14px;margin-bottom:22px;line-height:1.6}
 
-.filters{display:flex;gap:8px;overflow-x:auto;padding:3px 0 16px}
+.featured-wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
 
-.filter-btn{white-space:nowrap;background:#171d16;color:#ddd;border:1px solid #35402f;border-radius:30px;padding:9px 14px}
+.featured-card{background:linear-gradient(140deg,#20291c,#111610);border:1px solid #35402f;border-radius:13px;padding:19px;min-height:145px;display:flex;flex-direction:column;justify-content:space-between}
+
+.featured-card .symbol{font-size:30px}
+
+.featured-card strong{font-size:16px;margin:9px 0 5px}
+
+.featured-card span{font-size:12px;color:var(--muted);line-height:1.5}
+
+.featured-card button{align-self:flex-start;margin-top:13px;background:transparent;color:var(--green);border:0;font-size:12px;font-weight:bold}
+
+.search-tools{display:grid;grid-template-columns:1fr 210px;gap:10px;margin-bottom:15px}
+
+.search-box{position:relative}
+
+.search-box input,.sort-select{width:100%;background:#111610;color:white;border:1px solid #35402f;border-radius:10px;padding:14px;font-size:14px;outline:none}
+
+.search-box input:focus,.sort-select:focus{border-color:var(--green)}
+
+.search-box input{padding-left:42px}
+
+.search-icon{position:absolute;left:14px;top:13px;color:var(--green);font-size:17px}
+
+.filters{display:flex;gap:8px;overflow-x:auto;padding:3px 0 16px;scrollbar-width:thin}
+
+.filter-btn{white-space:nowrap;background:#171d16;color:#ddd;border:1px solid #35402f;border-radius:30px;padding:9px 14px;font-size:12px}
 
 .filter-btn.active{background:var(--green);color:#111;border-color:var(--green);font-weight:bold}
 
+.results-line{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--muted);font-size:12px;margin:0 0 14px}
+
+.clear-btn{border:0;background:transparent;color:var(--green);font-size:12px;font-weight:bold}
+
 .products-grid,.kits-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
 
-.product-card,.kit-card{background:var(--card);border:1px solid var(--line);border-radius:13px;overflow:hidden;display:flex;flex-direction:column}
+.product-card,.kit-card{background:var(--card);border:1px solid var(--line);border-radius:13px;overflow:hidden;display:flex;flex-direction:column;min-width:0;transition:transform .2s,border-color .2s}
 
-.product-visual,.kit-visual{height:145px;background:linear-gradient(140deg,#20291c,#101410);display:flex;align-items:center;justify-content:center;font-size:57px}
+.product-card:hover,.kit-card:hover{transform:translateY(-3px);border-color:#526b2c}
+
+.product-visual,.kit-visual{height:145px;background:linear-gradient(140deg,#20291c,#101410);display:flex;align-items:center;justify-content:center;font-size:57px;position:relative}
+
+.visual-tag{position:absolute;top:10px;left:10px;background:var(--green);color:#111;padding:5px 8px;border-radius:20px;font-size:9px;font-weight:900}
 
 .product-info,.kit-info{padding:14px;display:flex;flex-direction:column;flex:1}
 
@@ -106,11 +140,15 @@ header{position:sticky;top:0;z-index:20;background:#090b09ee;border-bottom:1px s
 
 .qty-number{font-weight:bold;min-width:20px;text-align:center}
 
-.details-btn{background:transparent;border:1px solid #526b2c;color:var(--green);border-radius:8px;padding:10px;margin-top:10px;font-size:12px;font-weight:bold}
+.details-btn{background:transparent;border:1px solid #526b2c;color:var(--green);border-radius:8px;padding:10px;margin-top:10px;font-size:11px;font-weight:bold}
 
 .kit-info p{font-size:12px;color:var(--muted);line-height:1.55;margin:10px 0 15px}
 
 .kit-info .buy-btn{margin-top:auto}
+
+.no-results{grid-column:1/-1;text-align:center;background:var(--card);border:1px dashed #526b2c;border-radius:13px;padding:35px 18px;color:var(--muted);line-height:1.7}
+
+.no-results strong{display:block;color:white;margin-bottom:7px}
 
 .cart-box,.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
 
@@ -118,13 +156,13 @@ header{position:sticky;top:0;z-index:20;background:#090b09ee;border-bottom:1px s
 
 .cart-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
 
-.cart-item-info{flex:1}
+.cart-item-info{flex:1;min-width:0}
 
-.cart-item-info strong{display:block;font-size:14px}
+.cart-item-info strong{display:block;font-size:14px;overflow-wrap:anywhere}
 
 .cart-item-info small{display:block;color:var(--muted);margin-top:5px}
 
-.cart-controls{display:flex;align-items:center;gap:7px}
+.cart-controls{display:flex;align-items:center;gap:7px;flex-shrink:0}
 
 .cart-controls button{width:29px;height:29px;border-radius:7px;border:1px solid #526b2c;background:#20291c;color:var(--green);font-size:18px}
 
@@ -166,9 +204,9 @@ header{position:sticky;top:0;z-index:20;background:#090b09ee;border-bottom:1px s
 
 .review-line{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}
 
-.review-line span:last-child{text-align:right}
+.review-line span:last-child{text-align:right;overflow-wrap:anywhere}
 
-.review-total{font-size:20px;font-weight:900;display:flex;justify-content:space-between;margin:20px 0}
+.review-total{font-size:20px;font-weight:900;display:flex;justify-content:space-between;gap:10px;margin:20px 0}
 
 .notice{background:#20291c;border:1px solid #526b2c;border-radius:10px;padding:13px;color:#dce9d2;font-size:12px;line-height:1.6;margin:15px 0}
 
@@ -182,19 +220,21 @@ header{position:sticky;top:0;z-index:20;background:#090b09ee;border-bottom:1px s
 
 .back-link{display:inline-block;color:var(--green);font-size:13px;margin-bottom:18px}
 
+.detail-visual{font-size:70px;text-align:center;padding:25px}
+
 footer{border-top:1px solid var(--line);text-align:center;padding:30px 15px;color:var(--muted);font-size:12px;line-height:1.9}
 
 footer strong{color:var(--green);font-size:18px;letter-spacing:2px}
 
 footer a{color:var(--green);text-decoration:underline}
 
-#splash{position:fixed;inset:0;background:#070907;z-index:100;display:flex;align-items:center;justify-content:center;flex-direction:column;animation:hideSplash .7s ease 2.3s forwards}
+#splash{position:fixed;inset:0;background:#070907;z-index:100;display:flex;align-items:center;justify-content:center;flex-direction:column;animation:hideSplash .7s ease 1.5s forwards}
 
 .splash-logo{font-size:clamp(48px,13vw,82px);font-weight:1000;letter-spacing:5px;color:var(--green);text-shadow:0 0 30px #aaff4480;animation:pulse 1s infinite alternate}
 
 .splash-line{width:150px;height:3px;background:#26351c;margin-top:22px;overflow:hidden}
 
-.splash-line:after{content:"";display:block;height:100%;width:45%;background:var(--green);animation:load 1.8s ease forwards}
+.splash-line:after{content:"";display:block;height:100%;width:45%;background:var(--green);animation:load 1.3s ease forwards}
 
 .splash-tag{font-size:11px;letter-spacing:3px;margin-top:17px;color:#ddd}
 
@@ -208,27 +248,33 @@ footer a{color:var(--green);text-decoration:underline}
 
 @media(max-width:650px){
 
- .products-grid,.kits-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.products-grid,.kits-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 
- .product-visual,.kit-visual{height:125px}
+.product-visual,.kit-visual{height:120px}
 
- .product-info,.kit-info{padding:11px}
+.product-info,.kit-info{padding:11px}
 
- .product-info h3,.kit-info h3{font-size:13px}
+.product-info h3,.kit-info h3{font-size:13px}
 
- .price{font-size:17px}
+.price{font-size:17px}
 
- .hero{padding-top:42px}
+.hero{padding-top:42px}
 
- .section-title{font-size:23px}
+.section-title{font-size:23px}
 
- .form-grid{grid-template-columns:1fr}
+.form-grid{grid-template-columns:1fr}
 
- .field.full{grid-column:auto}
+.field.full{grid-column:auto}
 
- .cart-item{align-items:flex-start}
+.cart-item{align-items:flex-start}
 
- .cart-controls{gap:5px}
+.cart-controls{gap:5px}
+
+.search-tools{grid-template-columns:1fr}
+
+.featured-wrap{grid-template-columns:1fr}
+
+.featured-card{min-height:125px}
 
 }
 
@@ -242,339 +288,345 @@ footer a{color:var(--green);text-decoration:underline}
 
 <div id="splash">
 
- <div class="splash-logo">VIGORX</div>
+<div class="splash-logo">VIGORX</div>
 
- <div class="splash-line"></div>
+<div class="splash-line"></div>
 
- <div class="splash-tag">SUA FORÇA. SUA EVOLUÇÃO.</div>
+<div class="splash-tag">SUA FORÇA. SUA EVOLUÇÃO.</div>
 
 </div>
 
 <header>
 
- <div class="topbar">
+<div class="topbar">
 
-  <button class="icon-btn" onclick="toggleMenu()" aria-label="Abrir menu">☰</button>
+<button class="icon-btn" onclick="toggleMenu()" aria-label="Abrir menu">☰</button>
 
-  <a href="#inicio" class="brand">VIGORX<small>SUA FORÇA. SUA EVOLUÇÃO.</small></a>
+<a href="#inicio" class="brand">VIGORX<small>SUA FORÇA. SUA EVOLUÇÃO.</small></a>
 
-  <div class="header-actions">
+<div class="header-actions">
 
-   <a href="#carrinho" class="icon-btn" aria-label="Carrinho">🛒</a>
+<a href="#carrinho" class="icon-btn" aria-label="Carrinho">🛒</a>
 
-   <span class="cart-top" id="cartCount">0 itens</span>
+<span class="cart-top" id="cartCount">0 itens</span>
 
-  </div>
+</div>
 
- </div>
+</div>
 
- <nav class="menu" id="menu">
+<nav class="menu" id="menu">
 
-  <a href="#inicio" onclick="closeMenu()">Início</a>
+<a href="#inicio" onclick="closeMenu()">Início</a>
 
-  <a href="#produtos" onclick="closeMenu()">Produtos</a>
+<a href="#destaques" onclick="closeMenu()">Destaques</a>
 
-  <a href="#kits" onclick="closeMenu()">Kits especiais</a>
+<a href="#produtos" onclick="closeMenu()">Todos os produtos</a>
 
-  <a href="#carrinho" onclick="closeMenu()">Meu carrinho</a>
+<a href="#kits" onclick="closeMenu()">Kits especiais</a>
 
-  <a href="#privacidade" onclick="closeMenu()">Política de Privacidade</a>
+<a href="#carrinho" onclick="closeMenu()">Meu carrinho</a>
 
- </nav>
+<a href="#privacidade" onclick="showPrivacy()">Política de Privacidade</a>
+
+</nav>
 
 </header>
 
 <main id="storePage">
 
- <section class="hero" id="inicio">
+<section class="hero" id="inicio">
 
-  <div class="hero-tag">PERFORMANCE • FOCO • EVOLUÇÃO</div>
+<div class="hero-tag">PERFORMANCE • FOCO • EVOLUÇÃO</div>
 
-  <h1>SUA MELHOR VERSÃO<br><span>COMEÇA AGORA.</span></h1>
+<h1>SUA MELHOR VERSÃO<br><span>COMEÇA AGORA.</span></h1>
 
-  <p>Os produtos e acessórios certos para acompanhar sua rotina, seus treinos e sua evolução.</p>
+<p>Os produtos e acessórios certos para acompanhar sua rotina, seus treinos e sua evolução.</p>
 
-  <a href="#produtos"><button class="main-btn">EXPLORAR PRODUTOS</button></a>
+<a href="#produtos"><button class="main-btn">EXPLORAR PRODUTOS</button></a>
 
- </section>
+</section>
 
- <section class="section" id="produtos">
+<section class="section" id="destaques">
 
-  <h2 class="section-title">Nossos produtos</h2>
+<h2 class="section-title">Explore a VIGORX</h2>
 
-  <p class="section-sub">Conheça os produtos e escolha os itens para seu pedido.</p>
+<p class="section-sub">Encontre o que combina com sua rotina e seus objetivos.</p>
 
-  <div class="filters" id="filters"></div>
+<div class="featured-wrap">
 
-  <div class="products-grid" id="productsGrid"></div>
+<div class="featured-card">
 
- </section>
+<div class="symbol">💪</div>
 
- <section class="section" id="kits">
+<div><strong>Suplementos</strong><span>Conheça as opções para complementar sua rotina.</span></div>
 
-  <h2 class="section-title">Kits especiais</h2>
+<button onclick="chooseCategory('Suplementos')">VER SUPLEMENTOS →</button>
 
-  <p class="section-sub">Combinações selecionadas para diferentes objetivos.</p>
+</div>
 
-  <div class="kits-grid" id="kitsGrid"></div>
+<div class="featured-card">
 
- </section>
+<div class="symbol">🏋️</div>
 
- <section class="section" id="carrinho">
+<div><strong>Acessórios de treino</strong><span>Itens para musculação e exercícios funcionais.</span></div>
 
-  <h2 class="section-title">Meu carrinho</h2>
+<button onclick="chooseCategory('Musculação')">VER ACESSÓRIOS →</button>
 
-  <p class="section-sub">Confira os itens selecionados antes de continuar.</p>
+</div>
 
-  <div class="cart-box">
+<div class="featured-card">
 
-   <div id="cartItems"></div>
+<div class="symbol">🎯</div>
 
-   <div class="cart-total"><span>Total</span><span id="cartTotal">R$ 0,00</span></div>
+<div><strong>Kits especiais</strong><span>Combinações selecionadas para diferentes objetivos.</span></div>
 
-   <button class="checkout-btn" onclick="startCheckout()">CONTINUAR PARA ENTREGA</button>
+<button onclick="document.getElementById('kits').scrollIntoView({behavior:'smooth'})">CONHECER KITS →</button>
 
-   <button class="secondary-btn" onclick="goToProducts()">CONTINUAR COMPRANDO</button>
+</div>
 
-  </div>
+</div>
 
- </section>
+</section>
+
+<section class="section" id="produtos">
+
+<h2 class="section-title">Nossos produtos</h2>
+
+<p class="section-sub">Pesquise, filtre e encontre os itens para sua próxima compra.</p>
+
+<div class="search-tools">
+
+<div class="search-box">
+
+<span class="search-icon">⌕</span>
+
+<input id="productSearch" type="search" placeholder="Buscar produto pelo nome..." oninput="renderProducts()" aria-label="Buscar produtos">
+
+</div>
+
+<select class="sort-select" id="productSort" onchange="renderProducts()" aria-label="Ordenar produtos">
+
+<option value="default">Ordenar: recomendados</option>
+
+<option value="name">Nome: A a Z</option>
+
+<option value="priceAsc">Menor preço</option>
+
+<option value="priceDesc">Maior preço</option>
+
+</select>
+
+</div>
+
+<div class="filters" id="filters"></div>
+
+<div class="results-line">
+
+<span id="resultsCount">30 produtos encontrados</span>
+
+<button class="clear-btn" onclick="clearFilters()">LIMPAR FILTROS</button>
+
+</div>
+
+<div class="products-grid" id="productsGrid"></div>
+
+</section>
+
+<section class="section" id="kits">
+
+<h2 class="section-title">Kits especiais</h2>
+
+<p class="section-sub">Combinações selecionadas para diferentes objetivos.</p>
+
+<div class="kits-grid" id="kitsGrid"></div>
+
+</section>
+
+<section class="section" id="carrinho">
+
+<h2 class="section-title">Meu carrinho</h2>
+
+<p class="section-sub">Confira os itens selecionados antes de continuar.</p>
+
+<div class="cart-box">
+
+<div id="cartItems"></div>
+
+<div class="cart-total"><span>Total</span><span id="cartTotal">R$ 0,00</span></div>
+
+<button class="checkout-btn" onclick="startCheckout()">CONTINUAR PARA ENTREGA</button>
+
+<button class="secondary-btn" onclick="goToProducts()">CONTINUAR COMPRANDO</button>
+
+</div>
+
+</section>
 
 </main>
 
 <section id="checkoutPage" class="page hidden">
 
- <a href="#" class="back-link" onclick="backToStore();return false">← Voltar para a loja</a>
+<a href="#" class="back-link" onclick="backToStore();return false">← Voltar para a loja</a>
 
- <h1 class="page-title">Finalizar pedido</h1>
+<h1 class="page-title">Finalizar pedido</h1>
 
- <p class="page-sub">Preencha seus dados para preparar o pedido e conferir as informações antes da confirmação.</p>
+<p class="page-sub">Preencha seus dados para preparar o pedido e conferir as informações antes da confirmação.</p>
 
- <div class="panel">
+<div class="panel">
 
-  <form id="customerForm">
+<form id="customerForm">
 
-   <div class="form-grid">
+<div class="form-grid">
 
-    <div class="field full">
+<div class="field full"><label for="customerName">Nome completo *</label><input id="customerName" name="name" autocomplete="name" required maxlength="100" placeholder="Seu nome completo"></div>
 
-     <label for="customerName">Nome completo *</label>
+<div class="field"><label for="customerPhone">Telefone com DDD *</label><input id="customerPhone" name="phone" type="tel" autocomplete="tel" required maxlength="20" placeholder="(00) 00000-0000"></div>
 
-     <input id="customerName" name="name" autocomplete="name" required maxlength="100" placeholder="Seu nome completo">
+<div class="field"><label for="customerEmail">E-mail (opcional)</label><input id="customerEmail" name="email" type="email" autocomplete="email" maxlength="120" placeholder="seuemail@exemplo.com"></div>
 
-    </div>
+<div class="field"><label for="customerZip">CEP *</label><input id="customerZip" name="zip" autocomplete="postal-code" required maxlength="9" placeholder="00000-000"></div>
 
-    <div class="field">
+<div class="field"><label for="customerState">Estado *</label><input id="customerState" name="state" autocomplete="address-level1" required maxlength="2" placeholder="UF"></div>
 
-     <label for="customerPhone">Telefone com DDD *</label>
+<div class="field full"><label for="customerStreet">Rua / Avenida *</label><input id="customerStreet" name="street" autocomplete="street-address" required maxlength="120" placeholder="Nome da rua ou avenida"></div>
 
-     <input id="customerPhone" name="phone" type="tel" autocomplete="tel" required maxlength="20" placeholder="(00) 00000-0000">
+<div class="field"><label for="customerNumber">Número *</label><input id="customerNumber" name="number" required maxlength="15" placeholder="Número"></div>
 
-    </div>
+<div class="field"><label for="customerComplement">Complemento</label><input id="customerComplement" name="complement" maxlength="80" placeholder="Apartamento, bloco etc."></div>
 
-    <div class="field">
+<div class="field"><label for="customerNeighborhood">Bairro *</label><input id="customerNeighborhood" name="neighborhood" required maxlength="80" placeholder="Seu bairro"></div>
 
-     <label for="customerEmail">E-mail (opcional)</label>
+<div class="field"><label for="customerCity">Cidade *</label><input id="customerCity" name="city" autocomplete="address-level2" required maxlength="80" placeholder="Sua cidade"></div>
 
-     <input id="customerEmail" name="email" type="email" autocomplete="email" maxlength="120" placeholder="seuemail@exemplo.com">
+<div class="field full"><label for="customerReference">Ponto de referência (opcional)</label><textarea id="customerReference" name="reference" maxlength="250" placeholder="Uma referência para ajudar na localização"></textarea></div>
 
-    </div>
+</div>
 
-    <div class="field">
+<p class="form-note">* Campos obrigatórios. Confira os dados antes de continuar.</p>
 
-     <label for="customerZip">CEP *</label>
+<label class="check-row"><input type="checkbox" id="privacyAccepted" required><span>Li e concordo com a <a href="#privacidade" onclick="showPrivacy()" style="color:var(--green);text-decoration:underline">Política de Privacidade</a>.</span></label>
 
-     <input id="customerZip" name="zip" autocomplete="postal-code" required maxlength="9" placeholder="00000-000">
+<button type="submit" class="checkout-btn">REVISAR MEU PEDIDO</button>
 
-    </div>
+</form>
 
-    <div class="field">
-
-     <label for="customerState">Estado *</label>
-
-     <input id="customerState" name="state" autocomplete="address-level1" required maxlength="2" placeholder="UF">
-
-    </div>
-
-    <div class="field full">
-
-     <label for="customerStreet">Rua / Avenida *</label>
-
-     <input id="customerStreet" name="street" autocomplete="street-address" required maxlength="120" placeholder="Nome da rua ou avenida">
-
-    </div>
-
-    <div class="field">
-
-     <label for="customerNumber">Número *</label>
-
-     <input id="customerNumber" name="number" required maxlength="15" placeholder="Número">
-
-    </div>
-
-    <div class="field">
-
-     <label for="customerComplement">Complemento</label>
-
-     <input id="customerComplement" name="complement" maxlength="80" placeholder="Apartamento, bloco etc.">
-
-    </div>
-
-    <div class="field">
-
-     <label for="customerNeighborhood">Bairro *</label>
-
-     <input id="customerNeighborhood" name="neighborhood" required maxlength="80" placeholder="Seu bairro">
-
-    </div>
-
-    <div class="field">
-
-     <label for="customerCity">Cidade *</label>
-
-     <input id="customerCity" name="city" autocomplete="address-level2" required maxlength="80" placeholder="Sua cidade">
-
-    </div>
-
-    <div class="field full">
-
-     <label for="customerReference">Ponto de referência (opcional)</label>
-
-     <textarea id="customerReference" name="reference" maxlength="250" placeholder="Uma referência para ajudar na localização"></textarea>
-
-    </div>
-
-   </div>
-
-   <p class="form-note">* Campos obrigatórios. Confira os dados antes de continuar.</p>
-
-   <label class="check-row">
-
-    <input type="checkbox" id="privacyAccepted" required>
-
-    <span>Li e concordo com a <a href="#privacidade" onclick="showPrivacy()" style="color:var(--green);text-decoration:underline">Política de Privacidade</a>.</span>
-
-   </label>
-
-   <button type="submit" class="checkout-btn">REVISAR MEU PEDIDO</button>
-
-  </form>
-
- </div>
+</div>
 
 </section>
 
 <section id="reviewPage" class="page hidden">
 
- <a href="#" class="back-link" onclick="backToCheckout();return false">← Voltar e editar dados</a>
+<a href="#" class="back-link" onclick="backToCheckout();return false">← Voltar e editar dados</a>
 
- <h1 class="page-title">Revise seu pedido</h1>
+<h1 class="page-title">Revise seu pedido</h1>
 
- <p class="page-sub">Confira os produtos, valores e endereço informado.</p>
+<p class="page-sub">Confira os produtos, valores e endereço informado.</p>
 
- <div class="panel">
+<div class="panel">
 
-  <h3 style="color:var(--green);margin-bottom:10px">Dados do cliente</h3>
+<h3 style="color:var(--green);margin-bottom:10px">Dados do cliente</h3>
 
-  <div id="reviewCustomer"></div>
+<div id="reviewCustomer"></div>
 
-  <h3 style="color:var(--green);margin:22px 0 10px">Itens do pedido</h3>
+<h3 style="color:var(--green);margin:22px 0 10px">Itens do pedido</h3>
 
-  <div id="reviewItems"></div>
+<div id="reviewItems"></div>
 
-  <div class="review-total"><span>Total dos produtos</span><span id="reviewTotal"></span></div>
+<div class="review-total"><span>Total dos produtos</span><span id="reviewTotal"></span></div>
 
-  <div class="notice">O valor exibido corresponde aos produtos selecionados. O frete ainda não está calculado e será informado quando a loja tiver uma regra de entrega configurada.</div>
+<div class="notice">O valor exibido corresponde aos produtos selecionados. O frete ainda não está calculado e será informado quando a loja tiver uma regra de entrega configurada.</div>
 
-  <div class="notice">A confirmação nesta versão é apenas uma prévia local no navegador. O pedido ainda não é enviado à loja e nenhum pagamento é realizado.</div>
+<div class="notice">A confirmação nesta versão é apenas uma prévia local no navegador. O pedido ainda não é enviado à loja e nenhum pagamento é realizado.</div>
 
-  <button class="checkout-btn" onclick="confirmOrder()">CONFIRMAR PRÉVIA DO PEDIDO</button>
+<button class="checkout-btn" onclick="confirmOrder()">CONFIRMAR PRÉVIA DO PEDIDO</button>
 
-  <button class="secondary-btn" onclick="backToCheckout()">EDITAR DADOS</button>
+<button class="secondary-btn" onclick="backToCheckout()">EDITAR DADOS</button>
 
- </div>
+</div>
 
 </section>
 
 <section id="confirmationPage" class="page hidden">
 
- <div class="panel" style="text-align:center;padding:30px 20px">
+<div class="panel" style="text-align:center;padding:30px 20px">
 
-  <div class="success-mark">✓</div>
+<div class="success-mark">✓</div>
 
-  <h1 class="page-title">Prévia concluída!</h1>
+<h1 class="page-title">Prévia concluída!</h1>
 
-  <p class="page-sub">Sua conferência foi concluída neste navegador.</p>
+<p class="page-sub">Sua conferência foi concluída neste navegador.</p>
 
-  <div class="notice" id="confirmationDetails"></div>
+<div class="notice" id="confirmationDetails"></div>
 
-  <p class="form-note">Atenção: isso não representa um pedido recebido pela VIGORX, reserva de estoque ou pagamento aprovado. Para receber pedidos de verdade, será necessário conectar um sistema de pedidos ao servidor.</p>
+<p class="form-note">Atenção: isso não representa um pedido recebido pela VIGORX, reserva de estoque ou pagamento aprovado. Para receber pedidos de verdade, será necessário conectar um sistema de pedidos ao servidor.</p>
 
-  <button class="checkout-btn" onclick="newShopping()">VOLTAR À LOJA</button>
+<button class="checkout-btn" onclick="newShopping()">VOLTAR À LOJA</button>
 
- </div>
+</div>
 
 </section>
 
 <section id="privacyPage" class="page hidden">
 
- <a href="#" class="back-link" onclick="backToStore();return false">← Voltar para a loja</a>
+<a href="#" class="back-link" onclick="backToStore();return false">← Voltar para a loja</a>
 
- <h1 class="page-title">Política de Privacidade</h1>
+<h1 class="page-title">Política de Privacidade</h1>
 
- <p class="page-sub">Informações sobre os dados preenchidos nesta versão da loja VIGORX.</p>
+<p class="page-sub">Informações sobre os dados preenchidos nesta versão da loja VIGORX.</p>
 
- <div class="panel policy-text">
+<div class="panel policy-text">
 
-  <h3>1. Sobre esta política</h3>
+<h3>1. Sobre esta política</h3>
 
-  <p>A VIGORX valoriza a privacidade dos visitantes. Esta página explica como os dados informados durante a navegação são tratados nesta versão do site.</p>
+<p>A VIGORX valoriza a privacidade dos visitantes. Esta página explica como os dados informados durante a navegação são tratados nesta versão do site.</p>
 
-  <h3>2. Dados informados</h3>
+<h3>2. Dados informados</h3>
 
-  <p>O formulário de checkout pode solicitar nome, telefone, e-mail opcional e endereço de entrega para permitir a visualização de uma prévia de pedido.</p>
+<p>O formulário de checkout pode solicitar nome, telefone, e-mail opcional e endereço de entrega para permitir a visualização de uma prévia de pedido.</p>
 
-  <h3>3. Funcionamento atual</h3>
+<h3>3. Funcionamento atual</h3>
 
-  <p>Nesta versão, os dados do formulário são utilizados localmente no navegador para montar a revisão do pedido. O site ainda não transmite esses dados para um sistema de pedidos ou para a equipe da loja.</p>
+<p>Nesta versão, os dados do formulário são utilizados localmente no navegador para montar a revisão do pedido. O site ainda não transmite esses dados para um sistema de pedidos ou para a equipe da loja.</p>
 
-  <h3>4. Armazenamento</h3>
+<h3>4. Armazenamento</h3>
 
-  <p>Os itens do carrinho podem ser guardados no armazenamento local do navegador para que permaneçam disponíveis após atualizar a página. Evite utilizar dispositivos compartilhados para preencher informações pessoais.</p>
+<p>Os itens do carrinho podem ser guardados no armazenamento local do navegador para que permaneçam disponíveis após atualizar a página. Evite utilizar dispositivos compartilhados para preencher informações pessoais.</p>
 
-  <h3>5. Pagamentos</h3>
+<h3>5. Pagamentos</h3>
 
-  <p>O checkout ainda não processa pagamentos. A integração com a CashinPay não está ativa nesta versão. Não informe dados de cartão ou senhas neste site.</p>
+<p>O checkout ainda não processa pagamentos. A integração com a CashinPay não está ativa nesta versão. Não informe dados de cartão ou senhas neste site.</p>
 
-  <h3>6. Segurança e direitos</h3>
+<h3>6. Segurança e direitos</h3>
 
-  <p>Quando o sistema de pedidos for integrado, esta política deverá ser revisada para explicar os dados efetivamente coletados, a finalidade, o período de armazenamento, os operadores envolvidos e os canais para exercício dos direitos previstos na LGPD.</p>
+<p>Quando o sistema de pedidos for integrado, esta política deverá ser revisada para explicar os dados efetivamente coletados, a finalidade, o período de armazenamento, os operadores envolvidos e os canais para exercício dos direitos previstos na LGPD.</p>
 
-  <h3>7. Atualizações</h3>
+<h3>7. Atualizações</h3>
 
-  <p>Esta política poderá ser atualizada quando novas funcionalidades forem ativadas.</p>
+<p>Esta política poderá ser atualizada quando novas funcionalidades forem ativadas.</p>
 
-  <p><strong>VIGORX — Sua força. Sua evolução.</strong></p>
+<p><strong>VIGORX — Sua força. Sua evolução.</strong></p>
 
- </div>
+</div>
 
 </section>
 
+<section id="detailPage" class="page hidden"><div id="detailContent"></div></section>
+
 <footer>
 
- <strong>VIGORX</strong><br>
+<strong>VIGORX</strong><br>
 
- Sua força. Sua evolução.<br>
+Sua força. Sua evolução.<br>
 
- <a href="#privacidade" onclick="showPrivacy()">Política de Privacidade</a><br>
+<a href="#privacidade" onclick="showPrivacy()">Política de Privacidade</a><br>
 
- <span>© 2026 VIGORX. Todos os direitos reservados.</span>
+<span>© 2026 VIGORX. Todos os direitos reservados.</span>
 
 </footer>
 
 <script>
 
-const products = [
+const products=[
 
 {id:1,name:"Creatina Monohidratada 100g",price:39.90,cat:"Suplementos",emoji:"🥤",desc:"Suplemento de creatina monohidratada em embalagem de 100g. Confira o rótulo, a composição e as orientações do fabricante antes do consumo."},
 
@@ -638,7 +690,7 @@ const products = [
 
 ];
 
-const kits = [
+const kits=[
 
 {id:101,name:"VIGORX Iniciante",price:104.90,emoji:"🎯",desc:"Uma seleção de acessórios para começar sua rotina de treinos.",items:"Shaker 600ml, luvas de academia, toalha fitness e kit mini bands."},
 
@@ -662,51 +714,43 @@ let activeCategory="Todos";
 
 let customerData={};
 
-function money(value){
-
- return Number(value).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
-
-}
+function money(value){return Number(value).toLocaleString("pt-BR",{style:"currency",currency:"BRL"})}
 
 function toggleMenu(){document.getElementById("menu").classList.toggle("open")}
 
 function closeMenu(){document.getElementById("menu").classList.remove("open")}
 
-function safeText(value){
-
- return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-
-}
+function safeText(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 
 function saveCart(){
 
- try{localStorage.setItem("vigorx_cart",JSON.stringify(cart))}catch(e){}
+try{localStorage.setItem("vigorx_cart",JSON.stringify(cart))}catch(e){}
 
 }
 
 function loadCart(){
 
- try{
+try{
 
-  const saved=JSON.parse(localStorage.getItem("vigorx_cart")||"{}");
+const saved=JSON.parse(localStorage.getItem("vigorx_cart")||"{}");
 
-  if(saved&&typeof saved==="object"&&!Array.isArray(saved)){
+if(saved&&typeof saved==="object"&&!Array.isArray(saved)){
 
-   Object.values(saved).forEach(item=>{
+Object.values(saved).forEach(item=>{
 
-    if(item&&Number.isInteger(item.id)&&Number.isInteger(item.qty)&&item.qty>0&&item.qty<1000){
+if(item&&Number.isInteger(item.id)&&Number.isInteger(item.qty)&&item.qty>0&&item.qty<1000){
 
-     const original=[...products,...kits].find(p=>p.id===item.id);
+const original=[...products,...kits].find(p=>p.id===item.id);
 
-     if(original)cart[item.id]={...original,qty:item.qty};
+if(original)cart[item.id]={...original,qty:item.qty};
 
-    }
+}
 
-   });
+});
 
-  }
+}
 
- }catch(e){cart={}}
+}catch(e){cart={}}
 
 }
 
@@ -714,187 +758,237 @@ function getQuantity(id){return cart[id]?cart[id].qty:0}
 
 function addItem(item){
 
- if(!item)return;
+if(!item)return;
 
- if(!cart[item.id])cart[item.id]={...item,qty:0};
+if(!cart[item.id])cart[item.id]={...item,qty:0};
 
- cart[item.id].qty++;
+if(cart[item.id].qty>=999){alert("Limite de quantidade atingido.");return}
 
- saveCart();
+cart[item.id].qty++;
 
- renderAll();
+saveCart();
+
+renderAll();
 
 }
 
 function changeQuantity(id,amount){
 
- if(!cart[id])return;
+if(!cart[id])return;
 
- cart[id].qty+=amount;
+cart[id].qty+=amount;
 
- if(cart[id].qty<=0)delete cart[id];
+if(cart[id].qty<=0)delete cart[id];
 
- saveCart();
+if(cart[id]&&cart[id].qty>999)cart[id].qty=999;
 
- renderAll();
+saveCart();
 
-}
-
-function removeItem(id){
-
- delete cart[id];
-
- saveCart();
-
- renderAll();
+renderAll();
 
 }
+
+function removeItem(id){delete cart[id];saveCart();renderAll()}
 
 function changeProductQuantity(id,amount){
 
- const item=products.find(p=>p.id===id);
+const item=products.find(p=>p.id===id);
 
- if(amount>0)addItem(item);
-
- else changeQuantity(id,amount);
+if(amount>0)addItem(item);else changeQuantity(id,amount);
 
 }
 
 function renderFilters(){
 
- const categories=["Todos",...new Set(products.map(p=>p.cat))];
+const categories=["Todos",...new Set(products.map(p=>p.cat))];
 
- document.getElementById("filters").innerHTML=categories.map(cat=>
+document.getElementById("filters").innerHTML=categories.map(cat=>
 
- `<button class="filter-btn ${activeCategory===cat?"active":""}" onclick="setCategory('${safeText(cat)}')">${safeText(cat)}</button>`
+`<button class="filter-btn ${activeCategory===cat?"active":""}" onclick="setCategory('${safeText(cat)}')">${safeText(cat)}</button>`
 
- ).join("");
+).join("");
 
 }
 
 function setCategory(cat){
 
- activeCategory=cat;
+activeCategory=cat;
 
- renderFilters();
+renderFilters();
 
- renderProducts();
+renderProducts();
+
+}
+
+function chooseCategory(cat){
+
+activeCategory=cat;
+
+renderFilters();
+
+renderProducts();
+
+document.getElementById("produtos").scrollIntoView({behavior:"smooth"});
+
+}
+
+function clearFilters(){
+
+activeCategory="Todos";
+
+document.getElementById("productSearch").value="";
+
+document.getElementById("productSort").value="default";
+
+renderFilters();
+
+renderProducts();
 
 }
 
 function renderProducts(){
 
- const filtered=activeCategory==="Todos"?products:products.filter(p=>p.cat===activeCategory);
+const search=(document.getElementById("productSearch")?.value||"").trim().toLocaleLowerCase("pt-BR");
 
- document.getElementById("productsGrid").innerHTML=filtered.map(p=>`
+let filtered=products.filter(p=>{
 
- <article class="product-card">
+const categoryMatch=activeCategory==="Todos"||p.cat===activeCategory;
 
-  <div class="product-visual">${p.emoji}</div>
+const searchMatch=(p.name+" "+p.cat+" "+p.desc).toLocaleLowerCase("pt-BR").includes(search);
 
-  <div class="product-info">
+return categoryMatch&&searchMatch;
 
-   <span class="category">${safeText(p.cat)}</span>
+});
 
-   <h3>${safeText(p.name)}</h3>
+const sort=document.getElementById("productSort")?.value||"default";
 
-   <div class="price">${money(p.price)}</div>
+if(sort==="name")filtered.sort((a,b)=>a.name.localeCompare(b.name,"pt-BR"));
 
-   <div class="product-quantity">
+if(sort==="priceAsc")filtered.sort((a,b)=>a.price-b.price);
 
-    <button class="qty-btn" onclick="changeProductQuantity(${p.id},-1)" ${getQuantity(p.id)===0?"disabled":""}>−</button>
+if(sort==="priceDesc")filtered.sort((a,b)=>b.price-a.price);
 
-    <span class="qty-number">${getQuantity(p.id)}</span>
+document.getElementById("resultsCount").textContent=filtered.length+" produto(s) encontrado(s)";
 
-    <button class="qty-btn" onclick="changeProductQuantity(${p.id},1)">+</button>
+const grid=document.getElementById("productsGrid");
 
-   </div>
+if(!filtered.length){
 
-   <button class="details-btn" onclick="showDetails('product',${p.id})">VER DETALHES</button>
+grid.innerHTML='<div class="no-results"><strong>Nenhum produto encontrado.</strong>Tente outro nome ou remova os filtros.<br><button class="clear-btn" style="margin-top:12px" onclick="clearFilters()">LIMPAR BUSCA</button></div>';
 
-  </div>
+return;
 
- </article>`).join("");
+}
+
+grid.innerHTML=filtered.map(p=>`
+
+<article class="product-card">
+
+<div class="product-visual">${p.emoji}</div>
+
+<div class="product-info">
+
+<span class="category">${safeText(p.cat)}</span>
+
+<h3>${safeText(p.name)}</h3>
+
+<div class="price">${money(p.price)}</div>
+
+<div class="product-quantity">
+
+<button class="qty-btn" onclick="changeProductQuantity(${p.id},-1)" ${getQuantity(p.id)===0?"disabled":""} aria-label="Diminuir ${safeText(p.name)}">−</button>
+
+<span class="qty-number">${getQuantity(p.id)}</span>
+
+<button class="qty-btn" onclick="changeProductQuantity(${p.id},1)" aria-label="Adicionar ${safeText(p.name)}">+</button>
+
+</div>
+
+<button class="details-btn" onclick="showDetails('product',${p.id})">VER DETALHES</button>
+
+</div>
+
+</article>`).join("");
 
 }
 
 function renderKits(){
 
- document.getElementById("kitsGrid").innerHTML=kits.map(k=>`
+document.getElementById("kitsGrid").innerHTML=kits.map(k=>`
 
- <article class="kit-card">
+<article class="kit-card">
 
-  <div class="kit-visual">${k.emoji}</div>
+<div class="kit-visual"><span class="visual-tag">KIT ESPECIAL</span>${k.emoji}</div>
 
-  <div class="kit-info">
+<div class="kit-info">
 
-   <span class="category">KIT ESPECIAL</span>
+<span class="category">COMBO VIGORX</span>
 
-   <h3>${safeText(k.name)}</h3>
+<h3>${safeText(k.name)}</h3>
 
-   <p>${safeText(k.desc)}</p>
+<p>${safeText(k.desc)}</p>
 
-   <div class="price">${money(k.price)}</div>
+<div class="price">${money(k.price)}</div>
 
-   <button class="details-btn" onclick="showDetails('kit',${k.id})">VER COMPOSIÇÃO</button>
+<button class="details-btn" onclick="showDetails('kit',${k.id})">VER COMPOSIÇÃO</button>
 
-   <button class="buy-btn" style="margin-top:9px" onclick="addItem(kits.find(x=>x.id===${k.id}))">ADICIONAR KIT</button>
+<button class="buy-btn" style="margin-top:9px" onclick="addItem(kits.find(x=>x.id===${k.id}))">ADICIONAR KIT</button>
 
-  </div>
+</div>
 
- </article>`).join("");
+</article>`).join("");
 
 }
 
 function renderCart(){
 
- const entries=Object.values(cart);
+const entries=Object.values(cart);
 
- const container=document.getElementById("cartItems");
+const container=document.getElementById("cartItems");
 
- if(entries.length===0){
+if(entries.length===0){
 
-  container.innerHTML='<p class="cart-empty">Seu carrinho está vazio. Escolha seus produtos ou kits para começar.</p>';
+container.innerHTML='<p class="cart-empty">Seu carrinho está vazio. Escolha seus produtos ou kits para começar.</p>';
 
- }else{
+}else{
 
-  container.innerHTML=entries.map(item=>`
+container.innerHTML=entries.map(item=>`
 
-   <div class="cart-item">
+<div class="cart-item">
 
-    <div class="cart-item-info">
+<div class="cart-item-info">
 
-     <strong>${safeText(item.name)}</strong>
+<strong>${safeText(item.name)}</strong>
 
-     <small>${money(item.price)} cada</small>
+<small>${money(item.price)} cada</small>
 
-     <small>Subtotal: ${money(item.price*item.qty)}</small>
+<small>Subtotal: ${money(item.price*item.qty)}</small>
 
-    </div>
+</div>
 
-    <div class="cart-controls">
+<div class="cart-controls">
 
-     <button onclick="changeQuantity(${item.id},-1)" aria-label="Diminuir">−</button>
+<button onclick="changeQuantity(${item.id},-1)" aria-label="Diminuir">−</button>
 
-     <strong>${item.qty}</strong>
+<strong>${item.qty}</strong>
 
-     <button onclick="changeQuantity(${item.id},1)" aria-label="Aumentar">+</button>
+<button onclick="changeQuantity(${item.id},1)" aria-label="Aumentar">+</button>
 
-     <button class="remove-btn" onclick="removeItem(${item.id})" aria-label="Remover">✕</button>
+<button class="remove-btn" onclick="removeItem(${item.id})" aria-label="Remover">✕</button>
 
-    </div>
+</div>
 
-   </div>`).join("");
+</div>`).join("");
 
- }
+}
 
- const total=entries.reduce((sum,item)=>sum+item.price*item.qty,0);
+const total=entries.reduce((sum,item)=>sum+item.price*item.qty,0);
 
- const count=entries.reduce((sum,item)=>sum+item.qty,0);
+const count=entries.reduce((sum,item)=>sum+item.qty,0);
 
- document.getElementById("cartTotal").textContent=money(total);
+document.getElementById("cartTotal").textContent=money(total);
 
- document.getElementById("cartCount").textContent=count+" itens";
+document.getElementById("cartCount").textContent=count+" itens";
 
 }
 
@@ -902,71 +996,67 @@ function renderAll(){renderProducts();renderCart()}
 
 function showDetails(type,id){
 
- const item=(type==="product"?products:kits).find(x=>x.id===id);
+const item=(type==="product"?products:kits).find(x=>x.id===id);
 
- if(!item)return;
+if(!item)return;
 
- const description=type==="product"?item.desc:item.desc;
+const extra=type==="kit"?`<div class="notice"><strong style="color:var(--green)">O QUE VEM NO KIT</strong><br>${safeText(item.items)}</div>`:"";
 
- const extra=type==="kit"?`<p style="margin-top:18px"><strong style="color:var(--green)">O QUE VEM NO KIT</strong><br>${safeText(item.items)}</p>`:"";
+document.getElementById("detailContent").innerHTML=`
 
- const content=`
+<div class="panel">
 
- <div class="panel">
+<a href="#" class="back-link" onclick="backToStore();return false">← Voltar para a loja</a>
 
-  <a href="#" class="back-link" onclick="backToStore();return false">← Voltar para a loja</a>
+<div class="detail-visual">${item.emoji}</div>
 
-  <div style="font-size:55px;margin:12px 0">${item.emoji}</div>
+<span class="category">${type==="product"?safeText(item.cat):"KIT ESPECIAL"}</span>
 
-  <span class="category">${type==="product"?safeText(item.cat):"KIT ESPECIAL"}</span>
+<h1 class="page-title">${safeText(item.name)}</h1>
 
-  <h1 class="page-title">${safeText(item.name)}</h1>
+<p class="page-sub">${safeText(item.desc)}</p>
 
-  <p class="page-sub">${safeText(description)}</p>
+${extra}
 
-  ${extra}
+<div class="price">${money(item.price)}</div>
 
-  <div class="price">${money(item.price)}</div>
+<button class="checkout-btn" onclick="addItemById(${item.id});backToStore()">ADICIONAR AO CARRINHO</button>
 
-  <button class="checkout-btn" onclick="addItemById(${item.id});backToStore()">ADICIONAR AO CARRINHO</button>
+</div>`;
 
- </div>`;
-
- showPage("detailPage");
-
- document.getElementById("detailContent").innerHTML=content;
+showPage("detailPage");
 
 }
 
 function addItemById(id){
 
- const item=[...products,...kits].find(x=>x.id===id);
+const item=[...products,...kits].find(x=>x.id===id);
 
- if(item)addItem(item);
+if(item)addItem(item);
 
 }
 
 function showPage(id){
 
- document.getElementById("storePage").classList.add("hidden");
+document.getElementById("storePage").classList.add("hidden");
 
- ["checkoutPage","reviewPage","confirmationPage","privacyPage","detailPage"].forEach(x=>document.getElementById(x).classList.add("hidden"));
+["checkoutPage","reviewPage","confirmationPage","privacyPage","detailPage"].forEach(x=>document.getElementById(x).classList.add("hidden"));
 
- document.getElementById(id).classList.remove("hidden");
+document.getElementById(id).classList.remove("hidden");
 
- window.scrollTo({top:0,behavior:"smooth"});
+window.scrollTo({top:0,behavior:"smooth"});
 
- closeMenu();
+closeMenu();
 
 }
 
 function backToStore(){
 
- document.getElementById("storePage").classList.remove("hidden");
+document.getElementById("storePage").classList.remove("hidden");
 
- ["checkoutPage","reviewPage","confirmationPage","privacyPage","detailPage"].forEach(x=>document.getElementById(x).classList.add("hidden"));
+["checkoutPage","reviewPage","confirmationPage","privacyPage","detailPage"].forEach(x=>document.getElementById(x).classList.add("hidden"));
 
- window.scrollTo({top:0,behavior:"smooth"});
+window.scrollTo({top:0,behavior:"smooth"});
 
 }
 
@@ -974,23 +1064,17 @@ function showPrivacy(){showPage("privacyPage")}
 
 function goToProducts(){
 
- backToStore();
+backToStore();
 
- setTimeout(()=>document.getElementById("produtos").scrollIntoView({behavior:"smooth"}),50);
+setTimeout(()=>document.getElementById("produtos").scrollIntoView({behavior:"smooth"}),50);
 
 }
 
 function startCheckout(){
 
- if(Object.keys(cart).length===0){
+if(Object.keys(cart).length===0){alert("Seu carrinho está vazio. Adicione algum produto primeiro.");return}
 
-  alert("Seu carrinho está vazio. Adicione algum produto primeiro.");
-
-  return;
-
- }
-
- showPage("checkoutPage");
+showPage("checkoutPage");
 
 }
 
@@ -998,105 +1082,95 @@ function backToCheckout(){showPage("checkoutPage")}
 
 function getCustomerForm(){
 
- const form=document.getElementById("customerForm");
+const data=new FormData(document.getElementById("customerForm"));
 
- const data=new FormData(form);
-
- return Object.fromEntries(data.entries());
+return Object.fromEntries(data.entries());
 
 }
 
 document.getElementById("customerForm").addEventListener("submit",function(event){
 
- event.preventDefault();
+event.preventDefault();
 
- if(!this.reportValidity())return;
+if(!this.reportValidity())return;
 
- if(!document.getElementById("privacyAccepted").checked){
+if(!document.getElementById("privacyAccepted").checked){
 
-  alert("É necessário concordar com a Política de Privacidade para continuar.");
+alert("É necessário concordar com a Política de Privacidade para continuar.");
 
-  return;
+return;
 
- }
+}
 
- customerData=getCustomerForm();
+customerData=getCustomerForm();
 
- renderReview();
+renderReview();
 
- showPage("reviewPage");
+showPage("reviewPage");
 
 });
 
 function renderReview(){
 
- const address=[customerData.street+", "+customerData.number,customerData.complement,customerData.neighborhood,customerData.city+" - "+customerData.state,"CEP: "+customerData.zip].filter(Boolean).join(", ");
+const address=[customerData.street+", "+customerData.number,customerData.complement,customerData.neighborhood,customerData.city+" - "+customerData.state,"CEP: "+customerData.zip].filter(Boolean).join(", ");
 
- document.getElementById("reviewCustomer").innerHTML=`
+document.getElementById("reviewCustomer").innerHTML=`
 
- <div class="review-line"><span>Nome</span><span>${safeText(customerData.name)}</span></div>
+<div class="review-line"><span>Nome</span><span>${safeText(customerData.name)}</span></div>
 
- <div class="review-line"><span>Telefone</span><span>${safeText(customerData.phone)}</span></div>
+<div class="review-line"><span>Telefone</span><span>${safeText(customerData.phone)}</span></div>
 
- ${customerData.email?`<div class="review-line"><span>E-mail</span><span>${safeText(customerData.email)}</span></div>`:""}
+${customerData.email?`<div class="review-line"><span>E-mail</span><span>${safeText(customerData.email)}</span></div>`:""}
 
- <div class="review-line"><span>Endereço</span><span>${safeText(address)}</span></div>
+<div class="review-line"><span>Endereço</span><span>${safeText(address)}</span></div>
 
- ${customerData.reference?`<div class="review-line"><span>Referência</span><span>${safeText(customerData.reference)}</span></div>`:""}`;
+${customerData.reference?`<div class="review-line"><span>Referência</span><span>${safeText(customerData.reference)}</span></div>`:""}`;
 
- const entries=Object.values(cart);
+const entries=Object.values(cart);
 
- document.getElementById("reviewItems").innerHTML=entries.map(item=>
+document.getElementById("reviewItems").innerHTML=entries.map(item=>
 
- `<div class="review-line"><span>${item.qty} × ${safeText(item.name)}</span><span>${money(item.price*item.qty)}</span></div>`
+`<div class="review-line"><span>${item.qty} × ${safeText(item.name)}</span><span>${money(item.price*item.qty)}</span></div>`
 
- ).join("");
+).join("");
 
- const total=entries.reduce((sum,item)=>sum+item.price*item.qty,0);
+const total=entries.reduce((sum,item)=>sum+item.price*item.qty,0);
 
- document.getElementById("reviewTotal").textContent=money(total);
+document.getElementById("reviewTotal").textContent=money(total);
 
 }
 
 function confirmOrder(){
 
- if(Object.keys(cart).length===0){
+if(Object.keys(cart).length===0){alert("Seu carrinho está vazio.");backToStore();return}
 
-  alert("Seu carrinho está vazio.");
+const total=Object.values(cart).reduce((sum,item)=>sum+item.price*item.qty,0);
 
-  backToStore();
+const reference="VX-"+Date.now().toString().slice(-8);
 
-  return;
+document.getElementById("confirmationDetails").innerHTML=
 
- }
+`<strong>Referência local: ${reference}</strong><br>Total dos produtos: ${money(total)}<br><br>Esta referência existe apenas nesta tela. Nenhum pedido foi transmitido à VIGORX.`;
 
- const total=Object.values(cart).reduce((sum,item)=>sum+item.price*item.qty,0);
-
- const reference="VX-"+Date.now().toString().slice(-8);
-
- document.getElementById("confirmationDetails").innerHTML=
-
- `<strong>Referência local: ${reference}</strong><br>Total dos produtos: ${money(total)}<br><br>Esta referência existe apenas nesta tela. Nenhum pedido foi transmitido à VIGORX.`;
-
- showPage("confirmationPage");
+showPage("confirmationPage");
 
 }
 
 function newShopping(){
 
- cart={};
+cart={};
 
- saveCart();
+saveCart();
 
- renderAll();
+renderAll();
 
- document.getElementById("customerForm").reset();
+document.getElementById("customerForm").reset();
 
- customerData={};
+customerData={};
 
- backToStore();
+backToStore();
 
- goToProducts();
+goToProducts();
 
 }
 
@@ -1111,12 +1185,6 @@ renderKits();
 renderCart();
 
 </script>
-
-<section id="detailPage" class="page hidden">
-
- <div id="detailContent"></div>
-
-</section>
 
 </body>
 
