@@ -1,3 +1,5 @@
+
+
 <!DOCTYPE html>
 
 <html lang="pt-BR">
@@ -18,63 +20,285 @@
 
 :root{--bg:#090b09;--card:#151915;--green:#b7ff28;--white:#f5f5f2;--muted:#a6ada3;--line:#293126;--red:#ff7777}
 
-*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:90px}body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--white)}
+*{box-sizing:border-box;margin:0;padding:0}
 
-button,input,select,textarea{font:inherit}button,a{-webkit-tap-highlight-color:transparent}button{cursor:pointer}a{color:inherit;text-decoration:none}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+
+body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--white)}
+
+button,input,select,textarea{font:inherit}
+
+button,a{-webkit-tap-highlight-color:transparent}
+
+button{cursor:pointer}
+
+a{color:inherit;text-decoration:none}
 
 header{position:sticky;top:0;z-index:30;background:#090b09ee;border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
 
 .topbar{max-width:1200px;margin:auto;padding:13px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 
-.brand-logo-link{display:flex;align-items:center;justify-content:center;flex:1;min-width:0}.brand-logo{display:block;width:clamp(135px,22vw,190px);max-height:58px;height:auto;object-fit:contain}
+.brand-logo-link{display:flex;align-items:center;justify-content:center;flex:1;min-width:0}
 
-.header-actions{display:flex;align-items:center;gap:8px}.icon-btn{background:#171d16;color:white;border:1px solid #35402f;border-radius:10px;padding:10px 13px;font-size:19px}.cart-top{font-size:12px;color:var(--green);font-weight:bold;white-space:nowrap}
+.brand-logo{display:block;width:clamp(135px,22vw,190px);max-height:58px;height:auto;object-fit:contain}
 
-.menu{display:none;background:#111610;border-top:1px solid var(--line);padding:10px 20px}.menu.open{display:block}.menu a{display:block;padding:13px 5px;border-bottom:1px solid var(--line)}.menu a:last-child{border:0}
+.header-actions{display:flex;align-items:center;gap:8px}
 
-.hero{max-width:1200px;margin:auto;padding:58px 20px 48px;text-align:center}.hero-tag{display:inline-block;border:1px solid #526b2c;color:var(--green);padding:8px 14px;border-radius:30px;font-size:11px;letter-spacing:2px;margin-bottom:20px}
+.icon-btn{background:#171d16;color:white;border:1px solid #35402f;border-radius:10px;padding:10px 13px;font-size:19px}
 
-.hero h1{font-size:clamp(36px,7vw,65px);font-weight:900;line-height:1.04}.hero h1 span{color:var(--green)}.hero p{color:var(--muted);margin:18px auto 25px;max-width:570px;line-height:1.7}
+.cart-top{font-size:12px;color:var(--green);font-weight:bold;white-space:nowrap}
+
+.menu{display:none;background:#111610;border-top:1px solid var(--line);padding:10px 20px}
+
+.menu.open{display:block}
+
+.menu a{display:block;padding:13px 5px;border-bottom:1px solid var(--line)}
+
+.menu a:last-child{border:0}
+
+.hero{max-width:1200px;margin:auto;padding:58px 20px 48px;text-align:center}
+
+.hero-tag{display:inline-block;border:1px solid #526b2c;color:var(--green);padding:8px 14px;border-radius:30px;font-size:11px;letter-spacing:2px;margin-bottom:20px}
+
+.hero h1{font-size:clamp(36px,7vw,65px);font-weight:900;line-height:1.04}
+
+.hero h1 span{color:var(--green)}
+
+.hero p{color:var(--muted);margin:18px auto 25px;max-width:570px;line-height:1.7}
 
 .main-btn,.buy-btn{background:var(--green);color:#10140b;border:0;border-radius:9px;padding:13px 19px;font-weight:900}
 
-.section{max-width:1200px;margin:auto;padding:30px 18px 42px}.section-title{font-size:27px;margin-bottom:8px}.section-sub{color:var(--muted);font-size:14px;margin-bottom:22px;line-height:1.6}
+.section{max-width:1200px;margin:auto;padding:30px 18px 42px}
 
-.featured-wrap{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.featured-card{background:linear-gradient(140deg,#20291c,#111610);border:1px solid #35402f;border-radius:13px;padding:19px;min-height:145px;display:flex;flex-direction:column;justify-content:space-between}
+.section-title{font-size:27px;margin-bottom:8px}
 
-.featured-card .symbol{font-size:30px}.featured-card strong{font-size:16px;margin:9px 0 5px;display:block}.featured-card span{font-size:12px;color:var(--muted);line-height:1.5}.featured-card button{align-self:flex-start;margin-top:13px;background:transparent;color:var(--green);border:0;font-size:12px;font-weight:bold}
+.section-sub{color:var(--muted);font-size:14px;margin-bottom:22px;line-height:1.6}
 
-.search-tools{display:grid;grid-template-columns:1fr 210px;gap:10px;margin-bottom:15px}.search-box{position:relative}.search-box input,.sort-select{width:100%;background:#111610;color:white;border:1px solid #35402f;border-radius:10px;padding:14px;font-size:14px;outline:none}.search-box input:focus,.sort-select:focus{border-color:var(--green)}.search-box input{padding-left:42px}.search-icon{position:absolute;left:14px;top:13px;color:var(--green);font-size:17px}
+.featured-wrap{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
 
-.filters{display:flex;gap:8px;overflow-x:auto;padding:3px 0 16px}.filter-btn{white-space:nowrap;background:#171d16;color:#ddd;border:1px solid #35402f;border-radius:30px;padding:9px 14px;font-size:12px}.filter-btn.active{background:var(--green);color:#111;border-color:var(--green);font-weight:bold}
+.featured-card{background:linear-gradient(140deg,#20291c,#111610);border:1px solid #35402f;border-radius:13px;padding:19px;min-height:145px;display:flex;flex-direction:column;justify-content:space-between}
 
-.results-line{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--muted);font-size:12px;margin:0 0 14px}.clear-btn{border:0;background:transparent;color:var(--green);font-size:12px;font-weight:bold}
+.featured-card .symbol{font-size:30px}
 
-.products-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.product-card{background:var(--card);border:1px solid var(--line);border-radius:13px;overflow:hidden;display:flex;flex-direction:column;min-width:0;transition:transform .2s,border-color .2s}.product-card:hover{transform:translateY(-3px);border-color:#526b2c}
+.featured-card strong{font-size:16px;margin:9px 0 5px;display:block}
 
-.product-visual{height:175px;background:linear-gradient(140deg,#20291c,#101410);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}.product-visual img{width:100%;height:100%;object-fit:contain;padding:12px}.photo-placeholder{font-size:12px;letter-spacing:1px;color:#8d9a83;text-align:center;padding:15px}.visual-tag{position:absolute;top:10px;left:10px;background:var(--green);color:#111;padding:5px 8px;border-radius:20px;font-size:9px;font-weight:900}
+.featured-card span{font-size:12px;color:var(--muted);line-height:1.5}
 
-.product-info{padding:14px;display:flex;flex-direction:column;flex:1}.category{color:var(--green);font-size:10px;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}.product-info h3{font-size:15px;line-height:1.4;min-height:40px}.price{font-size:19px;font-weight:900;margin:12px 0}.product-note{font-size:12px;color:var(--muted);line-height:1.5;margin:5px 0 12px}.details-btn{background:transparent;border:1px solid #526b2c;color:var(--green);border-radius:8px;padding:10px;margin-top:auto;font-size:11px;font-weight:bold}.no-results{grid-column:1/-1;text-align:center;background:var(--card);border:1px dashed #526b2c;border-radius:13px;padding:35px 18px;color:var(--muted);line-height:1.7}.no-results strong{display:block;color:white;margin-bottom:7px}
+.featured-card button{align-self:flex-start;margin-top:13px;background:transparent;color:var(--green);border:0;font-size:12px;font-weight:bold}
 
-.cart-box,.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}.cart-empty{color:var(--muted);padding:15px 0;line-height:1.6}.cart-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}.cart-item-info{flex:1;min-width:0}.cart-item-info strong{display:block;font-size:14px;overflow-wrap:anywhere}.cart-item-info small{display:block;color:var(--muted);margin-top:5px}.cart-controls{display:flex;align-items:center;gap:7px;flex-shrink:0}.cart-controls button{width:29px;height:29px;border-radius:7px;border:1px solid #526b2c;background:#20291c;color:var(--green);font-size:18px}.remove-btn{background:transparent!important;border:0!important;color:var(--red)!important}
+.search-tools{display:grid;grid-template-columns:1fr 210px;gap:10px;margin-bottom:15px}
 
-.cart-total{display:flex;justify-content:space-between;font-size:21px;font-weight:900;margin:20px 0}.checkout-btn{width:100%;padding:15px;background:var(--green);border:0;border-radius:9px;font-weight:900;font-size:15px;color:#10140b}.checkout-btn:disabled{opacity:.6;cursor:wait}.secondary-btn{width:100%;padding:13px;background:#20291c;border:1px solid #526b2c;border-radius:9px;color:var(--green);font-weight:bold;margin-top:10px}.hidden{display:none!important}
+.search-box{position:relative}
 
-.page{max-width:850px;margin:25px auto 50px;padding:0 18px}.page-title{font-size:28px;margin-bottom:9px}.page-sub{color:var(--muted);font-size:14px;line-height:1.6;margin-bottom:22px}
+.search-box input,.sort-select{width:100%;background:#111610;color:white;border:1px solid #35402f;border-radius:10px;padding:14px;font-size:14px;outline:none}
 
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}.field label{font-size:12px;color:#d9e0d5;font-weight:bold}.field input,.field textarea,.field select{width:100%;background:#0e120e;color:white;border:1px solid #394535;border-radius:8px;padding:13px;font-size:14px;outline:none}.field input:focus,.field textarea:focus{border-color:var(--green)}.field textarea{min-height:85px;resize:vertical}.form-note{color:var(--muted);font-size:12px;line-height:1.6;margin:15px 0}.check-row{display:flex;align-items:flex-start;gap:9px;color:var(--muted);font-size:12px;line-height:1.5;margin:16px 0}.check-row input{margin-top:2px;accent-color:var(--green)}
+.search-box input:focus,.sort-select:focus{border-color:var(--green)}
 
-.review-line{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}.review-line span:last-child{text-align:right;overflow-wrap:anywhere}.review-total{font-size:20px;font-weight:900;display:flex;justify-content:space-between;gap:10px;margin:20px 0}.notice{background:#20291c;border:1px solid #526b2c;border-radius:10px;padding:13px;color:#dce9d2;font-size:12px;line-height:1.6;margin:15px 0}.success-mark{font-size:52px;color:var(--green);margin-bottom:12px}.policy-text{color:#c2c9bf;font-size:14px;line-height:1.8}.policy-text h3{color:var(--green);margin:20px 0 7px;font-size:16px}.policy-text p{margin-bottom:10px}.back-link{display:inline-block;color:var(--green);font-size:13px;margin-bottom:18px}.detail-visual{text-align:center;padding:20px}.detail-visual img{max-width:100%;max-height:260px;object-fit:contain}
+.search-box input{padding-left:42px}
 
-.payment-panel{text-align:center;padding:25px 18px}.payment-qr-wrap{background:#fff;border-radius:14px;padding:14px;width:min(100%,280px);margin:20px auto;display:flex;justify-content:center;align-items:center;min-height:260px}#pixQrImage{display:block;width:240px;height:240px;max-width:100%;object-fit:contain}.pix-code{width:100%;min-height:105px;resize:none;background:#0e120e;color:#fff;border:1px solid #526b2c;border-radius:9px;padding:12px;font-size:12px;line-height:1.5;overflow-wrap:anywhere}.copy-btn{width:100%;padding:14px;background:var(--green);color:#10140b;border:0;border-radius:9px;font-weight:900;margin-top:10px}.payment-status{font-size:14px;font-weight:bold;color:var(--green);margin:12px 0}.payment-error{color:#ffd1d1;background:#351b1b;border:1px solid #713838;border-radius:9px;padding:12px;font-size:13px;line-height:1.5;margin:14px 0}
+.search-icon{position:absolute;left:14px;top:13px;color:var(--green);font-size:17px}
 
-footer{border-top:1px solid var(--line);text-align:center;padding:30px 15px;color:var(--muted);font-size:12px;line-height:1.9}footer strong{color:var(--green);font-size:18px;letter-spacing:2px}footer a{color:var(--green);text-decoration:underline}
+.filters{display:flex;gap:8px;overflow-x:auto;padding:3px 0 16px}
 
-#splash{position:fixed;inset:0;background:#070907;z-index:100;display:flex;align-items:center;justify-content:center;flex-direction:column;animation:hideSplash .7s ease 1.5s forwards}.splash-logo{font-size:clamp(48px,13vw,82px);font-weight:1000;letter-spacing:5px;color:var(--green);text-shadow:0 0 30px #aaff4480;animation:pulse 1s infinite alternate}.splash-line{width:150px;height:3px;background:#26351c;margin-top:22px;overflow:hidden}.splash-line:after{content:"";display:block;height:100%;width:45%;background:var(--green);animation:load 1.3s ease forwards}.splash-tag{font-size:11px;letter-spacing:3px;margin-top:17px;color:#ddd}
+.filter-btn{white-space:nowrap;background:#171d16;color:#ddd;border:1px solid #35402f;border-radius:30px;padding:9px 14px;font-size:12px}
 
-@keyframes pulse{from{transform:scale(.96);opacity:.75}to{transform:scale(1.04);opacity:1}}@keyframes load{to{width:100%}}@keyframes hideSplash{to{opacity:0;visibility:hidden;pointer-events:none}}
+.filter-btn.active{background:var(--green);color:#111;border-color:var(--green);font-weight:bold}
 
-@media(max-width:900px){.products-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:650px){.products-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product-visual{height:125px}.product-info{padding:11px}.product-info h3{font-size:13px}.price{font-size:17px}.hero{padding-top:42px}.section-title{font-size:23px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.cart-item{align-items:flex-start}.cart-controls{gap:5px}.search-tools{grid-template-columns:1fr}.featured-wrap{grid-template-columns:1fr}.featured-card{min-height:125px}}@media(max-width:360px){.products-grid{grid-template-columns:1fr}}
+.results-line{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--muted);font-size:12px;margin:0 0 14px}
+
+.clear-btn{border:0;background:transparent;color:var(--green);font-size:12px;font-weight:bold}
+
+.products-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+
+.product-card{background:var(--card);border:1px solid var(--line);border-radius:13px;overflow:hidden;display:flex;flex-direction:column;min-width:0;transition:transform .2s,border-color .2s}
+
+.product-card:hover{transform:translateY(-3px);border-color:#526b2c}
+
+.product-visual{height:175px;background:linear-gradient(140deg,#20291c,#101410);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+
+.product-visual img{width:100%;height:100%;object-fit:contain;padding:12px}
+
+.photo-placeholder{font-size:12px;letter-spacing:1px;color:#8d9a83;text-align:center;padding:15px}
+
+.visual-tag{position:absolute;top:10px;left:10px;background:var(--green);color:#111;padding:5px 8px;border-radius:20px;font-size:9px;font-weight:900}
+
+.product-info{padding:14px;display:flex;flex-direction:column;flex:1}
+
+.category{color:var(--green);font-size:10px;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+
+.product-info h3{font-size:15px;line-height:1.4;min-height:40px}
+
+.price{font-size:19px;font-weight:900;margin:12px 0}
+
+.product-note{font-size:12px;color:var(--muted);line-height:1.5;margin:5px 0 12px}
+
+.details-btn{background:transparent;border:1px solid #526b2c;color:var(--green);border-radius:8px;padding:10px;margin-top:auto;font-size:11px;font-weight:bold}
+
+.no-results{grid-column:1/-1;text-align:center;background:var(--card);border:1px dashed #526b2c;border-radius:13px;padding:35px 18px;color:var(--muted);line-height:1.7}
+
+.no-results strong{display:block;color:white;margin-bottom:7px}
+
+.cart-box,.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+
+.cart-empty{color:var(--muted);padding:15px 0;line-height:1.6}
+
+.cart-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+
+.cart-item-info{flex:1;min-width:0}
+
+.cart-item-info strong{display:block;font-size:14px;overflow-wrap:anywhere}
+
+.cart-item-info small{display:block;color:var(--muted);margin-top:5px}
+
+.cart-controls{display:flex;align-items:center;gap:7px;flex-shrink:0}
+
+.cart-controls button{width:29px;height:29px;border-radius:7px;border:1px solid #526b2c;background:#20291c;color:var(--green);font-size:18px}
+
+.remove-btn{background:transparent!important;border:0!important;color:var(--red)!important}
+
+.cart-total{display:flex;justify-content:space-between;font-size:21px;font-weight:900;margin:20px 0}
+
+.checkout-btn{width:100%;padding:15px;background:var(--green);border:0;border-radius:9px;font-weight:900;font-size:15px;color:#10140b}
+
+.checkout-btn:disabled{opacity:.6;cursor:wait}
+
+.secondary-btn{width:100%;padding:13px;background:#20291c;border:1px solid #526b2c;border-radius:9px;color:var(--green);font-weight:bold;margin-top:10px}
+
+.hidden{display:none!important}
+
+.page{max-width:850px;margin:25px auto 50px;padding:0 18px}
+
+.page-title{font-size:28px;margin-bottom:9px}
+
+.page-sub{color:var(--muted);font-size:14px;line-height:1.6;margin-bottom:22px}
+
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+
+.field{display:flex;flex-direction:column;gap:7px}
+
+.field.full{grid-column:1/-1}
+
+.field label{font-size:12px;color:#d9e0d5;font-weight:bold}
+
+.field input,.field textarea,.field select{width:100%;background:#0e120e;color:white;border:1px solid #394535;border-radius:8px;padding:13px;font-size:14px;outline:none}
+
+.field input:focus,.field textarea:focus{border-color:var(--green)}
+
+.field textarea{min-height:85px;resize:vertical}
+
+.form-note{color:var(--muted);font-size:12px;line-height:1.6;margin:15px 0}
+
+.check-row{display:flex;align-items:flex-start;gap:9px;color:var(--muted);font-size:12px;line-height:1.5;margin:16px 0}
+
+.check-row input{margin-top:2px;accent-color:var(--green)}
+
+.review-line{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}
+
+.review-line span:last-child{text-align:right;overflow-wrap:anywhere}
+
+.review-total{font-size:20px;font-weight:900;display:flex;justify-content:space-between;gap:10px;margin:20px 0}
+
+.notice{background:#20291c;border:1px solid #526b2c;border-radius:10px;padding:13px;color:#dce9d2;font-size:12px;line-height:1.6;margin:15px 0}
+
+.success-mark{font-size:52px;color:var(--green);margin-bottom:12px}
+
+.policy-text{color:#c2c9bf;font-size:14px;line-height:1.8}
+
+.policy-text h3{color:var(--green);margin:20px 0 7px;font-size:16px}
+
+.policy-text p{margin-bottom:10px}
+
+.back-link{display:inline-block;color:var(--green);font-size:13px;margin-bottom:18px}
+
+.detail-visual{text-align:center;padding:20px}
+
+.detail-visual img{max-width:100%;max-height:260px;object-fit:contain}
+
+.specs-box{margin:20px 0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+
+.specs-title{padding:13px;background:#20291c;color:var(--green);font-size:14px;font-weight:900}
+
+.spec-row{display:grid;grid-template-columns:1fr 1.2fr;gap:12px;padding:11px 13px;border-top:1px solid var(--line);font-size:12px;line-height:1.5}
+
+.spec-row span:first-child{color:var(--muted)}
+
+.spec-row span:last-child{text-align:right;overflow-wrap:anywhere}
+
+.spec-row strong{text-align:right;overflow-wrap:anywhere}
+
+.spec-warning{background:#292516;border:1px solid #665526;color:#f0dfaa;padding:13px;border-radius:9px;font-size:12px;line-height:1.6;margin:15px 0}
+
+.payment-panel{text-align:center;padding:25px 18px}
+
+.payment-qr-wrap{background:#fff;border-radius:14px;padding:14px;width:min(100%,280px);margin:20px auto;display:flex;justify-content:center;align-items:center;min-height:260px}
+
+#pixQrImage{display:block;width:240px;height:240px;max-width:100%;object-fit:contain}
+
+.pix-code{width:100%;min-height:105px;resize:none;background:#0e120e;color:#fff;border:1px solid #526b2c;border-radius:9px;padding:12px;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+
+.copy-btn{width:100%;padding:14px;background:var(--green);color:#10140b;border:0;border-radius:9px;font-weight:900;margin-top:10px}
+
+.payment-status{font-size:14px;font-weight:bold;color:var(--green);margin:12px 0}
+
+.payment-error{color:#ffd1d1;background:#351b1b;border:1px solid #713838;border-radius:9px;padding:12px;font-size:13px;line-height:1.5;margin:14px 0}
+
+footer{border-top:1px solid var(--line);text-align:center;padding:30px 15px;color:var(--muted);font-size:12px;line-height:1.9}
+
+footer strong{color:var(--green);font-size:18px;letter-spacing:2px}
+
+footer a{color:var(--green);text-decoration:underline}
+
+#splash{position:fixed;inset:0;background:#070907;z-index:100;display:flex;align-items:center;justify-content:center;flex-direction:column;animation:hideSplash .7s ease 1.5s forwards}
+
+.splash-logo{font-size:clamp(48px,13vw,82px);font-weight:1000;letter-spacing:5px;color:var(--green);text-shadow:0 0 30px #aaff4480;animation:pulse 1s infinite alternate}
+
+.splash-line{width:150px;height:3px;background:#26351c;margin-top:22px;overflow:hidden}
+
+.splash-line:after{content:"";display:block;height:100%;width:45%;background:var(--green);animation:load 1.3s ease forwards}
+
+.splash-tag{font-size:11px;letter-spacing:3px;margin-top:17px;color:#ddd}
+
+@keyframes pulse{from{transform:scale(.96);opacity:.75}to{transform:scale(1.04);opacity:1}}
+
+@keyframes load{to{width:100%}}
+
+@keyframes hideSplash{to{opacity:0;visibility:hidden;pointer-events:none}}
+
+@media(max-width:900px){.products-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+@media(max-width:650px){
+
+.products-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+
+.product-visual{height:125px}
+
+.product-info{padding:11px}
+
+.product-info h3{font-size:13px}
+
+.price{font-size:17px}
+
+.hero{padding-top:42px}
+
+.section-title{font-size:23px}
+
+.form-grid{grid-template-columns:1fr}
+
+.field.full{grid-column:auto}
+
+.cart-item{align-items:flex-start}
+
+.cart-controls{gap:5px}
+
+.search-tools{grid-template-columns:1fr}
+
+.featured-wrap{grid-template-columns:1fr}
+
+.featured-card{min-height:125px}
+
+}
+
+@media(max-width:360px){.products-grid{grid-template-columns:1fr}}
 
 </style>
 
@@ -82,15 +306,35 @@ footer{border-top:1px solid var(--line);text-align:center;padding:30px 15px;colo
 
 <body>
 
-<div id="splash"><div class="splash-logo">VIGORX</div><div class="splash-line"></div><div class="splash-tag">MOBILIDADE ELÉTRICA</div></div>
+<div id="splash">
 
-<header><div class="topbar">
+<div class="splash-logo">VIGORX</div>
+
+<div class="splash-line"></div>
+
+<div class="splash-tag">MOBILIDADE ELÉTRICA</div>
+
+</div>
+
+<header>
+
+<div class="topbar">
 
 <button class="icon-btn" onclick="toggleMenu()" aria-label="Abrir menu">☰</button>
 
-<a href="#inicio" class="brand-logo-link" aria-label="VIGORX - Início"><img src="logo-vigorx.png.PNG" alt="VIGORX" class="brand-logo"></a>
+<a href="#inicio" class="brand-logo-link" aria-label="VIGORX - Início">
 
-<div class="header-actions"><a href="#carrinho" class="icon-btn" aria-label="Carrinho">🛒</a><span class="cart-top" id="cartCount">0 itens</span></div>
+<img src="logo-vigorx.png.PNG" alt="VIGORX" class="brand-logo">
+
+</a>
+
+<div class="header-actions">
+
+<a href="#carrinho" class="icon-btn" aria-label="Carrinho">🛒</a>
+
+<span class="cart-top" id="cartCount">0 itens</span>
+
+</div>
 
 </div>
 
@@ -106,7 +350,9 @@ footer{border-top:1px solid var(--line);text-align:center;padding:30px 15px;colo
 
 <a href="#privacidade" onclick="navigateMenu('privacidade');return false">Política de Privacidade</a>
 
-</nav></header>
+</nav>
+
+</header>
 
 <main id="storePage">
 
@@ -124,45 +370,111 @@ footer{border-top:1px solid var(--line);text-align:center;padding:30px 15px;colo
 
 <section class="section" id="destaques">
 
-<h2 class="section-title">Explore a VIGORX</h2><p class="section-sub">Duas categorias. Novas experiências sobre rodas.</p>
+<h2 class="section-title">Explore a VIGORX</h2>
+
+<p class="section-sub">Duas categorias. Novas experiências sobre rodas.</p>
 
 <div class="featured-wrap">
 
-<div class="featured-card"><div class="symbol">⚡</div><div><strong>Patinetes elétricos</strong><span>Modelos para adolescentes e adultos.</span></div><button onclick="chooseCategory('Patinetes elétricos')">VER PATINETES →</button></div>
+<div class="featured-card">
 
-<div class="featured-card"><div class="symbol">★</div><div><strong>Triciclos elétricos infantis</strong><span>Modelos infantis de passeio e diversão.</span></div><button onclick="chooseCategory('Triciclos elétricos')">VER TRICICLOS →</button></div>
+<div class="symbol">⚡</div>
 
-</div></section>
+<div><strong>Patinetes elétricos</strong><span>Modelos para adolescentes e adultos.</span></div>
+
+<button onclick="chooseCategory('Patinetes elétricos')">VER PATINETES →</button>
+
+</div>
+
+<div class="featured-card">
+
+<div class="symbol">★</div>
+
+<div><strong>Triciclos elétricos infantis</strong><span>Modelos infantis de passeio e diversão.</span></div>
+
+<button onclick="chooseCategory('Triciclos elétricos')">VER TRICICLOS →</button>
+
+</div>
+
+</div>
+
+</section>
 
 <section class="section" id="produtos">
 
-<h2 class="section-title">Nossos produtos</h2><p class="section-sub">Conheça os cinco espaços reservados ao catálogo VIGORX.</p>
+<h2 class="section-title">Nossos produtos</h2>
 
-<div class="search-tools"><div class="search-box"><span class="search-icon">⌕</span><input id="productSearch" type="search" placeholder="Buscar produto pelo nome..." oninput="renderProducts()" aria-label="Buscar produtos"></div>
+<p class="section-sub">Conheça os cinco modelos selecionados para o catálogo VIGORX.</p>
 
-<select class="sort-select" id="productSort" onchange="renderProducts()" aria-label="Ordenar produtos"><option value="default">Ordenar: recomendados</option><option value="name">Nome: A a Z</option></select></div>
+<div class="search-tools">
+
+<div class="search-box">
+
+<span class="search-icon">⌕</span>
+
+<input id="productSearch" type="search" placeholder="Buscar produto pelo nome..." oninput="renderProducts()" aria-label="Buscar produtos">
+
+</div>
+
+<select class="sort-select" id="productSort" onchange="renderProducts()" aria-label="Ordenar produtos">
+
+<option value="default">Ordenar: recomendados</option>
+
+<option value="name">Nome: A a Z</option>
+
+</select>
+
+</div>
 
 <div class="filters" id="filters"></div>
 
-<div class="results-line"><span id="resultsCount">5 espaços disponíveis</span><button class="clear-btn" onclick="clearFilters()">LIMPAR FILTROS</button></div>
+<div class="results-line">
+
+<span id="resultsCount">5 produtos disponíveis</span>
+
+<button class="clear-btn" onclick="clearFilters()">LIMPAR FILTROS</button>
+
+</div>
 
 <div class="products-grid" id="productsGrid"></div>
 
 </section>
 
-<section class="section" id="carrinho"><h2 class="section-title">Meu carrinho</h2><p class="section-sub">Confira os itens selecionados antes de continuar.</p>
+<section class="section" id="carrinho">
 
-<div class="cart-box"><div id="cartItems"></div><div class="cart-total"><span>Total</span><span id="cartTotal">R$ 0,00</span></div>
+<h2 class="section-title">Meu carrinho</h2>
 
-<button class="checkout-btn" onclick="startCheckout()">CONTINUAR PARA ENTREGA</button><button class="secondary-btn" onclick="goToProducts()">CONTINUAR COMPRANDO</button></div></section>
+<p class="section-sub">Confira os itens selecionados antes de continuar.</p>
+
+<div class="cart-box">
+
+<div id="cartItems"></div>
+
+<div class="cart-total"><span>Total</span><span id="cartTotal">R$ 0,00</span></div>
+
+<button class="checkout-btn" onclick="startCheckout()">CONTINUAR PARA ENTREGA</button>
+
+<button class="secondary-btn" onclick="goToProducts()">CONTINUAR COMPRANDO</button>
+
+</div>
+
+</section>
 
 </main>
 
 <section id="checkoutPage" class="page hidden">
 
-<a href="#" class="back-link" onclick="backToStore();return false">← Voltar para a loja</a><h1 class="page-title">Finalizar pedido</h1><p class="page-sub">Preencha seus dados para registrar seu pedido e gerar o pagamento PIX.</p>
+<a href="#" class="back-link" onclick="backToStore();return false">← Voltar para a loja</a>
 
-<div class="panel"><form id="customerForm"><div class="form-grid">
+<h1 class="page-title">Finalizar pedido</h1>
+
+<p class="page-sub">Preencha seus dados para registrar seu pedido e gerar o pagamento PIX.</p>
+
+<div class="panel">
+
+<form id="customerForm">
+
+<div class="form-grid">
 
 <div class="field full"><label for="customerName">Nome completo *</label><input id="customerName" name="name" autocomplete="name" required maxlength="100" placeholder="Seu nome completo"></div>
 
@@ -186,15 +498,37 @@ footer{border-top:1px solid var(--line);text-align:center;padding:30px 15px;colo
 
 <div class="field full"><label for="customerReference">Ponto de referência (opcional)</label><textarea id="customerReference" name="reference" maxlength="250" placeholder="Uma referência para ajudar na localização"></textarea></div>
 
-</div><p class="form-note">* Campos obrigatórios. Informe um e-mail válido para receber as informações do pedido.</p>
+</div>
+
+<p class="form-note">* Campos obrigatórios. Informe um e-mail válido para receber as informações do pedido.</p>
 
 <label class="check-row"><input type="checkbox" id="privacyAccepted" required><span>Li e concordo com a <a href="#privacidade" onclick="showPrivacy()" style="color:var(--green);text-decoration:underline">Política de Privacidade</a>.</span></label>
 
-<button type="submit" class="checkout-btn">REVISAR MEU PEDIDO</button></form></div></section>
+<button type="submit" class="checkout-btn">REVISAR MEU PEDIDO</button>
 
-<section id="reviewPage" class="page hidden"><a href="#" class="back-link" onclick="backToCheckout();return false">← Voltar e editar dados</a><h1 class="page-title">Revise seu pedido</h1><p class="page-sub">Confira os produtos, valores e endereço informado antes de gerar o PIX.</p>
+</form>
 
-<div class="panel"><h3 style="color:var(--green);margin-bottom:10px">Dados do cliente</h3><div id="reviewCustomer"></div><h3 style="color:var(--green);margin:22px 0 10px">Itens do pedido</h3><div id="reviewItems"></div>
+</div>
+
+</section>
+
+<section id="reviewPage" class="page hidden">
+
+<a href="#" class="back-link" onclick="backToCheckout();return false">← Voltar e editar dados</a>
+
+<h1 class="page-title">Revise seu pedido</h1>
+
+<p class="page-sub">Confira os produtos, valores e endereço informado antes de gerar o PIX.</p>
+
+<div class="panel">
+
+<h3 style="color:var(--green);margin-bottom:10px">Dados do cliente</h3>
+
+<div id="reviewCustomer"></div>
+
+<h3 style="color:var(--green);margin:22px 0 10px">Itens do pedido</h3>
+
+<div id="reviewItems"></div>
 
 <div class="review-total"><span>Total dos produtos</span><span id="reviewTotal"></span></div>
 
@@ -202,71 +536,411 @@ footer{border-top:1px solid var(--line);text-align:center;padding:30px 15px;colo
 
 <div class="notice">Ao confirmar, o pedido será registrado no servidor e a VIGORX solicitará a geração de um PIX pela CashinPay. O pedido só será considerado pago após a confirmação da operadora.</div>
 
-<button id="confirmOrderBtn" class="checkout-btn" onclick="confirmOrder()">CONFIRMAR E GERAR PIX</button><button class="secondary-btn" onclick="backToCheckout()">EDITAR DADOS</button></div></section>
+<button id="confirmOrderBtn" class="checkout-btn" onclick="confirmOrder()">CONFIRMAR E GERAR PIX</button>
 
-<section id="paymentPage" class="page hidden"><a href="#" class="back-link" onclick="backToStore();return false">← Voltar para a loja</a><div class="panel payment-panel">
+<button class="secondary-btn" onclick="backToCheckout()">EDITAR DADOS</button>
 
-<div id="paymentIcon" class="success-mark">▦</div><h1 class="page-title" id="paymentTitle">Pague com PIX</h1><p class="page-sub" id="paymentIntro">Escaneie o QR Code pelo aplicativo do seu banco ou copie o código PIX.</p>
+</div>
 
-<div class="notice" id="paymentOrderInfo"></div><div id="paymentError" class="payment-error hidden"></div><div id="pixArea">
+</section>
+
+<section id="paymentPage" class="page hidden">
+
+<a href="#" class="back-link" onclick="backToStore();return false">← Voltar para a loja</a>
+
+<div class="panel payment-panel">
+
+<div id="paymentIcon" class="success-mark">▦</div>
+
+<h1 class="page-title" id="paymentTitle">Pague com PIX</h1>
+
+<p class="page-sub" id="paymentIntro">Escaneie o QR Code pelo aplicativo do seu banco ou copie o código PIX.</p>
+
+<div class="notice" id="paymentOrderInfo"></div>
+
+<div id="paymentError" class="payment-error hidden"></div>
+
+<div id="pixArea">
 
 <div class="payment-qr-wrap"><img id="pixQrImage" width="240" height="240" alt="QR Code para pagamento PIX"></div>
 
 <p class="form-note">Abra o aplicativo do seu banco, escolha pagar com PIX e escaneie o QR Code acima.</p>
 
-<label for="pixCopyPaste" style="display:block;text-align:left;font-size:12px;font-weight:bold;margin:15px 0 8px">PIX Copia e Cola</label><textarea id="pixCopyPaste" class="pix-code" readonly></textarea>
+<label for="pixCopyPaste" style="display:block;text-align:left;font-size:12px;font-weight:bold;margin:15px 0 8px">PIX Copia e Cola</label>
 
-<button class="copy-btn" id="copyPixBtn" onclick="copyPix()">COPIAR CÓDIGO PIX</button><div class="payment-status" id="paymentStatusText">Estamos aguardando a confirmação do seu pagamento...</div>
+<textarea id="pixCopyPaste" class="pix-code" readonly></textarea>
+
+<button class="copy-btn" id="copyPixBtn" onclick="copyPix()">COPIAR CÓDIGO PIX</button>
+
+<div class="payment-status" id="paymentStatusText">Estamos aguardando a confirmação do seu pagamento...</div>
 
 <div class="notice" id="paymentWaitingMessage" style="text-align:left"><strong style="color:var(--green)">Pedido recebido! Falta só confirmar o PIX.</strong><br>Assim que o banco confirmar o pagamento, esta página será atualizada automaticamente. Você não precisa fazer outro pedido nem gerar outro PIX. Se já pagou, aguarde alguns instantes.</div>
 
-<p class="form-note">A VIGORX está consultando a confirmação automaticamente. Mantenha esta página aberta até aparecer a mensagem de pagamento aprovado.</p></div>
+<p class="form-note">A VIGORX está consultando a confirmação automaticamente. Mantenha esta página aberta até aparecer a mensagem de pagamento aprovado.</p>
 
-<button id="retryPixBtn" class="secondary-btn hidden" onclick="retryPix()">TENTAR GERAR PIX NOVAMENTE</button><button class="secondary-btn" onclick="checkPaymentNow()">CONSULTAR PAGAMENTO AGORA</button><button class="secondary-btn" onclick="newShopping()">VOLTAR À LOJA</button>
+</div>
 
-</div></section>
+<button id="retryPixBtn" class="secondary-btn hidden" onclick="retryPix()">TENTAR GERAR PIX NOVAMENTE</button>
 
-<section id="privacyPage" class="page hidden"><a href="#" class="back-link" onclick="backToStore();return false">← Voltar para a loja</a><h1 class="page-title">Política de Privacidade</h1><p class="page-sub">Informações sobre os dados tratados durante o uso da loja VIGORX.</p>
+<button class="secondary-btn" onclick="checkPaymentNow()">CONSULTAR PAGAMENTO AGORA</button>
 
-<div class="panel policy-text"><h3>1. Sobre esta política</h3><p>A VIGORX valoriza a privacidade dos visitantes. Esta página explica como os dados informados durante a navegação e o checkout são tratados nesta versão do site.</p>
+<button class="secondary-btn" onclick="newShopping()">VOLTAR À LOJA</button>
 
-<h3>2. Dados informados</h3><p>O checkout solicita nome, telefone, endereço de entrega e e-mail. Também são enviados os produtos, quantidades e valores do pedido.</p>
+</div>
 
-<h3>3. Finalidade do tratamento</h3><p>Essas informações são utilizadas para registrar o pedido, calcular seu total com base no catálogo da loja, permitir a consulta de seu status e solicitar o pagamento à operadora.</p>
+</section>
 
-<h3>4. Armazenamento temporário</h3><p>Nesta versão, os pedidos são mantidos temporariamente na memória do servidor. Não há banco de dados permanente. Os registros podem ser perdidos se o servidor reiniciar, for atualizado ou passar por uma nova implantação. Portanto, este armazenamento ainda não deve ser considerado um histórico permanente de pedidos.</p>
+<section id="privacyPage" class="page hidden">
 
-<h3>5. Compartilhamento e segurança</h3><p>Os dados necessários ao pagamento são transmitidos à CashinPay para processamento da transação. Não informe senhas ou dados de cartão neste formulário.</p>
+<a href="#" class="back-link" onclick="backToStore();return false">← Voltar para a loja</a>
 
-<h3>6. Pagamentos</h3><p>Os pagamentos PIX são solicitados à CashinPay. O registro do pedido ou a exibição do QR Code não significa que o pagamento foi realizado. A confirmação depende do retorno da operadora.</p>
+<h1 class="page-title">Política de Privacidade</h1>
 
-<h3>7. Atualizações</h3><p>Esta política deverá ser revisada antes da operação comercial completa, incluindo informações atualizadas sobre retenção, exclusão, compartilhamento e canais para exercício dos direitos previstos na LGPD.</p>
+<p class="page-sub">Informações sobre os dados tratados durante o uso da loja VIGORX.</p>
 
-<p><strong>VIGORX — Mobilidade elétrica.</strong></p></div></section>
+<div class="panel policy-text">
 
-<section id="detailPage" class="page hidden"><div id="detailContent"></div></section>
+<h3>1. Sobre esta política</h3>
 
-<footer><strong>VIGORX</strong><br>Mobilidade elétrica.<br><a href="#privacidade" onclick="showPrivacy()">Política de Privacidade</a><br><span>© 2026 VIGORX. Todos os direitos reservados.</span></footer>
+<p>A VIGORX valoriza a privacidade dos visitantes. Esta página explica como os dados informados durante a navegação e o checkout são tratados nesta versão do site.</p>
+
+<h3>2. Dados informados</h3>
+
+<p>O checkout solicita nome, telefone, endereço de entrega e e-mail. Também são enviados os produtos, quantidades e valores do pedido.</p>
+
+<h3>3. Finalidade do tratamento</h3>
+
+<p>Essas informações são utilizadas para registrar o pedido, calcular seu total com base no catálogo da loja, permitir a consulta de seu status e solicitar o pagamento à operadora.</p>
+
+<h3>4. Armazenamento temporário</h3>
+
+<p>Nesta versão, os pedidos são mantidos temporariamente na memória do servidor. Não há banco de dados permanente. Os registros podem ser perdidos se o servidor reiniciar, for atualizado ou passar por uma nova implantação. Portanto, este armazenamento ainda não deve ser considerado um histórico permanente de pedidos.</p>
+
+<h3>5. Compartilhamento e segurança</h3>
+
+<p>Os dados necessários ao pagamento são transmitidos à CashinPay para processamento da transação. Não informe senhas ou dados de cartão neste formulário.</p>
+
+<h3>6. Pagamentos</h3>
+
+<p>Os pagamentos PIX são solicitados à CashinPay. O registro do pedido ou a exibição do QR Code não significa que o pagamento foi realizado. A confirmação depende do retorno da operadora.</p>
+
+<h3>7. Atualizações</h3>
+
+<p>Esta política deverá ser revisada antes da operação comercial completa, incluindo informações atualizadas sobre retenção, exclusão, compartilhamento e canais para exercício dos direitos previstos na LGPD.</p>
+
+<p><strong>VIGORX — Mobilidade elétrica.</strong></p>
+
+</div>
+
+</section>
+
+<section id="detailPage" class="page hidden">
+
+<div id="detailContent"></div>
+
+</section>
+
+<footer>
+
+<strong>VIGORX</strong><br>
+
+Mobilidade elétrica.<br>
+
+<a href="#privacidade" onclick="showPrivacy()">Política de Privacidade</a><br>
+
+<span>© 2026 VIGORX. Todos os direitos reservados.</span>
+
+</footer>
 
 <script>
 
-/* CATÁLOGO: 3 PATINETES + 2 TRICICLOS. Preencha nome, preço e imagem quando definir os modelos. */
+/* CATÁLOGO VIGORX: 3 PATINETES + 2 TRICICLOS INFANTIS */
 
 const products=[
 
-{id:1,name:"Patinete elétrico 1",price:null,cat:"Patinetes elétricos",image:"",desc:"Espaço reservado para cadastrar o primeiro modelo de patinete elétrico."},
+{
 
-{id:2,name:"Patinete elétrico 2",price:null,cat:"Patinetes elétricos",image:"",desc:"Espaço reservado para cadastrar o segundo modelo de patinete elétrico."},
+id:1,
 
-{id:3,name:"Patinete elétrico 3",price:null,cat:"Patinetes elétricos",image:"",desc:"Espaço reservado para cadastrar o terceiro modelo de patinete elétrico."},
+name:"Patinete GM5 P5-WJ",
 
-{id:4,name:"Triciclo elétrico infantil 1",price:null,cat:"Triciclos elétricos",image:"",desc:"Espaço reservado para cadastrar o primeiro triciclo elétrico infantil."},
+price:null,
 
-{id:5,name:"Triciclo elétrico infantil 2",price:null,cat:"Triciclos elétricos",image:"",desc:"Espaço reservado para cadastrar o segundo triciclo elétrico infantil."}
+cat:"Patinetes elétricos",
+
+image:"",
+
+desc:"Patinete elétrico dobrável GM5 P5-WJ, com bateria de lítio, suspensão e recursos para mobilidade urbana.",
+
+specs:[
+
+["Marca","GM5"],
+
+["Modelo","P5-WJ"],
+
+["Potência nominal","350 W"],
+
+["Potência máxima anunciada","500 W"],
+
+["Velocidade máxima anunciada","Até 30 km/h"],
+
+["Autonomia anunciada","Até 25 km"],
+
+["Bateria","Lítio, 36 V – 7,8 Ah"],
+
+["Tempo de recarga","Aproximadamente 5 a 6 horas"],
+
+["Peso do produto","Aproximadamente 17,1 kg"],
+
+["Peso máximo suportado","Até 100 kg"],
+
+["Rodas","9 polegadas, infláveis"],
+
+["Freios","Tambor dianteiro e eletrônico traseiro"],
+
+["Suspensão","Dianteira e traseira"],
+
+["Estrutura","Alumínio e metal"],
+
+["Recursos","Dobrável, Bluetooth, aplicativo e modos ECO, D e S"],
+
+["Iluminação","Farol LED e luz traseira de freio"],
+
+["Proteção contra água anunciada","IPX4"],
+
+["Idade mínima indicada em anúncio","14 anos"]
+
+],
+
+specNote:"Velocidade, autonomia, proteção contra água e demais características devem ser conferidas no manual e na versão efetivamente comercializada."
+
+},
+
+{
+
+id:2,
+
+name:"Patinete KORR XM-PRO 500W",
+
+price:null,
+
+cat:"Patinetes elétricos",
+
+image:"",
+
+desc:"Patinete elétrico KORR XM-PRO de 500 W, dobrável, com pneus maciços e conectividade por aplicativo.",
+
+specs:[
+
+["Marca","KORR"],
+
+["Modelo","XM-PRO"],
+
+["Potência anunciada","500 W"],
+
+["Velocidade máxima anunciada","Até 32 km/h"],
+
+["Autonomia anunciada","Até 25 km"],
+
+["Bateria","Íon de lítio, 36 V – 10 Ah"],
+
+["Tempo de recarga","Aproximadamente 5 horas"],
+
+["Peso do produto","Aproximadamente 15 kg"],
+
+["Peso máximo suportado","Até 130 kg"],
+
+["Rodas","8,5 polegadas"],
+
+["Pneus","Maciços antifuro"],
+
+["Freio","Disco traseiro"],
+
+["Estrutura","Dobrável"],
+
+["Conectividade","Aplicativo"],
+
+["Iluminação","Farol LED e lanterna traseira com luz de freio"]
+
+],
+
+specNote:"As especificações são referências de anúncios do modelo e devem ser confirmadas com o fornecedor antes da publicação comercial definitiva."
+
+},
+
+{
+
+id:3,
+
+name:"Patinete Colli E-Flow 350W",
+
+price:null,
+
+cat:"Patinetes elétricos",
+
+image:"",
+
+desc:"Patinete elétrico Colli E-Flow de 350 W, com pneus sólidos e sistema de frenagem dianteiro e traseiro.",
+
+specs:[
+
+["Marca","Colli"],
+
+["Modelo","E-Flow"],
+
+["Potência nominal","350 W"],
+
+["Velocidade máxima anunciada","Até 25 km/h"],
+
+["Autonomia anunciada","Até 15 km"],
+
+["Bateria","Lítio"],
+
+["Carregador","Bivolt automático, 100–240 V"],
+
+["Saída indicada do carregador","36 V / 6 A"],
+
+["Tempo de recarga","Aproximadamente 4 a 6 horas"],
+
+["Peso máximo suportado","Até 100 kg"],
+
+["Rodas","8,5 polegadas"],
+
+["Pneus","Sólidos tipo colmeia"],
+
+["Freio dianteiro","Tambor"],
+
+["Freio traseiro","Disco eletrônico E-ABS"],
+
+["Aceleração","Manopla giratória"],
+
+["Inclinação anunciada","Entre 8° e 10°"],
+
+["Cor de referência","Preta"],
+
+["Fabricação indicada","Sarandi – Paraná"]
+
+],
+
+specNote:"Autonomia e desempenho podem variar conforme peso do condutor, terreno, inclinação, temperatura e condições de uso. Confirmar a ficha da versão fornecida."
+
+},
+
+{
+
+id:4,
+
+name:"Triciclo elétrico infantil Move Baby",
+
+price:null,
+
+cat:"Triciclos elétricos",
+
+image:"",
+
+desc:"Triciclo elétrico infantil Move Baby, desenvolvido para passeios recreativos e diversão das crianças.",
+
+specs:[
+
+["Marca informada","Hao Electric Motors"],
+
+["Modelo","Move Baby"],
+
+["Categoria","Triciclo elétrico infantil"],
+
+["Faixa etária anunciada","De 3 a 8 anos"],
+
+["Assento","Integrado"],
+
+["Iluminação","Farol dianteiro LED"],
+
+["Sinalização","Setas dianteiras e traseiras"],
+
+["Painel","Painel integrado"],
+
+["Controle","Controle remoto"],
+
+["Conectividade","Bluetooth e USB para reprodução de música"],
+
+["Cores encontradas em anúncios","Vermelho e branco/bege"]
+
+],
+
+specNote:"Potência, tensão e capacidade da bateria, velocidade, autonomia, tempo de recarga, peso máximo suportado, dimensões e certificações ainda precisam ser confirmados com o fornecedor e na documentação da versão comercializada. Uso infantil somente com supervisão de um adulto e conforme as orientações do fabricante."
+
+},
+
+{
+
+id:5,
+
+name:"Triciclo Drift Turbo Twister 36V",
+
+price:null,
+
+cat:"Triciclos elétricos",
+
+image:"",
+
+desc:"Triciclo elétrico infantil Drift Turbo Twister 36V, com três rodas e proposta de diversão com movimento drift.",
+
+specs:[
+
+["Marca informada","Bang Toys"],
+
+["Modelo","Drift Turbo Twister 36V"],
+
+["Código de referência","3002 – versão branca"],
+
+["Alimentação","Bateria de 36 V"],
+
+["Potência anunciada","150 W"],
+
+["Velocidade anunciada","Entre 12 e 15 km/h, conforme a fonte"],
+
+["Peso máximo anunciado","Entre 50 e 75 kg, conforme a fonte"],
+
+["Peso do produto encontrado em anúncios","Aproximadamente 9 a 10,8 kg"],
+
+["Dimensões aproximadas","80 × 50 × 45 cm"],
+
+["Rodas","3"],
+
+["Movimento","Função drift"],
+
+["Recursos","Bluetooth, som e iluminação LED"],
+
+["Outros recursos anunciados","Buzina, indicador de bateria, seletor de velocidade e chave de ignição"],
+
+["Carregador","Bivolt"],
+
+["Tempo de recarga anunciado","Aproximadamente 8 horas"],
+
+["Garantia anunciada","3 meses"]
+
+],
+
+specNote:"Há divergências entre anúncios e catálogo do fabricante, especialmente na velocidade máxima e no peso suportado. Confirme esses dados, a idade recomendada e a versão exata com o fornecedor antes de divulgá-los como especificações definitivas."
+
+}
 
 ];
 
-let cart={};let activeCategory="Todos";let customerData={};let pendingOrderCode=null;let currentPixCode="";let paymentPollTimer=null;let paymentCheckRunning=false;let qrGenerationToken=0;
+let cart={};
+
+let activeCategory="Todos";
+
+let customerData={};
+
+let pendingOrderCode=null;
+
+let currentPixCode="";
+
+let paymentPollTimer=null;
+
+let paymentCheckRunning=false;
+
+let qrGenerationToken=0;
 
 function money(value){return Number(value).toLocaleString("pt-BR",{style:"currency",currency:"BRL"})}
 
@@ -274,29 +948,125 @@ function toggleMenu(){document.getElementById("menu").classList.toggle("open")}
 
 function closeMenu(){document.getElementById("menu").classList.remove("open")}
 
-function safeText(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function safeText(value){
+
+return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))
+
+}
 
 function saveCart(){try{localStorage.setItem("vigorx_cart",JSON.stringify(cart))}catch(e){}}
 
-function loadCart(){try{const saved=JSON.parse(localStorage.getItem("vigorx_cart")||"{}");if(saved&&typeof saved==="object"&&!Array.isArray(saved)){Object.values(saved).forEach(item=>{if(item&&Number.isInteger(item.id)&&Number.isInteger(item.qty)&&item.qty>0&&item.qty<1000){const original=products.find(p=>p.id===item.id);if(original&&Number.isFinite(original.price)&&original.price>0)cart[item.id]={...original,qty:item.qty}}})}}catch(e){cart={}}}
+function loadCart(){
+
+try{
+
+const saved=JSON.parse(localStorage.getItem("vigorx_cart")||"{}");
+
+if(saved&&typeof saved==="object"&&!Array.isArray(saved)){
+
+Object.values(saved).forEach(item=>{
+
+if(item&&Number.isInteger(item.id)&&Number.isInteger(item.qty)&&item.qty>0&&item.qty<1000){
+
+const original=products.find(p=>p.id===item.id);
+
+if(original&&Number.isFinite(original.price)&&original.price>0)cart[item.id]={...original,qty:item.qty}
+
+}
+
+})
+
+}
+
+}catch(e){cart={}}
+
+}
 
 function getQuantity(id){return cart[id]?cart[id].qty:0}
 
-function addItem(item){if(!item||!Number.isFinite(item.price)||item.price<=0){alert("Este produto ainda está em cadastro. O preço será informado assim que o modelo estiver definido.");return}if(!cart[item.id])cart[item.id]={...item,qty:0};if(cart[item.id].qty>=999){alert("Limite de quantidade atingido.");return}cart[item.id].qty++;saveCart();renderAll()}
+function addItem(item){
 
-function changeQuantity(id,amount){if(!cart[id])return;cart[id].qty+=amount;if(cart[id].qty<=0)delete cart[id];if(cart[id]&&cart[id].qty>999)cart[id].qty=999;saveCart();renderAll()}
+if(!item||!Number.isFinite(item.price)||item.price<=0){
+
+alert("Este produto ainda está em cadastro. O preço será informado assim que o modelo estiver definido.");
+
+return
+
+}
+
+if(!cart[item.id])cart[item.id]={...item,qty:0};
+
+if(cart[item.id].qty>=999){alert("Limite de quantidade atingido.");return}
+
+cart[item.id].qty++;
+
+saveCart();
+
+renderAll()
+
+}
+
+function changeQuantity(id,amount){
+
+if(!cart[id])return;
+
+cart[id].qty+=amount;
+
+if(cart[id].qty<=0)delete cart[id];
+
+if(cart[id]&&cart[id].qty>999)cart[id].qty=999;
+
+saveCart();
+
+renderAll()
+
+}
 
 function removeItem(id){delete cart[id];saveCart();renderAll()}
 
-function changeProductQuantity(id,amount){const item=products.find(p=>p.id===id);if(amount>0)addItem(item);else changeQuantity(id,amount)}
+function changeProductQuantity(id,amount){
 
-function renderFilters(){const categories=["Todos",...new Set(products.map(p=>p.cat))];document.getElementById("filters").innerHTML=categories.map(cat=>`<button class="filter-btn ${activeCategory===cat?"active":""}" onclick="setCategory('${safeText(cat)}')">${safeText(cat)}</button>`).join("")}
+const item=products.find(p=>p.id===id);
+
+if(amount>0)addItem(item);else changeQuantity(id,amount)
+
+}
+
+function renderFilters(){
+
+const categories=["Todos",...new Set(products.map(p=>p.cat))];
+
+document.getElementById("filters").innerHTML=categories.map(cat=>`<button class="filter-btn ${activeCategory===cat?"active":""}" onclick="setCategory('${safeText(cat)}')">${safeText(cat)}</button>`).join("")
+
+}
 
 function setCategory(cat){activeCategory=cat;renderFilters();renderProducts()}
 
-function chooseCategory(cat){activeCategory=cat;renderFilters();renderProducts();document.getElementById("produtos").scrollIntoView({behavior:"smooth"})}
+function chooseCategory(cat){
 
-function clearFilters(){activeCategory="Todos";document.getElementById("productSearch").value="";document.getElementById("productSort").value="default";renderFilters();renderProducts()}
+activeCategory=cat;
+
+renderFilters();
+
+renderProducts();
+
+document.getElementById("produtos").scrollIntoView({behavior:"smooth"})
+
+}
+
+function clearFilters(){
+
+activeCategory="Todos";
+
+document.getElementById("productSearch").value="";
+
+document.getElementById("productSort").value="default";
+
+renderFilters();
+
+renderProducts()
+
+}
 
 function renderProducts(){
 
@@ -304,49 +1074,319 @@ const search=(document.getElementById("productSearch")?.value||"").trim().toLoca
 
 let filtered=products.filter(p=>(activeCategory==="Todos"||p.cat===activeCategory)&&(p.name+" "+p.cat+" "+p.desc).toLocaleLowerCase("pt-BR").includes(search));
 
-const sort=document.getElementById("productSort")?.value||"default";if(sort==="name")filtered.sort((a,b)=>a.name.localeCompare(b.name,"pt-BR"));
+const sort=document.getElementById("productSort")?.value||"default";
 
-document.getElementById("resultsCount").textContent=filtered.length+" espaço(s) de produto";
+if(sort==="name")filtered.sort((a,b)=>a.name.localeCompare(b.name,"pt-BR"));
+
+document.getElementById("resultsCount").textContent=filtered.length+" produto(s)";
 
 const grid=document.getElementById("productsGrid");
 
-if(!filtered.length){grid.innerHTML='<div class="no-results"><strong>Nenhum produto encontrado.</strong>Tente outro nome ou remova os filtros.<br><button class="clear-btn" style="margin-top:12px" onclick="clearFilters()">LIMPAR BUSCA</button></div>';return}
+if(!filtered.length){
 
-grid.innerHTML=filtered.map(p=>`<article class="product-card"><div class="product-visual"><span class="visual-tag">${safeText(p.cat)}</span>${p.image?`<img src="${safeText(p.image)}" alt="${safeText(p.name)}">`:`<div class="photo-placeholder">FOTO DO PRODUTO<br>ADICIONAR IMAGEM</div>`}</div><div class="product-info"><span class="category">${safeText(p.cat)}</span><h3>${safeText(p.name)}</h3><div class="price">${Number.isFinite(p.price)&&p.price>0?money(p.price):"Em breve"}</div><p class="product-note">${Number.isFinite(p.price)&&p.price>0?"Disponível para compra.":"Modelo e preço serão cadastrados em breve."}</p><button class="details-btn" onclick="showDetails('product',${p.id})">VER DETALHES</button></div></article>`).join("");
+grid.innerHTML='<div class="no-results"><strong>Nenhum produto encontrado.</strong>Tente outro nome ou remova os filtros.<br><button class="clear-btn" style="margin-top:12px" onclick="clearFilters()">LIMPAR BUSCA</button></div>';
+
+return
 
 }
 
-function renderCart(){const entries=Object.values(cart);const container=document.getElementById("cartItems");if(entries.length===0){container.innerHTML='<p class="cart-empty">Seu carrinho está vazio. Os produtos estarão disponíveis para compra após o cadastro dos modelos e preços.</p>'}else{container.innerHTML=entries.map(item=>`<div class="cart-item"><div class="cart-item-info"><strong>${safeText(item.name)}</strong><small>${money(item.price)} cada</small><small>Subtotal: ${money(item.price*item.qty)}</small></div><div class="cart-controls"><button onclick="changeQuantity(${item.id},-1)" aria-label="Diminuir">−</button><strong>${item.qty}</strong><button onclick="changeQuantity(${item.id},1)" aria-label="Aumentar">+</button><button class="remove-btn" onclick="removeItem(${item.id})" aria-label="Remover">✕</button></div></div>`).join("")}
+grid.innerHTML=filtered.map(p=>`
 
-const total=entries.reduce((sum,item)=>sum+item.price*item.qty,0);const count=entries.reduce((sum,item)=>sum+item.qty,0);document.getElementById("cartTotal").textContent=money(total);document.getElementById("cartCount").textContent=count+" itens"}
+<article class="product-card">
+
+<div class="product-visual">
+
+<span class="visual-tag">${safeText(p.cat)}</span>
+
+${p.image?`<img src="${safeText(p.image)}" alt="${safeText(p.name)}">`:`<div class="photo-placeholder">FOTO DO PRODUTO<br>ADICIONAR IMAGEM</div>`}
+
+</div>
+
+<div class="product-info">
+
+<span class="category">${safeText(p.cat)}</span>
+
+<h3>${safeText(p.name)}</h3>
+
+<div class="price">${Number.isFinite(p.price)&&p.price>0?money(p.price):"Em breve"}</div>
+
+<p class="product-note">${Number.isFinite(p.price)&&p.price>0?"Disponível para compra.":"Modelo e preço serão cadastrados em breve."}</p>
+
+<button class="details-btn" onclick="showDetails('product',${p.id})">VER DETALHES</button>
+
+</div>
+
+</article>`).join("")
+
+}
+
+function renderCart(){
+
+const entries=Object.values(cart);
+
+const container=document.getElementById("cartItems");
+
+if(entries.length===0){
+
+container.innerHTML='<p class="cart-empty">Seu carrinho está vazio. Os produtos estarão disponíveis para compra após o cadastro dos modelos e preços.</p>'
+
+}else{
+
+container.innerHTML=entries.map(item=>`
+
+<div class="cart-item">
+
+<div class="cart-item-info">
+
+<strong>${safeText(item.name)}</strong>
+
+<small>${money(item.price)} cada</small>
+
+<small>Subtotal: ${money(item.price*item.qty)}</small>
+
+</div>
+
+<div class="cart-controls">
+
+<button onclick="changeQuantity(${item.id},-1)" aria-label="Diminuir">−</button>
+
+<strong>${item.qty}</strong>
+
+<button onclick="changeQuantity(${item.id},1)" aria-label="Aumentar">+</button>
+
+<button class="remove-btn" onclick="removeItem(${item.id})" aria-label="Remover">✕</button>
+
+</div>
+
+</div>`).join("")
+
+}
+
+const total=entries.reduce((sum,item)=>sum+item.price*item.qty,0);
+
+const count=entries.reduce((sum,item)=>sum+item.qty,0);
+
+document.getElementById("cartTotal").textContent=money(total);
+
+document.getElementById("cartCount").textContent=count+" itens"
+
+}
 
 function renderAll(){renderProducts();renderCart()}
 
-function showDetails(type,id){const item=products.find(x=>x.id===id);if(!item)return;const visual=item.image?`<img src="${safeText(item.image)}" alt="${safeText(item.name)}">`:'<div class="photo-placeholder">FOTO DO PRODUTO<br>ADICIONAR IMAGEM</div>';document.getElementById("detailContent").innerHTML=`<div class="panel"><a href="#" class="back-link" onclick="backToStore();return false">← Voltar para a loja</a><div class="detail-visual">${visual}</div><span class="category">${safeText(item.cat)}</span><h1 class="page-title">${safeText(item.name)}</h1><p class="page-sub">${safeText(item.desc)}</p><div class="price">${Number.isFinite(item.price)&&item.price>0?money(item.price):"Em breve"}</div><button class="checkout-btn" onclick="addItemById(${item.id})" ${!(Number.isFinite(item.price)&&item.price>0)?"disabled":""}>${Number.isFinite(item.price)&&item.price>0?"ADICIONAR AO CARRINHO":"PRODUTO EM CADASTRO"}</button></div>`;showPage("detailPage")}
+/* DETALHES E FICHA TÉCNICA DOS PRODUTOS */
 
-function addItemById(id){const item=products.find(x=>x.id===id);if(item)addItem(item)}
+function showDetails(type,id){
 
-function stopPaymentPolling(){if(paymentPollTimer){clearTimeout(paymentPollTimer);paymentPollTimer=null}}
+const item=products.find(x=>x.id===id);
 
-function showPage(id){if(id!=="paymentPage")stopPaymentPolling();document.getElementById("storePage").classList.add("hidden");["checkoutPage","reviewPage","paymentPage","privacyPage","detailPage"].forEach(x=>document.getElementById(x).classList.add("hidden"));document.getElementById(id).classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});closeMenu()}
+if(!item)return;
 
-function backToStore(){stopPaymentPolling();document.getElementById("storePage").classList.remove("hidden");["checkoutPage","reviewPage","paymentPage","privacyPage","detailPage"].forEach(x=>document.getElementById(x).classList.add("hidden"));window.scrollTo({top:0,behavior:"smooth"})}
+const visual=item.image
+
+?`<img src="${safeText(item.image)}" alt="${safeText(item.name)}">`
+
+:'<div class="photo-placeholder">FOTO DO PRODUTO<br>ADICIONAR IMAGEM</div>';
+
+const specs=(item.specs||[]).map(spec=>`
+
+<div class="spec-row">
+
+<span>${safeText(spec[0])}</span>
+
+<strong>${safeText(spec[1])}</strong>
+
+</div>
+
+`).join("");
+
+document.getElementById("detailContent").innerHTML=`
+
+<div class="panel">
+
+<a href="#" class="back-link" onclick="backToStore();return false">← Voltar para a loja</a>
+
+<div class="detail-visual">${visual}</div>
+
+<span class="category">${safeText(item.cat)}</span>
+
+<h1 class="page-title">${safeText(item.name)}</h1>
+
+<p class="page-sub">${safeText(item.desc)}</p>
+
+<div class="price">${Number.isFinite(item.price)&&item.price>0?money(item.price):"Em breve"}</div>
+
+<div class="specs-box">
+
+<div class="specs-title">FICHA TÉCNICA</div>
+
+${specs}
+
+</div>
+
+${item.specNote?`
+
+<div class="spec-warning">
+
+<strong>Importante:</strong> ${safeText(item.specNote)}
+
+</div>`:""}
+
+<button class="checkout-btn" onclick="addItemById(${item.id})" ${!(Number.isFinite(item.price)&&item.price>0)?"disabled":""}>
+
+${Number.isFinite(item.price)&&item.price>0?"ADICIONAR AO CARRINHO":"PRODUTO EM CADASTRO"}
+
+</button>
+
+</div>`;
+
+showPage("detailPage")
+
+}
+
+function addItemById(id){
+
+const item=products.find(x=>x.id===id);
+
+if(item)addItem(item)
+
+}
+
+function stopPaymentPolling(){
+
+if(paymentPollTimer){clearTimeout(paymentPollTimer);paymentPollTimer=null}
+
+}
+
+function showPage(id){
+
+if(id!=="paymentPage")stopPaymentPolling();
+
+document.getElementById("storePage").classList.add("hidden");
+
+["checkoutPage","reviewPage","paymentPage","privacyPage","detailPage"].forEach(x=>document.getElementById(x).classList.add("hidden"));
+
+document.getElementById(id).classList.remove("hidden");
+
+window.scrollTo({top:0,behavior:"smooth"});
+
+closeMenu()
+
+}
+
+function backToStore(){
+
+stopPaymentPolling();
+
+document.getElementById("storePage").classList.remove("hidden");
+
+["checkoutPage","reviewPage","paymentPage","privacyPage","detailPage"].forEach(x=>document.getElementById(x).classList.add("hidden"));
+
+window.scrollTo({top:0,behavior:"smooth"})
+
+}
 
 function showPrivacy(){showPage("privacyPage")}
 
-function navigateMenu(destination){closeMenu();if(destination==="privacidade"){showPrivacy();return}const allowedSections=["inicio","destaques","produtos","carrinho"];if(!allowedSections.includes(destination))return;backToStore();setTimeout(()=>{const section=document.getElementById(destination);if(section)section.scrollIntoView({behavior:"smooth",block:"start"})},80)}
+function navigateMenu(destination){
+
+closeMenu();
+
+if(destination==="privacidade"){showPrivacy();return}
+
+const allowedSections=["inicio","destaques","produtos","carrinho"];
+
+if(!allowedSections.includes(destination))return;
+
+backToStore();
+
+setTimeout(()=>{
+
+const section=document.getElementById(destination);
+
+if(section)section.scrollIntoView({behavior:"smooth",block:"start"})
+
+},80)
+
+}
 
 function goToProducts(){navigateMenu("produtos")}
 
-function startCheckout(){if(Object.keys(cart).length===0){alert("Seu carrinho está vazio. Os produtos estarão disponíveis após o cadastro dos modelos e preços.");return}pendingOrderCode=null;showPage("checkoutPage")}
+function startCheckout(){
+
+if(Object.keys(cart).length===0){
+
+alert("Seu carrinho está vazio. Os produtos estarão disponíveis após o cadastro dos modelos e preços.");
+
+return
+
+}
+
+pendingOrderCode=null;
+
+showPage("checkoutPage")
+
+}
 
 function backToCheckout(){showPage("checkoutPage")}
 
-function getCustomerForm(){const data=new FormData(document.getElementById("customerForm"));return Object.fromEntries(data.entries())}
+function getCustomerForm(){
 
-document.getElementById("customerForm").addEventListener("submit",function(event){event.preventDefault();if(!this.reportValidity())return;if(!document.getElementById("privacyAccepted").checked){alert("É necessário concordar com a Política de Privacidade para continuar.");return}customerData=getCustomerForm();renderReview();showPage("reviewPage")})
+const data=new FormData(document.getElementById("customerForm"));
 
-function renderReview(){const address=[customerData.street+", "+customerData.number,customerData.complement,customerData.neighborhood,customerData.city+" - "+customerData.state,"CEP: "+customerData.zip].filter(Boolean).join(", ");document.getElementById("reviewCustomer").innerHTML=`<div class="review-line"><span>Nome</span><span>${safeText(customerData.name)}</span></div><div class="review-line"><span>Telefone</span><span>${safeText(customerData.phone)}</span></div><div class="review-line"><span>E-mail</span><span>${safeText(customerData.email)}</span></div><div class="review-line"><span>Endereço</span><span>${safeText(address)}</span></div>${customerData.reference?`<div class="review-line"><span>Referência</span><span>${safeText(customerData.reference)}</span></div>`:""}`;const entries=Object.values(cart);document.getElementById("reviewItems").innerHTML=entries.map(item=>`<div class="review-line"><span>${item.qty} × ${safeText(item.name)}</span><span>${money(item.price*item.qty)}</span></div>`).join("");const total=entries.reduce((sum,item)=>sum+item.price*item.qty,0);document.getElementById("reviewTotal").textContent=money(total)}
+return Object.fromEntries(data.entries())
+
+}
+
+document.getElementById("customerForm").addEventListener("submit",function(event){
+
+event.preventDefault();
+
+if(!this.reportValidity())return;
+
+if(!document.getElementById("privacyAccepted").checked){
+
+alert("É necessário concordar com a Política de Privacidade para continuar.");
+
+return
+
+}
+
+customerData=getCustomerForm();
+
+renderReview();
+
+showPage("reviewPage")
+
+})
+
+function renderReview(){
+
+const address=[customerData.street+", "+customerData.number,customerData.complement,customerData.neighborhood,customerData.city+" - "+customerData.state,"CEP: "+customerData.zip].filter(Boolean).join(", ");
+
+document.getElementById("reviewCustomer").innerHTML=`
+
+<div class="review-line"><span>Nome</span><span>${safeText(customerData.name)}</span></div>
+
+<div class="review-line"><span>Telefone</span><span>${safeText(customerData.phone)}</span></div>
+
+<div class="review-line"><span>E-mail</span><span>${safeText(customerData.email)}</span></div>
+
+<div class="review-line"><span>Endereço</span><span>${safeText(address)}</span></div>
+
+${customerData.reference?`<div class="review-line"><span>Referência</span><span>${safeText(customerData.reference)}</span></div>`:""}`;
+
+const entries=Object.values(cart);
+
+document.getElementById("reviewItems").innerHTML=entries.map(item=>`
+
+<div class="review-line"><span>${item.qty} × ${safeText(item.name)}</span><span>${money(item.price*item.qty)}</span></div>`).join("");
+
+const total=entries.reduce((sum,item)=>sum+item.price*item.qty,0);
+
+document.getElementById("reviewTotal").textContent=money(total)
+
+}
 
 /* REGISTRA O PEDIDO UMA VEZ E DEPOIS SOLICITA O PIX */
 
@@ -354,7 +1394,13 @@ async function confirmOrder(){
 
 if(Object.keys(cart).length===0){alert("Seu carrinho está vazio.");backToStore();return}
 
-const button=document.getElementById("confirmOrderBtn");if(button.disabled)return;button.disabled=true;button.textContent="PROCESSANDO...";
+const button=document.getElementById("confirmOrderBtn");
+
+if(button.disabled)return;
+
+button.disabled=true;
+
+button.textContent="PROCESSANDO...";
 
 try{
 
@@ -366,15 +1412,31 @@ const payload={customer,items:Object.values(cart).map(item=>({id:item.id,qty:ite
 
 const response=await fetch("/api/pedidos",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
 
-const data=await response.json().catch(()=>({}));if(!response.ok||!data.sucesso||!data.pedido)throw new Error(data.mensagem||"Não foi possível registrar seu pedido.");pendingOrderCode=data.pedido.codigo;
+const data=await response.json().catch(()=>({}));
+
+if(!response.ok||!data.sucesso||!data.pedido)throw new Error(data.mensagem||"Não foi possível registrar seu pedido.");
+
+pendingOrderCode=data.pedido.codigo;
 
 }
 
 await requestPix();
 
-}catch(error){console.error("Erro no checkout VIGORX:",error);alert(error.message||"Não foi possível concluir a solicitação. Tente novamente.");}
+}catch(error){
 
-finally{button.disabled=false;button.textContent="CONFIRMAR E GERAR PIX";}
+console.error("Erro no checkout VIGORX:",error);
+
+alert(error.message||"Não foi possível concluir a solicitação. Tente novamente.");
+
+}
+
+finally{
+
+button.disabled=false;
+
+button.textContent="CONFIRMAR E GERAR PIX";
+
+}
 
 }
 
@@ -388,53 +1450,151 @@ const data=await response.json().catch(()=>({}));
 
 if(!response.ok||!data.sucesso||!data.pagamento)throw new Error(data.mensagem||"Não foi possível gerar o PIX. Seu pedido pode já estar registrado. Tente novamente.");
 
-const pix=data.pagamento;if(!pix.copiaECola)throw new Error("A CashinPay não retornou o código PIX Copia e Cola.");currentPixCode=String(pix.copiaECola).trim();if(!currentPixCode)throw new Error("O código PIX retornado está vazio.");renderPayment(pix);
+const pix=data.pagamento;
+
+if(!pix.copiaECola)throw new Error("A CashinPay não retornou o código PIX Copia e Cola.");
+
+currentPixCode=String(pix.copiaECola).trim();
+
+if(!currentPixCode)throw new Error("O código PIX retornado está vazio.");
+
+renderPayment(pix);
 
 }
 
 function renderPayment(pix){
 
-stopPaymentPolling();document.getElementById("paymentTitle").textContent="Pague com PIX";document.getElementById("paymentIcon").textContent="▦";document.getElementById("paymentIntro").textContent="Escaneie o QR Code pelo aplicativo do seu banco ou copie o código PIX.";
+stopPaymentPolling();
+
+document.getElementById("paymentTitle").textContent="Pague com PIX";
+
+document.getElementById("paymentIcon").textContent="▦";
+
+document.getElementById("paymentIntro").textContent="Escaneie o QR Code pelo aplicativo do seu banco ou copie o código PIX.";
 
 document.getElementById("paymentOrderInfo").innerHTML=`Pedido: <strong>${safeText(pendingOrderCode)}</strong><br>Valor: <strong>${money(pix.amount||getCartTotal())}</strong><br>Status: aguardando pagamento.`;
 
-document.getElementById("paymentError").classList.add("hidden");document.getElementById("retryPixBtn").classList.add("hidden");document.getElementById("pixArea").classList.remove("hidden");document.getElementById("pixCopyPaste").value=currentPixCode;document.getElementById("paymentStatusText").textContent="Estamos aguardando a confirmação do seu pagamento...";document.getElementById("paymentStatusText").style.color="var(--green)";showPage("paymentPage");generateQrImage();schedulePaymentCheck();
+document.getElementById("paymentError").classList.add("hidden");
+
+document.getElementById("retryPixBtn").classList.add("hidden");
+
+document.getElementById("pixArea").classList.remove("hidden");
+
+document.getElementById("pixCopyPaste").value=currentPixCode;
+
+document.getElementById("paymentStatusText").textContent="Estamos aguardando a confirmação do seu pagamento...";
+
+document.getElementById("paymentStatusText").style.color="var(--green)";
+
+showPage("paymentPage");
+
+generateQrImage();
+
+schedulePaymentCheck();
 
 }
 
-function getCartTotal(){return Object.values(cart).reduce((sum,item)=>sum+item.price*item.qty,0)}
+function getCartTotal(){
+
+return Object.values(cart).reduce((sum,item)=>sum+item.price*item.qty,0)
+
+}
 
 /* CARREGA O QR CODE GERADO PELO SERVIDOR VIGORX */
 
 function generateQrImage(){
 
-const image=document.getElementById("pixQrImage");const token=++qrGenerationToken;image.removeAttribute("src");
+const image=document.getElementById("pixQrImage");
 
-if(!currentPixCode||!pendingOrderCode){showQrError("O código PIX ou o número do pedido não está disponível.");return}
+const token=++qrGenerationToken;
+
+image.removeAttribute("src");
+
+if(!currentPixCode||!pendingOrderCode){
+
+showQrError("O código PIX ou o número do pedido não está disponível.");
+
+return
+
+}
 
 document.getElementById("paymentError").classList.add("hidden");
 
-image.onload=function(){if(token!==qrGenerationToken)return;document.getElementById("paymentError").classList.add("hidden")};
+image.onload=function(){
 
-image.onerror=function(){if(token!==qrGenerationToken)return;showQrError("Não foi possível carregar a imagem do QR Code. O código PIX Copia e Cola continua disponível abaixo.")};
+if(token!==qrGenerationToken)return;
+
+document.getElementById("paymentError").classList.add("hidden")
+
+};
+
+image.onerror=function(){
+
+if(token!==qrGenerationToken)return;
+
+showQrError("Não foi possível carregar a imagem do QR Code. O código PIX Copia e Cola continua disponível abaixo.")
+
+};
 
 image.src="/api/pedidos/"+encodeURIComponent(pendingOrderCode)+"/qr?t="+Date.now();
 
 }
 
-function showQrError(message){const error=document.getElementById("paymentError");error.textContent=message;error.classList.remove("hidden")}
+function showQrError(message){
+
+const error=document.getElementById("paymentError");
+
+error.textContent=message;
+
+error.classList.remove("hidden")
+
+}
 
 /* COPIAR PIX COM ALTERNATIVA PARA IPHONE */
 
 async function copyPix(){
 
-const text=currentPixCode||document.getElementById("pixCopyPaste").value;if(!text){alert("O código PIX ainda não está disponível.");return}
+const text=currentPixCode||document.getElementById("pixCopyPaste").value;
+
+if(!text){alert("O código PIX ainda não está disponível.");return}
 
 const button=document.getElementById("copyPixBtn");
 
-try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text)}else{throw new Error("Clipboard indisponível")}button.textContent="PIX COPIADO!"}
+try{
 
-catch(error){const textarea=document.getElementById("pixCopyPaste");textarea.focus();textarea.select();textarea.setSelectionRange(0,textarea.value.length);let copied=false;try{copied=document.execCommand("copy")}catch(e){}button.textContent=copied?"PIX COPIADO!":"SELECIONE E COPIE O CÓDIGO";if(!copied)alert("Toque no código PIX, selecione o texto e escolha Copiar.")}
+if(navigator.clipboard&&window.isSecureContext){
+
+await navigator.clipboard.writeText(text)
+
+}else{
+
+throw new Error("Clipboard indisponível")
+
+}
+
+button.textContent="PIX COPIADO!"
+
+}
+
+catch(error){
+
+const textarea=document.getElementById("pixCopyPaste");
+
+textarea.focus();
+
+textarea.select();
+
+textarea.setSelectionRange(0,textarea.value.length);
+
+let copied=false;
+
+try{copied=document.execCommand("copy")}catch(e){}
+
+button.textContent=copied?"PIX COPIADO!":"SELECIONE E COPIE O CÓDIGO";
+
+if(!copied)alert("Toque no código PIX, selecione o texto e escolha Copiar.")
+
+}
 
 setTimeout(()=>{button.textContent="COPIAR CÓDIGO PIX"},2500);
 
@@ -442,41 +1602,139 @@ setTimeout(()=>{button.textContent="COPIAR CÓDIGO PIX"},2500);
 
 /* NÃO CRIA NOVA COBRANÇA AUTOMATICAMENTE */
 
-function retryPix(){alert("Para evitar uma cobrança duplicada, não vamos gerar outro PIX automaticamente. Se o código expirou ou apresentou erro, será necessário verificar a cobrança no sistema antes de tentar novamente.")}
+function retryPix(){
+
+alert("Para evitar uma cobrança duplicada, não vamos gerar outro PIX automaticamente. Se o código expirou ou apresentou erro, será necessário verificar a cobrança no sistema antes de tentar novamente.")
+
+}
 
 /* CONSULTA O STATUS REAL DO PEDIDO NO SERVIDOR */
 
 async function checkPaymentNow(){
 
-if(!pendingOrderCode||paymentCheckRunning)return;paymentCheckRunning=true;const statusText=document.getElementById("paymentStatusText");
+if(!pendingOrderCode||paymentCheckRunning)return;
+
+paymentCheckRunning=true;
+
+const statusText=document.getElementById("paymentStatusText");
 
 try{
 
-const response=await fetch(`/api/pedidos/${encodeURIComponent(pendingOrderCode)}`,{cache:"no-store"});const data=await response.json().catch(()=>({}));if(!response.ok||!data.sucesso||!data.pedido)throw new Error(data.mensagem||"Não foi possível consultar o pedido.");
+const response=await fetch(`/api/pedidos/${encodeURIComponent(pendingOrderCode)}`,{cache:"no-store"});
+
+const data=await response.json().catch(()=>({}));
+
+if(!response.ok||!data.sucesso||!data.pedido)throw new Error(data.mensagem||"Não foi possível consultar o pedido.");
 
 const status=data.pedido.paymentStatus;
 
 if(status==="paid"||data.pedido.status==="pago"){
 
-stopPaymentPolling();document.getElementById("paymentIcon").textContent="✓";document.getElementById("paymentTitle").textContent="Pagamento confirmado!";document.getElementById("paymentIntro").textContent="A CashinPay confirmou o recebimento do pagamento.";document.getElementById("paymentStatusText").textContent="PAGAMENTO APROVADO";document.getElementById("paymentStatusText").style.color="var(--green)";document.getElementById("pixArea").classList.add("hidden");document.getElementById("paymentError").classList.add("hidden");document.getElementById("paymentOrderInfo").innerHTML=`Pedido: <strong>${safeText(data.pedido.codigo)}</strong><br>Valor pago: <strong>${money(data.pedido.total)}</strong><br>Pagamento confirmado em: ${safeText(data.pedido.pagoEm||"")}`;return;
+stopPaymentPolling();
+
+document.getElementById("paymentIcon").textContent="✓";
+
+document.getElementById("paymentTitle").textContent="Pagamento confirmado!";
+
+document.getElementById("paymentIntro").textContent="A CashinPay confirmou o recebimento do pagamento.";
+
+document.getElementById("paymentStatusText").textContent="PAGAMENTO APROVADO";
+
+document.getElementById("paymentStatusText").style.color="var(--green)";
+
+document.getElementById("pixArea").classList.add("hidden");
+
+document.getElementById("paymentError").classList.add("hidden");
+
+document.getElementById("paymentOrderInfo").innerHTML=`Pedido: <strong>${safeText(data.pedido.codigo)}</strong><br>Valor pago: <strong>${money(data.pedido.total)}</strong><br>Pagamento confirmado em: ${safeText(data.pedido.pagoEm||"")}`;
+
+return;
 
 }
 
-if(status==="expired"||status==="cancelled"){stopPaymentPolling();statusText.textContent=status==="expired"?"PIX expirado.":"Cobrança cancelada.";document.getElementById("paymentError").textContent="Esta cobrança não está mais ativa. Para evitar uma cobrança duplicada, entre em contato com a loja antes de solicitar outro PIX.";document.getElementById("paymentError").classList.remove("hidden");document.getElementById("retryPixBtn").classList.add("hidden");return}
+if(status==="expired"||status==="cancelled"){
+
+stopPaymentPolling();
+
+statusText.textContent=status==="expired"?"PIX expirado.":"Cobrança cancelada.";
+
+document.getElementById("paymentError").textContent="Esta cobrança não está mais ativa. Para evitar uma cobrança duplicada, entre em contato com a loja antes de solicitar outro PIX.";
+
+document.getElementById("paymentError").classList.remove("hidden");
+
+document.getElementById("retryPixBtn").classList.add("hidden");
+
+return
+
+}
 
 statusText.textContent="Pagamento ainda não confirmado. Continuamos verificando automaticamente.";
 
-}catch(error){console.warn("Consulta de pagamento:",error.message);statusText.textContent="Não conseguimos consultar neste instante. Tentaremos novamente automaticamente."}
+}catch(error){
 
-finally{paymentCheckRunning=false}
+console.warn("Consulta de pagamento:",error.message);
+
+statusText.textContent="Não conseguimos consultar neste instante. Tentaremos novamente automaticamente."
 
 }
 
-function schedulePaymentCheck(){stopPaymentPolling();paymentPollTimer=setTimeout(async()=>{await checkPaymentNow();if(!document.getElementById("paymentPage").classList.contains("hidden")){schedulePaymentCheck()}},7000)}
+finally{
 
-function newShopping(){stopPaymentPolling();cart={};saveCart();renderAll();document.getElementById("customerForm").reset();customerData={};pendingOrderCode=null;currentPixCode="";backToStore();goToProducts()}
+paymentCheckRunning=false
 
-loadCart();renderFilters();renderProducts();renderCart();
+}
+
+}
+
+function schedulePaymentCheck(){
+
+stopPaymentPolling();
+
+paymentPollTimer=setTimeout(async()=>{
+
+await checkPaymentNow();
+
+if(!document.getElementById("paymentPage").classList.contains("hidden")){
+
+schedulePaymentCheck()
+
+}
+
+},7000)
+
+}
+
+function newShopping(){
+
+stopPaymentPolling();
+
+cart={};
+
+saveCart();
+
+renderAll();
+
+document.getElementById("customerForm").reset();
+
+customerData={};
+
+pendingOrderCode=null;
+
+currentPixCode="";
+
+backToStore();
+
+goToProducts()
+
+}
+
+loadCart();
+
+renderFilters();
+
+renderProducts();
+
+renderCart();
 
 </script>
 
