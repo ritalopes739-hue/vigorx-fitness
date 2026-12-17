@@ -1,3 +1,5 @@
+
+
 <!DOCTYPE html>
 
 <html lang="pt-BR">
@@ -130,7 +132,21 @@ header{position:sticky;top:0;z-index:30;background:#090b09ee;border-bottom:1px s
 
 .product-note{font-size:12px;color:var(--muted);line-height:1.5;margin:5px 0 12px}
 
-.details-btn{background:transparent;border:1px solid #526b2c;color:var(--green);border-radius:8px;padding:10px;margin-top:auto;font-size:11px;font-weight:bold}
+.details-btn{width:100%;background:transparent;border:1px solid #526b2c;color:var(--green);border-radius:8px;padding:11px;margin-top:8px;font-size:11px;font-weight:bold}
+
+.product-expanded{border-top:1px solid var(--line);padding:14px;background:#101510;animation:expandDetails .2s ease}
+
+.product-expanded p{font-size:12px;color:#d0d6cc;line-height:1.7;margin-bottom:13px}
+
+.product-expanded .specs-box{margin:12px 0}
+
+.product-expanded .spec-row{grid-template-columns:1fr 1.1fr}
+
+.product-expanded .spec-warning{margin:12px 0}
+
+.product-expanded .checkout-btn{margin-top:8px;padding:12px;font-size:12px}
+
+@keyframes expandDetails{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
 
 .no-results{grid-column:1/-1;text-align:center;background:var(--card);border:1px dashed #526b2c;border-radius:13px;padding:35px 18px;color:var(--muted);line-height:1.7}
 
@@ -240,8 +256,6 @@ header{position:sticky;top:0;z-index:30;background:#090b09ee;border-bottom:1px s
 
 .payment-error{color:#ffd1d1;background:#351b1b;border:1px solid #713838;border-radius:9px;padding:12px;font-size:13px;line-height:1.5;margin:14px 0}
 
-/* SEÇÃO DE AVALIAÇÕES VIGORX */
-
 .reviews-section{max-width:1200px;margin:0 auto;padding:48px 0 55px;overflow:hidden}
 
 .reviews-heading{text-align:center;padding:0 18px;margin-bottom:28px}
@@ -333,6 +347,10 @@ footer a{color:var(--green);text-decoration:underline}
 .reviews-section{padding:38px 0 42px}
 
 .review-card{width:270px;flex-basis:270px;min-height:220px;padding:16px}
+
+.product-expanded{padding:10px}
+
+.product-expanded .spec-row{grid-template-columns:1fr 1fr;gap:7px;padding:9px;font-size:11px}
 
 }
 
@@ -678,8 +696,6 @@ footer a{color:var(--green);text-decoration:underline}
 
 </section>
 
-<!-- AVALIAÇÕES DOS CLIENTES -->
-
 <section class="reviews-section" aria-label="Avaliações dos clientes da VIGORX">
 
 <div class="reviews-heading">
@@ -714,19 +730,19 @@ Mobilidade elétrica.<br>
 
 <script>
 
-/* CATÁLOGO VIGORX: 3 PATINETES + 2 TRICICLOS INFANTIS */
+/* CATÁLOGO VIGORX - PREÇOS ATUALIZADOS */
 
 const products=[
 
-{id:1,name:"Patinete GM5 P5-WJ",price:null,cat:"Patinetes elétricos",image:"",desc:"Patinete elétrico dobrável GM5 P5-WJ, com bateria de lítio, suspensão e recursos para mobilidade urbana.",specs:[["Marca","GM5"],["Modelo","P5-WJ"],["Potência nominal","350 W"],["Potência máxima anunciada","500 W"],["Velocidade máxima anunciada","Até 30 km/h"],["Autonomia anunciada","Até 25 km"],["Bateria","Lítio, 36 V – 7,8 Ah"],["Tempo de recarga","Aproximadamente 5 a 6 horas"],["Peso do produto","Aproximadamente 17,1 kg"],["Peso máximo suportado","Até 100 kg"],["Rodas","9 polegadas, infláveis"],["Freios","Tambor dianteiro e eletrônico traseiro"],["Suspensão","Dianteira e traseira"],["Estrutura","Alumínio e metal"],["Recursos","Dobrável, Bluetooth, aplicativo e modos ECO, D e S"],["Iluminação","Farol LED e luz traseira de freio"],["Proteção contra água anunciada","IPX4"],["Idade mínima indicada em anúncio","14 anos"]],specNote:"Velocidade, autonomia, proteção contra água e demais características devem ser conferidas no manual e na versão efetivamente comercializada."},
+{id:1,name:"Patinete GM5 P5-WJ",price:1199.90,cat:"Patinetes elétricos",image:"",desc:"Patinete elétrico dobrável GM5 P5-WJ, com bateria de lítio, suspensão e recursos para mobilidade urbana.",specs:[["Marca","GM5"],["Modelo","P5-WJ"],["Potência nominal","350 W"],["Potência máxima anunciada","500 W"],["Velocidade máxima anunciada","Até 30 km/h"],["Autonomia anunciada","Até 25 km"],["Bateria","Lítio, 36 V – 7,8 Ah"],["Tempo de recarga","Aproximadamente 5 a 6 horas"],["Peso do produto","Aproximadamente 17,1 kg"],["Peso máximo suportado","Até 100 kg"],["Rodas","9 polegadas, infláveis"],["Freios","Tambor dianteiro e eletrônico traseiro"],["Suspensão","Dianteira e traseira"],["Estrutura","Alumínio e metal"],["Recursos","Dobrável, Bluetooth, aplicativo e modos ECO, D e S"],["Iluminação","Farol LED e luz traseira de freio"],["Proteção contra água anunciada","IPX4"],["Idade mínima indicada em anúncio","14 anos"],["Itens que acompanham","Confirmar com o fornecedor: carregador, manual e acessórios da embalagem."]],specNote:"Velocidade, autonomia, proteção contra água e demais características devem ser conferidas no manual e na versão efetivamente comercializada."},
 
-{id:2,name:"Patinete KORR XM-PRO 500W",price:null,cat:"Patinetes elétricos",image:"",desc:"Patinete elétrico KORR XM-PRO de 500 W, dobrável, com pneus maciços e conectividade por aplicativo.",specs:[["Marca","KORR"],["Modelo","XM-PRO"],["Potência anunciada","500 W"],["Velocidade máxima anunciada","Até 32 km/h"],["Autonomia anunciada","Até 25 km"],["Bateria","Íon de lítio, 36 V – 10 Ah"],["Tempo de recarga","Aproximadamente 5 horas"],["Peso do produto","Aproximadamente 15 kg"],["Peso máximo suportado","Até 130 kg"],["Rodas","8,5 polegadas"],["Pneus","Maciços antifuro"],["Freio","Disco traseiro"],["Estrutura","Dobrável"],["Conectividade","Aplicativo"],["Iluminação","Farol LED e lanterna traseira com luz de freio"]],specNote:"As especificações são referências de anúncios do modelo e devem ser confirmadas com o fornecedor antes da publicação comercial definitiva."},
+{id:2,name:"Patinete KORR XM-PRO 500W",price:1199.90,cat:"Patinetes elétricos",image:"",desc:"Patinete elétrico KORR XM-PRO de 500 W, dobrável, com pneus maciços e conectividade por aplicativo.",specs:[["Marca","KORR"],["Modelo","XM-PRO"],["Potência anunciada","500 W"],["Velocidade máxima anunciada","Até 32 km/h"],["Autonomia anunciada","Até 25 km"],["Bateria","Íon de lítio, 36 V – 10 Ah"],["Tempo de recarga","Aproximadamente 5 horas"],["Peso do produto","Aproximadamente 15 kg"],["Peso máximo suportado","Até 130 kg"],["Rodas","8,5 polegadas"],["Pneus","Maciços antifuro"],["Freio","Disco traseiro"],["Estrutura","Dobrável"],["Conectividade","Aplicativo"],["Iluminação","Farol LED e lanterna traseira com luz de freio"],["Itens que acompanham","Confirmar com o fornecedor: carregador, manual e acessórios da embalagem."]],specNote:"As especificações são referências de anúncios do modelo e devem ser confirmadas com o fornecedor antes da publicação comercial definitiva."},
 
-{id:3,name:"Patinete Colli E-Flow 350W",price:null,cat:"Patinetes elétricos",image:"",desc:"Patinete elétrico Colli E-Flow de 350 W, com pneus sólidos e sistema de frenagem dianteiro e traseiro.",specs:[["Marca","Colli"],["Modelo","E-Flow"],["Potência nominal","350 W"],["Velocidade máxima anunciada","Até 25 km/h"],["Autonomia anunciada","Até 15 km"],["Bateria","Lítio"],["Carregador","Bivolt automático, 100–240 V"],["Saída indicada do carregador","36 V / 6 A"],["Tempo de recarga","Aproximadamente 4 a 6 horas"],["Peso máximo suportado","Até 100 kg"],["Rodas","8,5 polegadas"],["Pneus","Sólidos tipo colmeia"],["Freio dianteiro","Tambor"],["Freio traseiro","Disco eletrônico E-ABS"],["Aceleração","Manopla giratória"],["Inclinação anunciada","Entre 8° e 10°"],["Cor de referência","Preta"],["Fabricação indicada","Sarandi – Paraná"]],specNote:"Autonomia e desempenho podem variar conforme peso do condutor, terreno, inclinação, temperatura e condições de uso. Confirmar a ficha da versão fornecida."},
+{id:3,name:"Patinete Colli E-Flow 350W",price:1999.92,cat:"Patinetes elétricos",image:"",desc:"Patinete elétrico Colli E-Flow de 350 W, com pneus sólidos e sistema de frenagem dianteiro e traseiro.",specs:[["Marca","Colli"],["Modelo","E-Flow"],["Potência nominal","350 W"],["Velocidade máxima anunciada","Até 25 km/h"],["Autonomia anunciada","Até 15 km"],["Bateria","Lítio"],["Carregador","Bivolt automático, 100–240 V"],["Saída indicada do carregador","36 V / 6 A"],["Tempo de recarga","Aproximadamente 4 a 6 horas"],["Peso máximo suportado","Até 100 kg"],["Rodas","8,5 polegadas"],["Pneus","Sólidos tipo colmeia"],["Freio dianteiro","Tambor"],["Freio traseiro","Disco eletrônico E-ABS"],["Aceleração","Manopla giratória"],["Inclinação anunciada","Entre 8° e 10°"],["Cor de referência","Preta"],["Fabricação indicada","Sarandi – Paraná"],["Itens que acompanham","Confirmar com o fornecedor: carregador, manual e acessórios da embalagem."]],specNote:"Autonomia e desempenho podem variar conforme peso do condutor, terreno, inclinação, temperatura e condições de uso. Confirmar a ficha da versão fornecida."},
 
-{id:4,name:"Triciclo elétrico infantil Move Baby",price:null,cat:"Triciclos elétricos",image:"",desc:"Triciclo elétrico infantil Move Baby, desenvolvido para passeios recreativos e diversão das crianças.",specs:[["Marca informada","Hao Electric Motors"],["Modelo","Move Baby"],["Categoria","Triciclo elétrico infantil"],["Faixa etária anunciada","De 3 a 8 anos"],["Assento","Integrado"],["Iluminação","Farol dianteiro LED"],["Sinalização","Setas dianteiras e traseiras"],["Painel","Painel integrado"],["Controle","Controle remoto"],["Conectividade","Bluetooth e USB para reprodução de música"],["Cores encontradas em anúncios","Vermelho e branco/bege"]],specNote:"Potência, tensão e capacidade da bateria, velocidade, autonomia, tempo de recarga, peso máximo suportado, dimensões e certificações ainda precisam ser confirmados com o fornecedor e na documentação da versão comercializada. Uso infantil somente com supervisão de um adulto e conforme as orientações do fabricante."},
+{id:4,name:"Triciclo elétrico infantil Move Baby",price:699.00,cat:"Triciclos elétricos",image:"",desc:"Triciclo elétrico infantil Move Baby, desenvolvido para passeios recreativos e diversão das crianças. Possui recursos de entretenimento e controle remoto, conforme a versão anunciada.",specs:[["Marca informada","Hao Electric Motors"],["Modelo","Move Baby"],["Categoria","Triciclo elétrico infantil"],["Faixa etária anunciada","De 3 a 8 anos"],["Assento","Integrado"],["Iluminação","Farol dianteiro LED"],["Sinalização","Setas dianteiras e traseiras"],["Painel","Painel integrado"],["Controle","Controle remoto"],["Conectividade","Bluetooth e USB para reprodução de música"],["Cores encontradas em anúncios","Vermelho e branco/bege"],["Potência do motor","A confirmar com o fornecedor"],["Bateria e tensão","A confirmar com o fornecedor"],["Velocidade e autonomia","A confirmar com o fornecedor"],["Peso máximo suportado","A confirmar com o fornecedor"],["Itens que acompanham","Confirmar com o fornecedor: carregador, controle remoto e acessórios da embalagem."]],specNote:"Potência, tensão e capacidade da bateria, velocidade, autonomia, tempo de recarga, peso máximo suportado, dimensões e certificações ainda precisam ser confirmados com o fornecedor e na documentação da versão comercializada. Uso infantil somente com supervisão de um adulto e conforme as orientações do fabricante."},
 
-{id:5,name:"Triciclo Drift Turbo Twister 36V",price:null,cat:"Triciclos elétricos",image:"",desc:"Triciclo elétrico infantil Drift Turbo Twister 36V, com três rodas e proposta de diversão com movimento drift.",specs:[["Marca informada","Bang Toys"],["Modelo","Drift Turbo Twister 36V"],["Código de referência","3002 – versão branca"],["Alimentação","Bateria de 36 V"],["Potência anunciada","150 W"],["Velocidade anunciada","Entre 12 e 15 km/h, conforme a fonte"],["Peso máximo anunciado","Entre 50 e 75 kg, conforme a fonte"],["Peso do produto encontrado em anúncios","Aproximadamente 9 a 10,8 kg"],["Dimensões aproximadas","80 × 50 × 45 cm"],["Rodas","3"],["Movimento","Função drift"],["Recursos","Bluetooth, som e iluminação LED"],["Outros recursos anunciados","Buzina, indicador de bateria, seletor de velocidade e chave de ignição"],["Carregador","Bivolt"],["Tempo de recarga anunciado","Aproximadamente 8 horas"],["Garantia anunciada","3 meses"]],specNote:"Há divergências entre anúncios e catálogo do fabricante, especialmente na velocidade máxima e no peso suportado. Confirme esses dados, a idade recomendada e a versão exata com o fornecedor antes de divulgá-los como especificações definitivas."}
+{id:5,name:"Triciclo Drift Turbo Twister 36V",price:919.92,cat:"Triciclos elétricos",image:"",desc:"Triciclo elétrico infantil Drift Turbo Twister 36V, com três rodas e proposta de diversão com movimento drift.",specs:[["Marca informada","Bang Toys"],["Modelo","Drift Turbo Twister 36V"],["Código de referência","3002 – versão branca"],["Alimentação","Bateria de 36 V"],["Potência anunciada","150 W"],["Velocidade anunciada","Entre 12 e 15 km/h, conforme a fonte"],["Peso máximo anunciado","Entre 50 e 75 kg, conforme a fonte"],["Peso do produto encontrado em anúncios","Aproximadamente 9 a 10,8 kg"],["Dimensões aproximadas","80 × 50 × 45 cm"],["Rodas","3"],["Movimento","Função drift"],["Recursos","Bluetooth, som e iluminação LED"],["Outros recursos anunciados","Buzina, indicador de bateria, seletor de velocidade e chave de ignição"],["Carregador","Bivolt"],["Tempo de recarga anunciado","Aproximadamente 8 horas"],["Garantia anunciada","3 meses"],["Itens que acompanham","Confirmar com o fornecedor: carregador, manual e acessórios da embalagem."]],specNote:"Há divergências entre anúncios e catálogo do fabricante, especialmente na velocidade máxima e no peso suportado. Confirme esses dados, a idade recomendada e a versão exata com o fornecedor antes de divulgá-los como especificações definitivas."}
 
 ];
 
@@ -830,11 +846,7 @@ if(!track)return;
 
 const cards=renderReviewGroup();
 
-track.innerHTML=`
-
-<div class="reviews-group">${cards}</div>
-
-<div class="reviews-group" aria-hidden="true">${cards}</div>`;
+track.innerHTML=`<div class="reviews-group">${cards}</div><div class="reviews-group" aria-hidden="true">${cards}</div>`;
 
 }
 
@@ -853,6 +865,10 @@ let paymentPollTimer=null;
 let paymentCheckRunning=false;
 
 let qrGenerationToken=0;
+
+/* Guarda quais cartões estão expandidos, independentemente uns dos outros. */
+
+const expandedProducts=new Set();
 
 function money(value){return Number(value).toLocaleString("pt-BR",{style:"currency",currency:"BRL"})}
 
@@ -970,6 +986,32 @@ renderProducts()
 
 }
 
+/* Abre ou fecha somente o produto selecionado. */
+
+function toggleProductDetails(id){
+
+if(expandedProducts.has(id))expandedProducts.delete(id);
+
+else expandedProducts.add(id);
+
+renderProducts()
+
+}
+
+function renderProductSpecs(item){
+
+return (item.specs||[]).map(spec=>`
+
+<div class="spec-row">
+
+<span>${safeText(spec[0])}</span>
+
+<strong>${safeText(spec[1])}</strong>
+
+</div>`).join("");
+
+}
+
 function renderProducts(){
 
 const search=(document.getElementById("productSearch")?.value||"").trim().toLocaleLowerCase("pt-BR");
@@ -992,7 +1034,11 @@ return
 
 }
 
-grid.innerHTML=filtered.map(p=>`
+grid.innerHTML=filtered.map(p=>{
+
+const expanded=expandedProducts.has(p.id);
+
+return `
 
 <article class="product-card">
 
@@ -1010,15 +1056,39 @@ ${p.image?`<img src="${safeText(p.image)}" alt="${safeText(p.name)}">`:`<div cla
 
 <h3>${safeText(p.name)}</h3>
 
-<div class="price">${Number.isFinite(p.price)&&p.price>0?money(p.price):"Em breve"}</div>
+<div class="price">${money(p.price)}</div>
 
-<p class="product-note">${Number.isFinite(p.price)&&p.price>0?"Disponível para compra.":"Modelo e preço serão cadastrados em breve."}</p>
+<p class="product-note">Produto disponível no catálogo VIGORX.</p>
 
-<button class="details-btn" onclick="showDetails('product',${p.id})">VER DETALHES</button>
+<button class="details-btn" aria-expanded="${expanded}" aria-controls="product-details-${p.id}" onclick="toggleProductDetails(${p.id})">${expanded?"VER MENOS −":"VER MAIS +"}</button>
 
 </div>
 
-</article>`).join("")
+${expanded?`
+
+<div class="product-expanded" id="product-details-${p.id}">
+
+<p>${safeText(p.desc)}</p>
+
+<div class="specs-box">
+
+<div class="specs-title">FICHA TÉCNICA E INFORMAÇÕES</div>
+
+${renderProductSpecs(p)}
+
+</div>
+
+${p.specNote?`<div class="spec-warning"><strong>Importante:</strong> ${safeText(p.specNote)}</div>`:""}
+
+<button class="checkout-btn" onclick="addItemById(${p.id})">ADICIONAR AO CARRINHO — ${money(p.price)}</button>
+
+<button class="details-btn" onclick="toggleProductDetails(${p.id})">VER MENOS −</button>
+
+</div>`:""}
+
+</article>`;
+
+}).join("")
 
 }
 
@@ -1030,7 +1100,7 @@ const container=document.getElementById("cartItems");
 
 if(entries.length===0){
 
-container.innerHTML='<p class="cart-empty">Seu carrinho está vazio. Os produtos estarão disponíveis para compra após o cadastro dos modelos e preços.</p>'
+container.innerHTML='<p class="cart-empty">Seu carrinho está vazio. Escolha um produto no catálogo para começar sua compra.</p>'
 
 }else{
 
@@ -1076,7 +1146,7 @@ document.getElementById("cartCount").textContent=count+" itens"
 
 function renderAll(){renderProducts();renderCart()}
 
-/* DETALHES E FICHA TÉCNICA DOS PRODUTOS */
+/* DETALHES COMPLETOS DO PRODUTO - PÁGINA INDIVIDUAL MANTIDA */
 
 function showDetails(type,id){
 
@@ -1086,15 +1156,7 @@ if(!item)return;
 
 const visual=item.image?`<img src="${safeText(item.image)}" alt="${safeText(item.name)}">`:'<div class="photo-placeholder">FOTO DO PRODUTO<br>ADICIONAR IMAGEM</div>';
 
-const specs=(item.specs||[]).map(spec=>`
-
-<div class="spec-row">
-
-<span>${safeText(spec[0])}</span>
-
-<strong>${safeText(spec[1])}</strong>
-
-</div>`).join("");
+const specs=renderProductSpecs(item);
 
 document.getElementById("detailContent").innerHTML=`
 
@@ -1110,23 +1172,13 @@ document.getElementById("detailContent").innerHTML=`
 
 <p class="page-sub">${safeText(item.desc)}</p>
 
-<div class="price">${Number.isFinite(item.price)&&item.price>0?money(item.price):"Em breve"}</div>
+<div class="price">${money(item.price)}</div>
 
-<div class="specs-box">
-
-<div class="specs-title">FICHA TÉCNICA</div>
-
-${specs}
-
-</div>
+<div class="specs-box"><div class="specs-title">FICHA TÉCNICA</div>${specs}</div>
 
 ${item.specNote?`<div class="spec-warning"><strong>Importante:</strong> ${safeText(item.specNote)}</div>`:""}
 
-<button class="checkout-btn" onclick="addItemById(${item.id})" ${!(Number.isFinite(item.price)&&item.price>0)?"disabled":""}>
-
-${Number.isFinite(item.price)&&item.price>0?"ADICIONAR AO CARRINHO":"PRODUTO EM CADASTRO"}
-
-</button>
+<button class="checkout-btn" onclick="addItemById(${item.id})">ADICIONAR AO CARRINHO</button>
 
 </div>`;
 
@@ -1200,7 +1252,7 @@ function startCheckout(){
 
 if(Object.keys(cart).length===0){
 
-alert("Seu carrinho está vazio. Os produtos estarão disponíveis após o cadastro dos modelos e preços.");
+alert("Seu carrinho está vazio. Escolha um produto antes de continuar.");
 
 return
 
@@ -1611,6 +1663,8 @@ backToStore();
 goToProducts()
 
 }
+
+/* INICIALIZAÇÃO */
 
 loadCart();
 
