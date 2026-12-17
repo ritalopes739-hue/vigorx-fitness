@@ -1,4 +1,3 @@
-
 const express = require("express");
 const path = require("path");
 const crypto = require("crypto");
@@ -14,8 +13,6 @@ const CASHINPAY_URL = "https://api.cashinpaybr.com/api/v1";
 
 const PROMO_DURATION_MS = 10 * 60 * 1000;
 const PROMO_DISCOUNT_CENTS = 19999;
-
-// Os três produtos participantes da promoção.
 const PROMO_PRODUCT_IDS = [1, 2, 3];
 const PROMO_PRODUCT_ID_SET = new Set(PROMO_PRODUCT_IDS);
 
@@ -28,7 +25,6 @@ const PROMO_SECRET =
   process.env.CASHINPAY_WEBHOOK_SECRET ||
   "VIGORX-PROMO-SECRET-TROCAR-EM-PRODUCAO-2026";
 
-// Catálogo oficial atualizado.
 const products = [
   [1, "Patinete GM5 P5-WJ", 1199.99],
   [2, "Patinete KORR XM-PRO 500W", 1199.99],
@@ -47,6 +43,9 @@ const catalog = new Map(
 // Armazenamento temporário em memória.
 const orders = new Map();
 const processedWebhookEvents = new Set();
+
+// Evita duas solicitações simultâneas de PIX para o mesmo pedido.
+const paymentRequests = new Map();
 
 // =====================================================
 // FUNÇÕES AUXILIARES
@@ -91,8 +90,35 @@ function safeEqualHex(a, b) {
   const bufferA = Buffer.from(a, "hex");
   const bufferB = Buffer.from(b, "hex");
 
-  return bufferA.length === bufferB.length &&
-    crypto.timingSafeEqual(bufferA, bufferB);
+  return (
+    bufferA.length === bufferB.length &&
+    crypto.timingSafeEqual(bufferA, bufferB)
+  );
+}
+
+function orderSummary(order) {
+  return {
+    codigo: order.code,
+    status: order.status,
+    paymentStatus: order.paymentStatus,
+    subtotal: order.subtotal,
+    desconto: order.discount,
+    total: order.total,
+    promocaoAplicada: order.promotion.applied,
+    criadoEm: order.createdAt
+  };
+}
+
+function paymentResponse(order) {
+  return {
+    sucesso: true,
+    pagamento: {
+      status: order.paymentStatus,
+      qrCode: order.payment.qrCode,
+      copiaECola: order.payment.copyPaste,
+      amount: order.total
+    }
+  };
 }
 
 // =====================================================
@@ -190,7 +216,7 @@ function getPromoSession(req, res) {
             return session;
           }
         } catch (error) {
-          // Cookie inválido: será substituído por uma nova sessão.
+          // Cookie inválido: será substituído.
         }
       }
     }
@@ -216,7 +242,6 @@ function getPromoStatus(session) {
   };
 }
 
-// Consultar ou iniciar o prazo promocional do visitante.
 app.get("/api/promocao", (req, res) => {
   const session = getPromoSession(req, res);
   const promo = getPromoStatus(session);
@@ -231,7 +256,6 @@ app.get("/api/promocao", (req, res) => {
 
 // =====================================================
 // WEBHOOK CASHINPAY
-// Recebe o corpo original antes do express.json().
 // =====================================================
 
 app.post(
@@ -256,7 +280,7 @@ app.post(
       .digest("hex");
 
     if (!safeEqualHex(expected, signature)) {
-      console.warn("Webhook VIGORX recebido com assinatura inválida.");
+      console.warn("Webhook VIGORX com assinatura inválida.");
       return res.status(401).json({ received: false });
     }
 
@@ -316,7 +340,8 @@ app.post(
 
       order.status = "pago";
       order.paymentStatus = "paid";
-      order.paidAt = cleanText(event?.data?.paid_at, 80) ||
+      order.paidAt =
+        cleanText(event?.data?.paid_at, 80) ||
         new Date().toISOString();
 
       console.log("Pagamento VIGORX confirmado:", order.code);
@@ -380,7 +405,6 @@ app.get("/api/status", (req, res) => {
 
 // =====================================================
 // REGISTRAR PEDIDO
-// O servidor calcula todos os preços.
 // =====================================================
 
 app.post("/api/pedidos", (req, res) => {
@@ -388,7 +412,11 @@ app.post("/api/pedidos", (req, res) => {
     const customer = req.body?.customer;
     const items = req.body?.items;
 
-    if (!customer || typeof customer !== "object" || Array.isArray(customer)) {
+    if (
+      !customer ||
+      typeof customer !== "object" ||
+      Array.isArray(customer)
+    ) {
       return res.status(400).json({
         sucesso: false,
         mensagem: "Dados do cliente inválidos."
@@ -408,13 +436,16 @@ app.post("/api/pedidos", (req, res) => {
     const reference = cleanText(customer.reference, 250);
 
     if (
-      !name || name.length < 3 ||
+      !name ||
+      name.length < 3 ||
       !validPhone(phone) ||
       !validEmail(email) ||
       !/^\d{5}-?\d{3}$/.test(zip) ||
       !/^[A-Z]{2}$/.test(state) ||
-      !street || !number ||
-      !neighborhood || !city
+      !street ||
+      !number ||
+      !neighborhood ||
+      !city
     ) {
       return res.status(400).json({
         sucesso: false,
@@ -429,7 +460,6 @@ app.post("/api/pedidos", (req, res) => {
       });
     }
 
-    // O cookie é verificado pelo servidor.
     const promoSession = getPromoSession(req, res);
     const promo = getPromoStatus(promoSession);
 
@@ -441,7 +471,10 @@ app.post("/api/pedidos", (req, res) => {
 
     for (const entry of items) {
       const id = Number(entry?.id);
-      const qty = Number(entry?.qty);
+
+      // Aceita os dois formatos enviados pelo frontend.
+      const qty = Number(entry?.qty ?? entry?.quantity);
+
       const product = catalog.get(id);
 
       if (
@@ -462,7 +495,6 @@ app.post("/api/pedidos", (req, res) => {
       const originalUnitCents = toCents(product.price);
       const isPromoProduct = PROMO_PRODUCT_ID_SET.has(id);
 
-      // Desconto de R$ 199,99 por unidade nos IDs 1, 2 e 3.
       const itemDiscountCents =
         isPromoProduct && promo.active
           ? PROMO_DISCOUNT_CENTS * qty
@@ -516,9 +548,6 @@ app.post("/api/pedidos", (req, res) => {
       });
     }
 
-    // Se o navegador informou que ainda estava na promoção,
-    // mas o prazo expirou antes de registrar o pedido,
-    // o servidor não cria o pedido com um preço inesperado.
     const promoExpected = req.body?.promoExpected === true;
 
     if (promoExpected && !promo.active) {
@@ -541,6 +570,7 @@ app.post("/api/pedidos", (req, res) => {
       code,
       status: "aguardando_pagamento",
       paymentStatus: "nao_iniciado",
+
       customer: {
         name,
         phone: phone.replace(/\D/g, ""),
@@ -554,16 +584,20 @@ app.post("/api/pedidos", (req, res) => {
         city,
         reference
       },
+
       items: orderItems,
+
       subtotal: moneyFromCents(subtotalCents),
       discount: moneyFromCents(discountCents),
       total: moneyFromCents(totalCents),
+
       promotion: {
         applied: discountCents > 0,
         productIds: PROMO_PRODUCT_IDS,
         discountPerUnit: moneyFromCents(PROMO_DISCOUNT_CENTS),
         expiresAt: promo.expiresAt
       },
+
       createdAt: new Date().toISOString(),
       payment: null
     };
@@ -584,6 +618,12 @@ app.post("/api/pedidos", (req, res) => {
     return res.status(201).json({
       sucesso: true,
       mensagem: "Pedido recebido pelo servidor.",
+
+      // Compatibilidade com o HTML.
+      orderCode: code,
+      orderId: code,
+      total: order.total,
+
       pedido: {
         codigo: order.code,
         status: order.status,
@@ -596,7 +636,11 @@ app.post("/api/pedidos", (req, res) => {
     });
 
   } catch (error) {
-    console.error("Erro ao registrar pedido:", error);
+    console.error(
+      "Erro ao registrar pedido:",
+      error.name,
+      error.message
+    );
 
     return res.status(500).json({
       sucesso: false,
@@ -627,16 +671,29 @@ app.post("/api/pedidos/:codigo/pagamento", async (req, res) => {
     });
   }
 
+  // Se já existe PIX, reutiliza a mesma cobrança.
   if (order.payment?.copyPaste && order.payment?.qrCode) {
-    return res.json({
-      sucesso: true,
-      pagamento: {
-        status: order.paymentStatus,
-        qrCode: order.payment.qrCode,
-        copiaECola: order.payment.copyPaste,
-        amount: order.total
+    return res.json(paymentResponse(order));
+  }
+
+  // Evita duas chamadas simultâneas para o mesmo pedido.
+  if (paymentRequests.has(code)) {
+    try {
+      await paymentRequests.get(code);
+
+      if (order.payment?.copyPaste && order.payment?.qrCode) {
+        return res.json(paymentResponse(order));
       }
-    });
+    } catch (error) {
+      // A primeira tentativa falhou. A rota poderá tentar novamente.
+    }
+
+    if (paymentRequests.has(code)) {
+      return res.status(503).json({
+        sucesso: false,
+        mensagem: "A geração do PIX ainda está sendo processada. Aguarde alguns instantes e consulte novamente."
+      });
+    }
   }
 
   const apiKey = process.env.CASHINPAY_API_KEY;
@@ -650,7 +707,7 @@ app.post("/api/pedidos/:codigo/pagamento", async (req, res) => {
 
   const transactionId = "VIGORX-" + order.code;
 
-  try {
+  const paymentPromise = (async () => {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 30000);
 
@@ -688,8 +745,10 @@ app.post("/api/pedidos/:codigo/pagamento", async (req, res) => {
       throw new Error("A CashinPay retornou uma resposta inválida.");
     }
 
+    // Recupera uma cobrança existente em caso de conflito.
     if (apiResponse.status === 409) {
       const lookupController = new AbortController();
+
       const lookupTimeout = setTimeout(
         () => lookupController.abort(),
         30000
@@ -699,12 +758,18 @@ app.post("/api/pedidos/:codigo/pagamento", async (req, res) => {
         const lookup = await fetch(
           `${CASHINPAY_URL}/transactions/${encodeURIComponent(transactionId)}`,
           {
-            headers: { "Authorization": `Bearer ${apiKey}` },
+            headers: {
+              "Authorization": `Bearer ${apiKey}`
+            },
             signal: lookupController.signal
           }
         );
 
-        result = await lookup.json();
+        try {
+          result = await lookup.json();
+        } catch (error) {
+          throw new Error("Não foi possível interpretar a cobrança existente.");
+        }
 
         if (!lookup.ok) {
           throw new Error("Não foi possível recuperar a cobrança existente.");
@@ -723,21 +788,16 @@ app.post("/api/pedidos/:codigo/pagamento", async (req, res) => {
       console.error(
         "Erro CashinPay:",
         apiResponse.status,
-        result?.error?.code || "sem código"
+        result?.error?.code || "sem código",
+        apiMessage || "sem mensagem"
       );
 
-      if (apiResponse.status === 401 || apiResponse.status === 403) {
-        return res.status(502).json({
-          sucesso: false,
-          mensagem: "A CashinPay recusou a chave ou a permissão da integração. Verifique a chave da conta principal e suas permissões."
-        });
-      }
+      const error = new Error(
+        apiMessage || "A CashinPay não conseguiu criar o PIX."
+      );
 
-      return res.status(502).json({
-        sucesso: false,
-        mensagem: apiMessage ||
-          "A CashinPay não conseguiu criar o PIX. Tente novamente."
-      });
+      error.statusCode = apiResponse.status;
+      throw error;
     }
 
     const data = result?.data;
@@ -745,12 +805,13 @@ app.post("/api/pedidos/:codigo/pagamento", async (req, res) => {
     const copyPaste = data?.pix?.copy_paste;
 
     if (!data || !qrCode || !copyPaste) {
-      console.error("Resposta CashinPay sem dados PIX esperados.");
+      console.error(
+        "Resposta CashinPay sem dados PIX esperados."
+      );
 
-      return res.status(502).json({
-        sucesso: false,
-        mensagem: "A cobrança foi consultada, mas a CashinPay não retornou os dados do PIX esperados."
-      });
+      throw new Error(
+        "A CashinPay não retornou os dados do PIX esperados."
+      );
     }
 
     const returnedAmount = Number(data?.amount?.value);
@@ -759,14 +820,9 @@ app.post("/api/pedidos/:codigo/pagamento", async (req, res) => {
       Number.isFinite(returnedAmount) &&
       toCents(returnedAmount) !== toCents(order.total)
     ) {
-      console.error(
-        "Valor retornado pela CashinPay não corresponde ao pedido."
+      throw new Error(
+        "O valor retornado pela CashinPay não corresponde ao pedido."
       );
-
-      return res.status(502).json({
-        sucesso: false,
-        mensagem: "O valor retornado pela operadora não corresponde ao pedido. Não efetue o pagamento."
-      });
     }
 
     order.payment = {
@@ -788,25 +844,40 @@ app.post("/api/pedidos/:codigo/pagamento", async (req, res) => {
 
     console.log("PIX VIGORX criado:", order.code, order.total);
 
-    return res.status(201).json({
-      sucesso: true,
-      pagamento: {
-        status: order.paymentStatus,
-        qrCode,
-        copiaECola: copyPaste,
-        amount: order.total
-      }
-    });
+    return order;
+  })();
+
+  paymentRequests.set(code, paymentPromise);
+
+  try {
+    await paymentPromise;
+
+    return res.status(201).json(paymentResponse(order));
 
   } catch (error) {
-    console.error("Falha ao criar PIX:", error.name || "Erro");
+    console.error(
+      "Falha ao criar PIX:",
+      error.name || "Erro",
+      error.message || "Sem detalhes"
+    );
+
+    if (error.statusCode === 401 || error.statusCode === 403) {
+      return res.status(502).json({
+        sucesso: false,
+        mensagem: "A CashinPay recusou a chave ou a permissão da integração. Verifique as configurações da conta."
+      });
+    }
 
     return res.status(502).json({
       sucesso: false,
       mensagem: error.name === "AbortError"
         ? "A solicitação à CashinPay demorou demais. Consulte o pedido antes de tentar novamente."
-        : "Não foi possível gerar o PIX agora. Tente novamente em instantes."
+        : cleanText(error.message, 220) ||
+          "Não foi possível gerar o PIX agora. Tente novamente em instantes."
     });
+
+  } finally {
+    paymentRequests.delete(code);
   }
 });
 
@@ -825,7 +896,9 @@ app.get("/api/pedidos/:codigo/qr", async (req, res) => {
     });
   }
 
-  const pixPayload = order.payment?.qrCode || order.payment?.copyPaste;
+  const pixPayload =
+    order.payment?.qrCode ||
+    order.payment?.copyPaste;
 
   if (!pixPayload) {
     return res.status(404).json({
@@ -855,7 +928,10 @@ app.get("/api/pedidos/:codigo/qr", async (req, res) => {
     return res.status(200).send(imageBuffer);
 
   } catch (error) {
-    console.error("Erro ao gerar imagem do QR Code:", error.message);
+    console.error(
+      "Erro ao gerar imagem do QR Code:",
+      error.message
+    );
 
     return res.status(500).json({
       sucesso: false,
@@ -882,18 +958,11 @@ app.get("/api/pedidos/:codigo", (req, res) => {
   return res.json({
     sucesso: true,
     pedido: {
-      codigo: order.code,
-      status: order.status,
-      paymentStatus: order.paymentStatus,
-      subtotal: order.subtotal,
-      desconto: order.discount,
-      total: order.total,
-      promocaoAplicada: order.promotion.applied,
+      ...orderSummary(order),
       quantidadeItens: order.items.reduce(
         (sum, item) => sum + item.quantity,
         0
       ),
-      criadoEm: order.createdAt,
       pagoEm: order.paidAt || null
     }
   });
