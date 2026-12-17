@@ -386,7 +386,13 @@ footer a{color:var(--green);text-decoration:underline}
 
 <select class="sort-select" id="productSort" onchange="renderProducts()" aria-label="Ordenar produtos">
 
-<option value="default">Ordenar: recomendados</option><option value="name">Nome: A a Z</option><option value="priceAsc">Menor preço</option><option value="priceDesc">Maior preço</option>
+<option value="default">Ordenar: recomendados</option>
+
+<option value="name">Nome: A a Z</option>
+
+<option value="priceAsc">Menor preço</option>
+
+<option value="priceDesc">Maior preço</option>
 
 </select>
 
@@ -614,10 +620,6 @@ footer a{color:var(--green);text-decoration:underline}
 
 </footer>
 
-<!-- Biblioteca de QR Code: a imagem é gerada no próprio navegador. -->
-
-<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js"></script>
-
 <script>
 
 const products=[
@@ -716,6 +718,8 @@ let paymentPollTimer=null;
 
 let paymentCheckRunning=false;
 
+let qrGenerationToken=0;
+
 function money(value){return Number(value).toLocaleString("pt-BR",{style:"currency",currency:"BRL"})}
 
 function toggleMenu(){document.getElementById("menu").classList.toggle("open")}
@@ -784,13 +788,7 @@ saveCart();renderAll();
 
 function removeItem(id){delete cart[id];saveCart();renderAll()}
 
-function changeProductQuantity(id,amount){
-
-const item=products.find(p=>p.id===id);
-
-if(amount>0)addItem(item);else changeQuantity(id,amount);
-
-}
+function changeProductQuantity(id,amount){const item=products.find(p=>p.id===id);if(amount>0)addItem(item);else changeQuantity(id,amount)}
 
 function renderFilters(){
 
@@ -1188,9 +1186,11 @@ throw new Error(data.mensagem||"Não foi possível gerar o PIX. Seu pedido pode 
 
 const pix=data.pagamento;
 
-if(!pix.qrCode||!pix.copiaECola)throw new Error("A CashinPay não retornou todos os dados necessários para o PIX.");
+if(!pix.copiaECola)throw new Error("A CashinPay não retornou o código PIX Copia e Cola.");
 
-currentPixCode=String(pix.copiaECola);
+currentPixCode=String(pix.copiaECola).trim();
+
+if(!currentPixCode)throw new Error("O código PIX retornado está vazio.");
 
 renderPayment(pix);
 
@@ -1220,9 +1220,11 @@ document.getElementById("pixCopyPaste").value=currentPixCode;
 
 document.getElementById("paymentStatusText").textContent="Aguardando pagamento...";
 
+document.getElementById("paymentStatusText").style.color="var(--green)";
+
 showPage("paymentPage");
 
-generateQrImage(String(pix.qrCode));
+generateQrImage();
 
 schedulePaymentCheck();
 
@@ -1234,23 +1236,127 @@ return Object.values(cart).reduce((sum,item)=>sum+item.price*item.qty,0);
 
 }
 
-/* GERA O QR CODE COMO IMAGEM NO PRÓPRIO NAVEGADOR */
+/* CARREGA O GERADOR POR FONTES ALTERNATIVAS */
 
-async function generateQrImage(qrValue){
+async function loadQrCodeLibrary(){
+
+if(window.QRCode&&typeof window.QRCode.toCanvas==="function")return window.QRCode;
+
+const sources=[
+
+"https://cdnjs.cloudflare.com/ajax/libs/qrcode/1.5.4/qrcode.min.js",
+
+"https://unpkg.com/qrcode@1.5.4/build/qrcode.min.js",
+
+"https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js"
+
+];
+
+for(const source of sources){
+
+try{
+
+await new Promise((resolve,reject)=>{
+
+const script=document.createElement("script");
+
+let finished=false;
+
+const timeout=setTimeout(()=>{
+
+if(finished)return;
+
+finished=true;
+
+script.remove();
+
+reject(new Error("Tempo esgotado ao carregar QR Code"));
+
+},12000);
+
+script.src=source;
+
+script.async=true;
+
+script.onload=()=>{
+
+if(finished)return;
+
+finished=true;
+
+clearTimeout(timeout);
+
+if(window.QRCode&&typeof window.QRCode.toCanvas==="function"){
+
+resolve();
+
+}else{
+
+script.remove();
+
+reject(new Error("Biblioteca de QR Code inválida"));
+
+}
+
+};
+
+script.onerror=()=>{
+
+if(finished)return;
+
+finished=true;
+
+clearTimeout(timeout);
+
+script.remove();
+
+reject(new Error("Falha de conexão"));
+
+};
+
+document.head.appendChild(script);
+
+});
+
+if(window.QRCode&&typeof window.QRCode.toCanvas==="function")return window.QRCode;
+
+}catch(error){
+
+console.warn("Fonte de QR Code indisponível:",source,error);
+
+}
+
+}
+
+throw new Error("Não foi possível carregar nenhuma fonte do gerador de QR Code.");
+
+}
+
+/* GERA O QR CODE A PARTIR DO PIX COPIA E COLA */
+
+async function generateQrImage(){
 
 const canvas=document.getElementById("pixQrCanvas");
 
 const context=canvas.getContext("2d");
 
-context.clearRect(0,0,canvas.width,canvas.height);
+const token=++qrGenerationToken;
+
+canvas.width=240;
+
+canvas.height=240;
+
+canvas.style.width="240px";
+
+canvas.style.height="240px";
 
 context.fillStyle="#ffffff";
 
-context.fillRect(0,0,canvas.width,canvas.height);
+context.fillRect(0,0,240,240);
 
-if(typeof QRCode==="undefined"||typeof QRCode.toCanvas!=="function"){
+if(!currentPixCode){
 
-showQrError("Não foi possível carregar o gerador de QR Code. O código PIX Copia e Cola continua disponível abaixo.");
+showQrError("O código PIX não está disponível para gerar a imagem.");
 
 return;
 
@@ -1258,11 +1364,17 @@ return;
 
 try{
 
-await QRCode.toCanvas(canvas,qrValue,{
+document.getElementById("paymentError").classList.add("hidden");
+
+const library=await loadQrCodeLibrary();
+
+if(token!==qrGenerationToken)return;
+
+await library.toCanvas(canvas,currentPixCode,{
 
 width:240,
 
-margin:2,
+margin:3,
 
 errorCorrectionLevel:"M",
 
@@ -1270,11 +1382,23 @@ color:{dark:"#000000",light:"#ffffff"}
 
 });
 
+if(token===qrGenerationToken){
+
+document.getElementById("paymentError").classList.add("hidden");
+
+}
+
 }catch(error){
 
-console.error("Erro ao desenhar QR Code:",error);
+console.error("Erro ao gerar QR Code:",error);
 
-showQrError("Não foi possível montar a imagem do QR Code. Utilize o código PIX Copia e Cola abaixo.");
+if(token!==qrGenerationToken)return;
+
+context.fillStyle="#ffffff";
+
+context.fillRect(0,0,240,240);
+
+showQrError("Não foi possível carregar o gerador de QR Code. O código PIX Copia e Cola continua disponível abaixo.");
 
 }
 
@@ -1338,27 +1462,11 @@ setTimeout(()=>{button.textContent="COPIAR CÓDIGO PIX"},2500);
 
 }
 
+/* NÃO CRIA NOVA COBRANÇA AUTOMATICAMENTE */
+
 function retryPix(){
 
-const button=document.getElementById("retryPixBtn");
-
-button.disabled=true;
-
-button.textContent="TENTANDO...";
-
-requestPix().catch(error=>{
-
-document.getElementById("paymentError").textContent=error.message;
-
-document.getElementById("paymentError").classList.remove("hidden");
-
-}).finally(()=>{
-
-button.disabled=false;
-
-button.textContent="TENTAR GERAR PIX NOVAMENTE";
-
-});
+alert("Para evitar uma cobrança duplicada, não vamos gerar outro PIX automaticamente. Se o código expirou ou apresentou erro, será necessário verificar a cobrança no sistema antes de tentar novamente.");
 
 }
 
@@ -1408,17 +1516,17 @@ return;
 
 }
 
-if(status==="expired"){
+if(status==="expired"||status==="cancelled"){
 
 stopPaymentPolling();
 
-statusText.textContent="PIX expirado. Solicite uma nova cobrança.";
+statusText.textContent=status==="expired"?"PIX expirado.":"Cobrança cancelada.";
 
-document.getElementById("paymentError").textContent="Este PIX expirou. Use a opção abaixo para tentar gerar uma nova cobrança, se a operadora permitir.";
+document.getElementById("paymentError").textContent="Esta cobrança não está mais ativa. Para evitar uma cobrança duplicada, entre em contato com a loja antes de solicitar outro PIX.";
 
 document.getElementById("paymentError").classList.remove("hidden");
 
-document.getElementById("retryPixBtn").classList.remove("hidden");
+document.getElementById("retryPixBtn").classList.add("hidden");
 
 return;
 
@@ -1462,7 +1570,11 @@ function newShopping(){
 
 stopPaymentPolling();
 
-cart={};saveCart();renderAll();
+cart={};
+
+saveCart();
+
+renderAll();
 
 document.getElementById("customerForm").reset();
 
