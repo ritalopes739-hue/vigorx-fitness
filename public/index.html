@@ -114,13 +114,21 @@ header{position:sticky;top:0;z-index:30;background:#090b09ee;border-bottom:1px s
 
 .product-card:hover{transform:translateY(-3px);border-color:#526b2c}
 
-.product-visual{height:175px;background:linear-gradient(140deg,#20291c,#101410);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.product-visual{height:190px;background:linear-gradient(140deg,#20291c,#101410);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
 
-.product-visual img{width:100%;height:100%;object-fit:contain;padding:12px}
+.product-visual img{width:100%;height:100%;object-fit:contain;padding:10px}
 
 .photo-placeholder{font-size:12px;letter-spacing:1px;color:#8d9a83;text-align:center;padding:15px}
 
-.visual-tag{position:absolute;top:10px;left:10px;background:var(--green);color:#111;padding:5px 8px;border-radius:20px;font-size:9px;font-weight:900}
+.visual-tag{position:absolute;top:10px;left:10px;background:var(--green);color:#111;padding:5px 8px;border-radius:20px;font-size:9px;font-weight:900;z-index:2}
+
+.gallery-thumbs{display:flex;justify-content:center;gap:7px;padding:9px 8px;background:#101510}
+
+.gallery-thumb{width:48px;height:42px;padding:2px;background:#20291c;border:1px solid #394535;border-radius:6px;overflow:hidden;opacity:.72}
+
+.gallery-thumb.active{border:2px solid var(--green);opacity:1}
+
+.gallery-thumb img{width:100%;height:100%;object-fit:contain}
 
 .product-info{padding:14px;display:flex;flex-direction:column;flex:1}
 
@@ -224,9 +232,13 @@ header{position:sticky;top:0;z-index:30;background:#090b09ee;border-bottom:1px s
 
 .back-link{display:inline-block;color:var(--green);font-size:13px;margin-bottom:18px}
 
-.detail-visual{text-align:center;padding:20px}
+.detail-visual{text-align:center;padding:20px;background:linear-gradient(140deg,#20291c,#101410);border-radius:12px;min-height:280px;display:flex;align-items:center;justify-content:center}
 
-.detail-visual img{max-width:100%;max-height:260px;object-fit:contain}
+.detail-visual img{max-width:100%;max-height:300px;object-fit:contain}
+
+.detail-gallery-thumbs{display:flex;justify-content:center;gap:10px;padding:12px 0 18px}
+
+.detail-gallery-thumbs .gallery-thumb{width:66px;height:58px}
 
 .specs-box{margin:20px 0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
 
@@ -318,7 +330,7 @@ footer a{color:var(--green);text-decoration:underline}
 
 .products-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 
-.product-visual{height:125px}
+.product-visual{height:135px}
 
 .product-info{padding:11px}
 
@@ -351,6 +363,10 @@ footer a{color:var(--green);text-decoration:underline}
 .product-expanded{padding:10px}
 
 .product-expanded .spec-row{grid-template-columns:1fr 1fr;gap:7px;padding:9px;font-size:11px}
+
+.gallery-thumb{width:39px;height:36px}
+
+.detail-gallery-thumbs .gallery-thumb{width:54px;height:48px}
 
 }
 
@@ -730,23 +746,23 @@ Mobilidade elétrica.<br>
 
 <script>
 
-/* CATÁLOGO VIGORX - PREÇOS ATUALIZADOS */
+/* CATÁLOGO VIGORX */
 
 const products=[
 
-{id:1,name:"Patinete GM5 P5-WJ",price:1199.90,cat:"Patinetes elétricos",image:"",desc:"Patinete elétrico dobrável GM5 P5-WJ, com bateria de lítio, suspensão e recursos para mobilidade urbana.",specs:[["Marca","GM5"],["Modelo","P5-WJ"],["Potência nominal","350 W"],["Potência máxima anunciada","500 W"],["Velocidade máxima anunciada","Até 30 km/h"],["Autonomia anunciada","Até 25 km"],["Bateria","Lítio, 36 V – 7,8 Ah"],["Tempo de recarga","Aproximadamente 5 a 6 horas"],["Peso do produto","Aproximadamente 17,1 kg"],["Peso máximo suportado","Até 100 kg"],["Rodas","9 polegadas, infláveis"],["Freios","Tambor dianteiro e eletrônico traseiro"],["Suspensão","Dianteira e traseira"],["Estrutura","Alumínio e metal"],["Recursos","Dobrável, Bluetooth, aplicativo e modos ECO, D e S"],["Iluminação","Farol LED e luz traseira de freio"],["Proteção contra água anunciada","IPX4"],["Idade mínima indicada em anúncio","14 anos"],["Itens que acompanham","Confirmar com o fornecedor: carregador, manual e acessórios da embalagem."]],specNote:"Velocidade, autonomia, proteção contra água e demais características devem ser conferidas no manual e na versão efetivamente comercializada."},
+{id:1,name:"Patinete GM5 P5-WJ",price:1199.90,cat:"Patinetes elétricos",images:[],desc:"Patinete elétrico dobrável GM5 P5-WJ, com bateria de lítio, suspensão e recursos para mobilidade urbana.",specs:[["Marca","GM5"],["Modelo","P5-WJ"],["Potência nominal","350 W"],["Potência máxima anunciada","500 W"],["Velocidade máxima anunciada","Até 30 km/h"],["Autonomia anunciada","Até 25 km"],["Bateria","Lítio, 36 V – 7,8 Ah"],["Tempo de recarga","Aproximadamente 5 a 6 horas"],["Peso do produto","Aproximadamente 17,1 kg"],["Peso máximo suportado","Até 100 kg"],["Rodas","9 polegadas, infláveis"],["Freios","Tambor dianteiro e eletrônico traseiro"],["Suspensão","Dianteira e traseira"],["Estrutura","Alumínio e metal"],["Recursos","Dobrável, Bluetooth, aplicativo e modos ECO, D e S"],["Iluminação","Farol LED e luz traseira de freio"],["Proteção contra água anunciada","IPX4"],["Idade mínima indicada em anúncio","14 anos"],["Itens que acompanham","Confirmar com o fornecedor: carregador, manual e acessórios da embalagem."]],specNote:"Velocidade, autonomia, proteção contra água e demais características devem ser conferidas no manual e na versão efetivamente comercializada."},
 
-{id:2,name:"Patinete KORR XM-PRO 500W",price:1199.90,cat:"Patinetes elétricos",image:"",desc:"Patinete elétrico KORR XM-PRO de 500 W, dobrável, com pneus maciços e conectividade por aplicativo.",specs:[["Marca","KORR"],["Modelo","XM-PRO"],["Potência anunciada","500 W"],["Velocidade máxima anunciada","Até 32 km/h"],["Autonomia anunciada","Até 25 km"],["Bateria","Íon de lítio, 36 V – 10 Ah"],["Tempo de recarga","Aproximadamente 5 horas"],["Peso do produto","Aproximadamente 15 kg"],["Peso máximo suportado","Até 130 kg"],["Rodas","8,5 polegadas"],["Pneus","Maciços antifuro"],["Freio","Disco traseiro"],["Estrutura","Dobrável"],["Conectividade","Aplicativo"],["Iluminação","Farol LED e lanterna traseira com luz de freio"],["Itens que acompanham","Confirmar com o fornecedor: carregador, manual e acessórios da embalagem."]],specNote:"As especificações são referências de anúncios do modelo e devem ser confirmadas com o fornecedor antes da publicação comercial definitiva."},
+{id:2,name:"Patinete KORR XM-PRO 500W",price:1199.90,cat:"Patinetes elétricos",images:[],desc:"Patinete elétrico KORR XM-PRO de 500 W, dobrável, com pneus maciços e conectividade por aplicativo.",specs:[["Marca","KORR"],["Modelo","XM-PRO"],["Potência anunciada","500 W"],["Velocidade máxima anunciada","Até 32 km/h"],["Autonomia anunciada","Até 25 km"],["Bateria","Íon de lítio, 36 V – 10 Ah"],["Tempo de recarga","Aproximadamente 5 horas"],["Peso do produto","Aproximadamente 15 kg"],["Peso máximo suportado","Até 130 kg"],["Rodas","8,5 polegadas"],["Pneus","Maciços antifuro"],["Freio","Disco traseiro"],["Estrutura","Dobrável"],["Conectividade","Aplicativo"],["Iluminação","Farol LED e lanterna traseira com luz de freio"],["Itens que acompanham","Confirmar com o fornecedor: carregador, manual e acessórios da embalagem."]],specNote:"As especificações são referências de anúncios do modelo e devem ser confirmadas com o fornecedor antes da publicação comercial definitiva."},
 
-{id:3,name:"Patinete Colli E-Flow 350W",price:1999.92,cat:"Patinetes elétricos",image:"",desc:"Patinete elétrico Colli E-Flow de 350 W, com pneus sólidos e sistema de frenagem dianteiro e traseiro.",specs:[["Marca","Colli"],["Modelo","E-Flow"],["Potência nominal","350 W"],["Velocidade máxima anunciada","Até 25 km/h"],["Autonomia anunciada","Até 15 km"],["Bateria","Lítio"],["Carregador","Bivolt automático, 100–240 V"],["Saída indicada do carregador","36 V / 6 A"],["Tempo de recarga","Aproximadamente 4 a 6 horas"],["Peso máximo suportado","Até 100 kg"],["Rodas","8,5 polegadas"],["Pneus","Sólidos tipo colmeia"],["Freio dianteiro","Tambor"],["Freio traseiro","Disco eletrônico E-ABS"],["Aceleração","Manopla giratória"],["Inclinação anunciada","Entre 8° e 10°"],["Cor de referência","Preta"],["Fabricação indicada","Sarandi – Paraná"],["Itens que acompanham","Confirmar com o fornecedor: carregador, manual e acessórios da embalagem."]],specNote:"Autonomia e desempenho podem variar conforme peso do condutor, terreno, inclinação, temperatura e condições de uso. Confirmar a ficha da versão fornecida."},
+{id:3,name:"Patinete Colli E-Flow 350W",price:1999.92,cat:"Patinetes elétricos",images:[],desc:"Patinete elétrico Colli E-Flow de 350 W, com pneus sólidos e sistema de frenagem dianteiro e traseiro.",specs:[["Marca","Colli"],["Modelo","E-Flow"],["Potência nominal","350 W"],["Velocidade máxima anunciada","Até 25 km/h"],["Autonomia anunciada","Até 15 km"],["Bateria","Lítio"],["Carregador","Bivolt automático, 100–240 V"],["Saída indicada do carregador","36 V / 6 A"],["Tempo de recarga","Aproximadamente 4 a 6 horas"],["Peso máximo suportado","Até 100 kg"],["Rodas","8,5 polegadas"],["Pneus","Sólidos tipo colmeia"],["Freio dianteiro","Tambor"],["Freio traseiro","Disco eletrônico E-ABS"],["Aceleração","Manopla giratória"],["Inclinação anunciada","Entre 8° e 10°"],["Cor de referência","Preta"],["Fabricação indicada","Sarandi – Paraná"],["Itens que acompanham","Confirmar com o fornecedor: carregador, manual e acessórios da embalagem."]],specNote:"Autonomia e desempenho podem variar conforme peso do condutor, terreno, inclinação, temperatura e condições de uso. Confirmar a ficha da versão fornecida."},
 
-{id:4,name:"Triciclo elétrico infantil Move Baby",price:699.00,cat:"Triciclos elétricos",image:"",desc:"Triciclo elétrico infantil Move Baby, desenvolvido para passeios recreativos e diversão das crianças. Possui recursos de entretenimento e controle remoto, conforme a versão anunciada.",specs:[["Marca informada","Hao Electric Motors"],["Modelo","Move Baby"],["Categoria","Triciclo elétrico infantil"],["Faixa etária anunciada","De 3 a 8 anos"],["Assento","Integrado"],["Iluminação","Farol dianteiro LED"],["Sinalização","Setas dianteiras e traseiras"],["Painel","Painel integrado"],["Controle","Controle remoto"],["Conectividade","Bluetooth e USB para reprodução de música"],["Cores encontradas em anúncios","Vermelho e branco/bege"],["Potência do motor","A confirmar com o fornecedor"],["Bateria e tensão","A confirmar com o fornecedor"],["Velocidade e autonomia","A confirmar com o fornecedor"],["Peso máximo suportado","A confirmar com o fornecedor"],["Itens que acompanham","Confirmar com o fornecedor: carregador, controle remoto e acessórios da embalagem."]],specNote:"Potência, tensão e capacidade da bateria, velocidade, autonomia, tempo de recarga, peso máximo suportado, dimensões e certificações ainda precisam ser confirmados com o fornecedor e na documentação da versão comercializada. Uso infantil somente com supervisão de um adulto e conforme as orientações do fabricante."},
+{id:4,name:"Triciclo elétrico infantil Move Baby",price:699.00,cat:"Triciclos elétricos",images:["/imagens/move-baby-1.png.PNG","/imagens/move-baby-2.png.PNG","/imagens/move-baby-3.png.PNG","/imagens/move-baby-4.png.PNG"],desc:"Triciclo elétrico infantil Move Baby, desenvolvido para passeios recreativos e diversão das crianças. Possui recursos de entretenimento e controle remoto, conforme a versão anunciada.",specs:[["Marca informada","Hao Electric Motors"],["Modelo","Move Baby"],["Categoria","Triciclo elétrico infantil"],["Faixa etária anunciada","De 3 a 8 anos"],["Assento","Integrado"],["Iluminação","Farol dianteiro LED"],["Sinalização","Setas dianteiras e traseiras"],["Painel","Painel integrado"],["Controle","Controle remoto"],["Conectividade","Bluetooth e USB para reprodução de música"],["Cores encontradas em anúncios","Vermelho e branco/bege"],["Potência do motor","A confirmar com o fornecedor"],["Bateria e tensão","A confirmar com o fornecedor"],["Velocidade e autonomia","A confirmar com o fornecedor"],["Peso máximo suportado","A confirmar com o fornecedor"],["Itens que acompanham","Confirmar com o fornecedor: carregador, controle remoto e acessórios da embalagem."]],specNote:"Potência, tensão e capacidade da bateria, velocidade, autonomia, tempo de recarga, peso máximo suportado, dimensões e certificações ainda precisam ser confirmados com o fornecedor e na documentação da versão comercializada. Uso infantil somente com supervisão de um adulto e conforme as orientações do fabricante."},
 
-{id:5,name:"Triciclo Drift Turbo Twister 36V",price:919.92,cat:"Triciclos elétricos",image:"",desc:"Triciclo elétrico infantil Drift Turbo Twister 36V, com três rodas e proposta de diversão com movimento drift.",specs:[["Marca informada","Bang Toys"],["Modelo","Drift Turbo Twister 36V"],["Código de referência","3002 – versão branca"],["Alimentação","Bateria de 36 V"],["Potência anunciada","150 W"],["Velocidade anunciada","Entre 12 e 15 km/h, conforme a fonte"],["Peso máximo anunciado","Entre 50 e 75 kg, conforme a fonte"],["Peso do produto encontrado em anúncios","Aproximadamente 9 a 10,8 kg"],["Dimensões aproximadas","80 × 50 × 45 cm"],["Rodas","3"],["Movimento","Função drift"],["Recursos","Bluetooth, som e iluminação LED"],["Outros recursos anunciados","Buzina, indicador de bateria, seletor de velocidade e chave de ignição"],["Carregador","Bivolt"],["Tempo de recarga anunciado","Aproximadamente 8 horas"],["Garantia anunciada","3 meses"],["Itens que acompanham","Confirmar com o fornecedor: carregador, manual e acessórios da embalagem."]],specNote:"Há divergências entre anúncios e catálogo do fabricante, especialmente na velocidade máxima e no peso suportado. Confirme esses dados, a idade recomendada e a versão exata com o fornecedor antes de divulgá-los como especificações definitivas."}
+{id:5,name:"Triciclo Drift Turbo Twister 36V",price:919.92,cat:"Triciclos elétricos",images:["/imagens/drift-turbo-twister-36v-1.png.PNG","/imagens/drift-turbo-twister-36v-2.png.PNG","/imagens/drift-turbo-twister-36v-3.png.PNG","/imagens/drift-turbo-twister-36v-4.png.PNG"],desc:"Triciclo elétrico infantil Drift Turbo Twister 36V, com três rodas e proposta de diversão com movimento drift.",specs:[["Marca informada","Bang Toys"],["Modelo","Drift Turbo Twister 36V"],["Código de referência","3002 – versão branca"],["Alimentação","Bateria de 36 V"],["Potência anunciada","150 W"],["Velocidade anunciada","Entre 12 e 15 km/h, conforme a fonte"],["Peso máximo anunciado","Entre 50 e 75 kg, conforme a fonte"],["Peso do produto encontrado em anúncios","Aproximadamente 9 a 10,8 kg"],["Dimensões aproximadas","80 × 50 × 45 cm"],["Rodas","3"],["Movimento","Função drift"],["Recursos","Bluetooth, som e iluminação LED"],["Outros recursos anunciados","Buzina, indicador de bateria, seletor de velocidade e chave de ignição"],["Carregador","Bivolt"],["Tempo de recarga anunciado","Aproximadamente 8 horas"],["Garantia anunciada","3 meses"],["Itens que acompanham","Confirmar com o fornecedor: carregador, manual e acessórios da embalagem."]],specNote:"Há divergências entre anúncios e catálogo do fabricante, especialmente na velocidade máxima e no peso suportado. Confirme esses dados, a idade recomendada e a versão exata com o fornecedor antes de divulgá-los como especificações definitivas."}
 
 ];
 
-/* AVALIAÇÕES ENVIADAS PARA A VIGORX */
+/* AVALIAÇÕES */
 
 const reviewExamples=[
 
@@ -866,9 +882,67 @@ let paymentCheckRunning=false;
 
 let qrGenerationToken=0;
 
-/* Guarda quais cartões estão expandidos, independentemente uns dos outros. */
-
 const expandedProducts=new Set();
+
+/* GALERIA DE FOTOS DOS PRODUTOS */
+
+function renderGallery(item,context){
+
+const images=item.images||[];
+
+if(!images.length){
+
+return `<div class="photo-placeholder">FOTO DO PRODUTO<br>ADICIONAR IMAGEM</div>`;
+
+}
+
+const first=images[0];
+
+const thumbs=images.map((src,index)=>`
+
+<button type="button" class="gallery-thumb ${index===0?"active":""}" onclick="setGalleryImage(${item.id},${index},'${context}')" aria-label="Ver foto ${index+1} de ${safeText(item.name)}">
+
+<img src="${safeText(src)}" alt="Miniatura ${index+1} de ${safeText(item.name)}" loading="lazy">
+
+</button>`).join("");
+
+return `
+
+<div class="${context==="detail"?"detail-visual":"product-visual"}">
+
+${context==="card"?`<span class="visual-tag">${safeText(item.cat)}</span>`:""}
+
+<img id="${context}-main-image-${item.id}" src="${safeText(first)}" alt="${safeText(item.name)}" loading="lazy">
+
+</div>
+
+<div class="${context==="detail"?"detail-gallery-thumbs":"gallery-thumbs"}" id="${context}-thumbs-${item.id}">
+
+${thumbs}
+
+</div>`;
+
+}
+
+function setGalleryImage(productId,index,context){
+
+const item=products.find(p=>p.id===productId);
+
+if(!item||!item.images||!item.images[index])return;
+
+const image=document.getElementById(`${context}-main-image-${productId}`);
+
+const thumbs=document.getElementById(`${context}-thumbs-${productId}`);
+
+if(!image||!thumbs)return;
+
+image.src=item.images[index];
+
+const buttons=thumbs.querySelectorAll(".gallery-thumb");
+
+buttons.forEach((button,i)=>button.classList.toggle("active",i===index));
+
+}
 
 function money(value){return Number(value).toLocaleString("pt-BR",{style:"currency",currency:"BRL"})}
 
@@ -894,11 +968,11 @@ if(item&&Number.isInteger(item.id)&&Number.isInteger(item.qty)&&item.qty>0&&item
 
 const original=products.find(p=>p.id===item.id);
 
-if(original&&Number.isFinite(original.price)&&original.price>0)cart[item.id]={...original,qty:item.qty}
+if(original&&Number.isFinite(original.price)&&original.price>0)cart[item.id]={...original,qty:item.qty};
 
 }
 
-})
+});
 
 }
 
@@ -914,7 +988,7 @@ if(!item||!Number.isFinite(item.price)||item.price<=0){
 
 alert("Este produto ainda está em cadastro. O preço será informado assim que o modelo estiver definido.");
 
-return
+return;
 
 }
 
@@ -926,7 +1000,7 @@ cart[item.id].qty++;
 
 saveCart();
 
-renderAll()
+renderAll();
 
 }
 
@@ -942,7 +1016,7 @@ if(cart[id]&&cart[id].qty>999)cart[id].qty=999;
 
 saveCart();
 
-renderAll()
+renderAll();
 
 }
 
@@ -954,7 +1028,7 @@ function renderFilters(){
 
 const categories=["Todos",...new Set(products.map(p=>p.cat))];
 
-document.getElementById("filters").innerHTML=categories.map(cat=>`<button class="filter-btn ${activeCategory===cat?"active":""}" onclick="setCategory('${safeText(cat)}')">${safeText(cat)}</button>`).join("")
+document.getElementById("filters").innerHTML=categories.map(cat=>`<button class="filter-btn ${activeCategory===cat?"active":""}" onclick="setCategory('${safeText(cat)}')">${safeText(cat)}</button>`).join("");
 
 }
 
@@ -968,7 +1042,7 @@ renderFilters();
 
 renderProducts();
 
-document.getElementById("produtos").scrollIntoView({behavior:"smooth"})
+document.getElementById("produtos").scrollIntoView({behavior:"smooth"});
 
 }
 
@@ -982,11 +1056,9 @@ document.getElementById("productSort").value="default";
 
 renderFilters();
 
-renderProducts()
+renderProducts();
 
 }
-
-/* Abre ou fecha somente o produto selecionado. */
 
 function toggleProductDetails(id){
 
@@ -994,7 +1066,7 @@ if(expandedProducts.has(id))expandedProducts.delete(id);
 
 else expandedProducts.add(id);
 
-renderProducts()
+renderProducts();
 
 }
 
@@ -1030,7 +1102,7 @@ if(!filtered.length){
 
 grid.innerHTML='<div class="no-results"><strong>Nenhum produto encontrado.</strong>Tente outro nome ou remova os filtros.<br><button class="clear-btn" style="margin-top:12px" onclick="clearFilters()">LIMPAR BUSCA</button></div>';
 
-return
+return;
 
 }
 
@@ -1042,13 +1114,7 @@ return `
 
 <article class="product-card">
 
-<div class="product-visual">
-
-<span class="visual-tag">${safeText(p.cat)}</span>
-
-${p.image?`<img src="${safeText(p.image)}" alt="${safeText(p.name)}">`:`<div class="photo-placeholder">FOTO DO PRODUTO<br>ADICIONAR IMAGEM</div>`}
-
-</div>
+${renderGallery(p,"card")}
 
 <div class="product-info">
 
@@ -1088,7 +1154,7 @@ ${p.specNote?`<div class="spec-warning"><strong>Importante:</strong> ${safeText(
 
 </article>`;
 
-}).join("")
+}).join("");
 
 }
 
@@ -1100,7 +1166,7 @@ const container=document.getElementById("cartItems");
 
 if(entries.length===0){
 
-container.innerHTML='<p class="cart-empty">Seu carrinho está vazio. Escolha um produto no catálogo para começar sua compra.</p>'
+container.innerHTML='<p class="cart-empty">Seu carrinho está vazio. Escolha um produto no catálogo para começar sua compra.</p>';
 
 }else{
 
@@ -1130,7 +1196,7 @@ container.innerHTML=entries.map(item=>`
 
 </div>
 
-</div>`).join("")
+</div>`).join("");
 
 }
 
@@ -1140,21 +1206,19 @@ const count=entries.reduce((sum,item)=>sum+item.qty,0);
 
 document.getElementById("cartTotal").textContent=money(total);
 
-document.getElementById("cartCount").textContent=count+" itens"
+document.getElementById("cartCount").textContent=count+" itens";
 
 }
 
 function renderAll(){renderProducts();renderCart()}
 
-/* DETALHES COMPLETOS DO PRODUTO - PÁGINA INDIVIDUAL MANTIDA */
+/* DETALHES COMPLETOS DO PRODUTO */
 
 function showDetails(type,id){
 
 const item=products.find(x=>x.id===id);
 
 if(!item)return;
-
-const visual=item.image?`<img src="${safeText(item.image)}" alt="${safeText(item.name)}">`:'<div class="photo-placeholder">FOTO DO PRODUTO<br>ADICIONAR IMAGEM</div>';
 
 const specs=renderProductSpecs(item);
 
@@ -1164,7 +1228,7 @@ document.getElementById("detailContent").innerHTML=`
 
 <a href="#" class="back-link" onclick="backToStore();return false">← Voltar para a loja</a>
 
-<div class="detail-visual">${visual}</div>
+${renderGallery(item,"detail")}
 
 <span class="category">${safeText(item.cat)}</span>
 
@@ -1182,7 +1246,7 @@ ${item.specNote?`<div class="spec-warning"><strong>Importante:</strong> ${safeTe
 
 </div>`;
 
-showPage("detailPage")
+showPage("detailPage");
 
 }
 
@@ -1206,7 +1270,7 @@ document.getElementById(id).classList.remove("hidden");
 
 window.scrollTo({top:0,behavior:"smooth"});
 
-closeMenu()
+closeMenu();
 
 }
 
@@ -1218,7 +1282,7 @@ document.getElementById("storePage").classList.remove("hidden");
 
 ["checkoutPage","reviewPage","paymentPage","privacyPage","detailPage"].forEach(x=>document.getElementById(x).classList.add("hidden"));
 
-window.scrollTo({top:0,behavior:"smooth"})
+window.scrollTo({top:0,behavior:"smooth"});
 
 }
 
@@ -1240,9 +1304,9 @@ setTimeout(()=>{
 
 const section=document.getElementById(destination);
 
-if(section)section.scrollIntoView({behavior:"smooth",block:"start"})
+if(section)section.scrollIntoView({behavior:"smooth",block:"start"});
 
-},80)
+},80);
 
 }
 
@@ -1254,13 +1318,13 @@ if(Object.keys(cart).length===0){
 
 alert("Seu carrinho está vazio. Escolha um produto antes de continuar.");
 
-return
+return;
 
 }
 
 pendingOrderCode=null;
 
-showPage("checkoutPage")
+showPage("checkoutPage");
 
 }
 
@@ -1270,7 +1334,7 @@ function getCustomerForm(){
 
 const data=new FormData(document.getElementById("customerForm"));
 
-return Object.fromEntries(data.entries())
+return Object.fromEntries(data.entries());
 
 }
 
@@ -1284,7 +1348,7 @@ if(!document.getElementById("privacyAccepted").checked){
 
 alert("É necessário concordar com a Política de Privacidade para continuar.");
 
-return
+return;
 
 }
 
@@ -1292,9 +1356,9 @@ customerData=getCustomerForm();
 
 renderReview();
 
-showPage("reviewPage")
+showPage("reviewPage");
 
-})
+});
 
 function renderReview(){
 
@@ -1320,7 +1384,7 @@ document.getElementById("reviewItems").innerHTML=entries.map(item=>`
 
 const total=entries.reduce((sum,item)=>sum+item.price*item.qty,0);
 
-document.getElementById("reviewTotal").textContent=money(total)
+document.getElementById("reviewTotal").textContent=money(total);
 
 }
 
@@ -1364,9 +1428,7 @@ console.error("Erro no checkout VIGORX:",error);
 
 alert(error.message||"Não foi possível concluir a solicitação. Tente novamente.");
 
-}
-
-finally{
+}finally{
 
 button.disabled=false;
 
@@ -1432,7 +1494,7 @@ schedulePaymentCheck();
 
 function getCartTotal(){
 
-return Object.values(cart).reduce((sum,item)=>sum+item.price*item.qty,0)
+return Object.values(cart).reduce((sum,item)=>sum+item.price*item.qty,0);
 
 }
 
@@ -1450,7 +1512,7 @@ if(!currentPixCode||!pendingOrderCode){
 
 showQrError("O código PIX ou o número do pedido não está disponível.");
 
-return
+return;
 
 }
 
@@ -1460,7 +1522,7 @@ image.onload=function(){
 
 if(token!==qrGenerationToken)return;
 
-document.getElementById("paymentError").classList.add("hidden")
+document.getElementById("paymentError").classList.add("hidden");
 
 };
 
@@ -1468,7 +1530,7 @@ image.onerror=function(){
 
 if(token!==qrGenerationToken)return;
 
-showQrError("Não foi possível carregar a imagem do QR Code. O código PIX Copia e Cola continua disponível abaixo.")
+showQrError("Não foi possível carregar a imagem do QR Code. O código PIX Copia e Cola continua disponível abaixo.");
 
 };
 
@@ -1482,7 +1544,7 @@ const error=document.getElementById("paymentError");
 
 error.textContent=message;
 
-error.classList.remove("hidden")
+error.classList.remove("hidden");
 
 }
 
@@ -1500,19 +1562,17 @@ try{
 
 if(navigator.clipboard&&window.isSecureContext){
 
-await navigator.clipboard.writeText(text)
+await navigator.clipboard.writeText(text);
 
 }else{
 
-throw new Error("Clipboard indisponível")
+throw new Error("Clipboard indisponível");
 
 }
 
-button.textContent="PIX COPIADO!"
+button.textContent="PIX COPIADO!";
 
-}
-
-catch(error){
+}catch(error){
 
 const textarea=document.getElementById("pixCopyPaste");
 
@@ -1528,7 +1588,7 @@ try{copied=document.execCommand("copy")}catch(e){}
 
 button.textContent=copied?"PIX COPIADO!":"SELECIONE E COPIE O CÓDIGO";
 
-if(!copied)alert("Toque no código PIX, selecione o texto e escolha Copiar.")
+if(!copied)alert("Toque no código PIX, selecione o texto e escolha Copiar.");
 
 }
 
@@ -1540,7 +1600,7 @@ setTimeout(()=>{button.textContent="COPIAR CÓDIGO PIX"},2500);
 
 function retryPix(){
 
-alert("Para evitar uma cobrança duplicada, não vamos gerar outro PIX automaticamente. Se o código expirou ou apresentou erro, será necessário verificar a cobrança no sistema antes de tentar novamente.")
+alert("Para evitar uma cobrança duplicada, não vamos gerar outro PIX automaticamente. Se o código expirou ou apresentou erro, será necessário verificar a cobrança no sistema antes de tentar novamente.");
 
 }
 
@@ -1600,7 +1660,7 @@ document.getElementById("paymentError").classList.remove("hidden");
 
 document.getElementById("retryPixBtn").classList.add("hidden");
 
-return
+return;
 
 }
 
@@ -1610,13 +1670,11 @@ statusText.textContent="Pagamento ainda não confirmado. Continuamos verificando
 
 console.warn("Consulta de pagamento:",error.message);
 
-statusText.textContent="Não conseguimos consultar neste instante. Tentaremos novamente automaticamente."
+statusText.textContent="Não conseguimos consultar neste instante. Tentaremos novamente automaticamente.";
 
-}
+}finally{
 
-finally{
-
-paymentCheckRunning=false
+paymentCheckRunning=false;
 
 }
 
@@ -1632,11 +1690,11 @@ await checkPaymentNow();
 
 if(!document.getElementById("paymentPage").classList.contains("hidden")){
 
-schedulePaymentCheck()
+schedulePaymentCheck();
 
 }
 
-},7000)
+},7000);
 
 }
 
@@ -1660,7 +1718,7 @@ currentPixCode="";
 
 backToStore();
 
-goToProducts()
+goToProducts();
 
 }
 
