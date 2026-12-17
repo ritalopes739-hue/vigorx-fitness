@@ -14,24 +14,25 @@ const CASHINPAY_URL = "https://api.cashinpaybr.com/api/v1";
 
 const PROMO_DURATION_MS = 10 * 60 * 1000;
 const PROMO_DISCOUNT_CENTS = 19999;
-const PROMO_PRODUCT_ID = 3;
+
+// Os três produtos participantes da promoção.
+const PROMO_PRODUCT_IDS = [1, 2, 3];
+const PROMO_PRODUCT_ID_SET = new Set(PROMO_PRODUCT_IDS);
 
 const PROMO_COOKIE_NAME = "vigorx_promo";
 const PROMO_COOKIE_MAX_AGE = 30 * 24 * 60 * 60 * 1000;
 
-// Utilize um segredo estável em produção.
-// A chave da CashinPay ou do webhook serve como alternativa.
 const PROMO_SECRET =
   process.env.PROMO_SESSION_SECRET ||
   process.env.CASHINPAY_API_KEY ||
   process.env.CASHINPAY_WEBHOOK_SECRET ||
   "VIGORX-PROMO-SECRET-TROCAR-EM-PRODUCAO-2026";
 
-// Catálogo oficial atualizado: somente os cinco produtos da loja.
+// Catálogo oficial atualizado.
 const products = [
-  [1, "Patinete GM5 P5-WJ", 1199.90],
-  [2, "Patinete KORR XM-PRO 500W", 1199.90],
-  [3, "Patinete Colli E-Flow 350W", 1999.92],
+  [1, "Patinete GM5 P5-WJ", 1199.99],
+  [2, "Patinete KORR XM-PRO 500W", 1199.99],
+  [3, "Patinete Colli E-Flow 350W", 1199.99],
   [4, "Triciclo elétrico infantil Move Baby", 699.00],
   [5, "Triciclo Drift Turbo Twister 36V", 919.92]
 ];
@@ -107,7 +108,6 @@ function signPromoPayload(payload) {
 
 function readCookie(req, name) {
   const cookieHeader = req.headers.cookie || "";
-
   const cookies = cookieHeader.split(";");
 
   for (const cookie of cookies) {
@@ -119,7 +119,11 @@ function readCookie(req, name) {
     const value = cookie.slice(separator + 1).trim();
 
     if (key === name) {
-      return decodeURIComponent(value);
+      try {
+        return decodeURIComponent(value);
+      } catch (error) {
+        return null;
+      }
     }
   }
 
@@ -140,7 +144,6 @@ function createPromoCookie(res) {
     .toString("base64url");
 
   const signature = signPromoPayload(payload);
-
   const cookieValue = `${payload}.${signature}`;
 
   const secure = process.env.NODE_ENV === "production"
@@ -209,7 +212,7 @@ function getPromoStatus(session) {
       ? Math.max(0, session.expiresAt - now)
       : 0,
     discountCents: PROMO_DISCOUNT_CENTS,
-    productId: PROMO_PRODUCT_ID
+    productIds: PROMO_PRODUCT_IDS
   };
 }
 
@@ -370,6 +373,7 @@ app.get("/api/status", (req, res) => {
       ? "segredo_configurado"
       : "aguardando_configuracao",
     promocao: "10_minutos_por_visitante",
+    produtosPromocionais: PROMO_PRODUCT_IDS,
     armazenamento: "temporario_em_memoria"
   });
 });
@@ -456,14 +460,16 @@ app.post("/api/pedidos", (req, res) => {
       usedIds.add(id);
 
       const originalUnitCents = toCents(product.price);
+      const isPromoProduct = PROMO_PRODUCT_ID_SET.has(id);
 
+      // Desconto de R$ 199,99 por unidade nos IDs 1, 2 e 3.
       const itemDiscountCents =
-        id === PROMO_PRODUCT_ID && promo.active
+        isPromoProduct && promo.active
           ? PROMO_DISCOUNT_CENTS * qty
           : 0;
 
       const finalUnitCents =
-        id === PROMO_PRODUCT_ID && promo.active
+        isPromoProduct && promo.active
           ? originalUnitCents - PROMO_DISCOUNT_CENTS
           : originalUnitCents;
 
@@ -473,11 +479,12 @@ app.post("/api/pedidos", (req, res) => {
       if (
         !Number.isSafeInteger(itemSubtotalCents) ||
         !Number.isSafeInteger(finalSubtotalCents) ||
-        !Number.isSafeInteger(itemDiscountCents)
+        !Number.isSafeInteger(itemDiscountCents) ||
+        finalUnitCents <= 0
       ) {
         return res.status(400).json({
           sucesso: false,
-          mensagem: "Quantidade inválida."
+          mensagem: "Quantidade ou valor inválido."
         });
       }
 
@@ -553,7 +560,7 @@ app.post("/api/pedidos", (req, res) => {
       total: moneyFromCents(totalCents),
       promotion: {
         applied: discountCents > 0,
-        productId: PROMO_PRODUCT_ID,
+        productIds: PROMO_PRODUCT_IDS,
         discountPerUnit: moneyFromCents(PROMO_DISCOUNT_CENTS),
         expiresAt: promo.expiresAt
       },
