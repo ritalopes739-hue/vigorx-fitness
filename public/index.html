@@ -1,5 +1,3 @@
-
-
 <!DOCTYPE html>
 
 <html lang="pt-BR">
@@ -222,7 +220,7 @@ header{position:sticky;top:0;z-index:30;background:#090b09ee;border-bottom:1px s
 
 .payment-qr-wrap{background:#fff;border-radius:14px;padding:14px;width:min(100%,280px);margin:20px auto;display:flex;justify-content:center;align-items:center;min-height:260px}
 
-#pixQrCanvas{display:block;width:240px;height:240px;max-width:100%}
+#pixQrImage{display:block;width:240px;height:240px;max-width:100%;object-fit:contain}
 
 .pix-code{width:100%;min-height:105px;resize:none;background:#0e120e;color:#fff;border:1px solid #526b2c;border-radius:9px;padding:12px;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
 
@@ -538,7 +536,11 @@ footer a{color:var(--green);text-decoration:underline}
 
 <div id="pixArea">
 
-<div class="payment-qr-wrap"><canvas id="pixQrCanvas" width="240" height="240" aria-label="QR Code para pagamento PIX"></canvas></div>
+<div class="payment-qr-wrap">
+
+<img id="pixQrImage" width="240" height="240" alt="QR Code para pagamento PIX">
+
+</div>
 
 <p class="form-note">Abra o aplicativo do seu banco, escolha pagar com PIX e escaneie o QR Code acima.</p>
 
@@ -548,9 +550,17 @@ footer a{color:var(--green);text-decoration:underline}
 
 <button class="copy-btn" id="copyPixBtn" onclick="copyPix()">COPIAR CÓDIGO PIX</button>
 
-<div class="payment-status" id="paymentStatusText">Aguardando pagamento...</div>
+<div class="payment-status" id="paymentStatusText">Estamos aguardando a confirmação do seu pagamento...</div>
 
-<p class="form-note">Esta página verifica automaticamente a confirmação. Não feche a página antes de conferir o status.</p>
+<div class="notice" id="paymentWaitingMessage" style="text-align:left">
+
+<strong style="color:var(--green)">Pedido recebido! Falta só confirmar o PIX.</strong><br>
+
+Assim que o banco confirmar o pagamento, esta página será atualizada automaticamente. Você não precisa fazer outro pedido nem gerar outro PIX. Se já pagou, aguarde alguns instantes.
+
+</div>
+
+<p class="form-note">A VIGORX está consultando a confirmação automaticamente. Mantenha esta página aberta até aparecer a mensagem de pagamento aprovado.</p>
 
 </div>
 
@@ -1090,8 +1100,6 @@ document.getElementById("reviewTotal").textContent=money(total);
 
 }
 
-/* REGISTRA O PEDIDO UMA VEZ E DEPOIS SOLICITA O PIX */
-
 async function confirmOrder(){
 
 if(Object.keys(cart).length===0){alert("Seu carrinho está vazio.");backToStore();return}
@@ -1218,7 +1226,7 @@ document.getElementById("pixArea").classList.remove("hidden");
 
 document.getElementById("pixCopyPaste").value=currentPixCode;
 
-document.getElementById("paymentStatusText").textContent="Aguardando pagamento...";
+document.getElementById("paymentStatusText").textContent="Estamos aguardando a confirmação do seu pagamento...";
 
 document.getElementById("paymentStatusText").style.color="var(--green)";
 
@@ -1236,171 +1244,41 @@ return Object.values(cart).reduce((sum,item)=>sum+item.price*item.qty,0);
 
 }
 
-/* CARREGA O GERADOR POR FONTES ALTERNATIVAS */
+function generateQrImage(){
 
-async function loadQrCodeLibrary(){
-
-if(window.QRCode&&typeof window.QRCode.toCanvas==="function")return window.QRCode;
-
-const sources=[
-
-"https://cdnjs.cloudflare.com/ajax/libs/qrcode/1.5.4/qrcode.min.js",
-
-"https://unpkg.com/qrcode@1.5.4/build/qrcode.min.js",
-
-"https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js"
-
-];
-
-for(const source of sources){
-
-try{
-
-await new Promise((resolve,reject)=>{
-
-const script=document.createElement("script");
-
-let finished=false;
-
-const timeout=setTimeout(()=>{
-
-if(finished)return;
-
-finished=true;
-
-script.remove();
-
-reject(new Error("Tempo esgotado ao carregar QR Code"));
-
-},12000);
-
-script.src=source;
-
-script.async=true;
-
-script.onload=()=>{
-
-if(finished)return;
-
-finished=true;
-
-clearTimeout(timeout);
-
-if(window.QRCode&&typeof window.QRCode.toCanvas==="function"){
-
-resolve();
-
-}else{
-
-script.remove();
-
-reject(new Error("Biblioteca de QR Code inválida"));
-
-}
-
-};
-
-script.onerror=()=>{
-
-if(finished)return;
-
-finished=true;
-
-clearTimeout(timeout);
-
-script.remove();
-
-reject(new Error("Falha de conexão"));
-
-};
-
-document.head.appendChild(script);
-
-});
-
-if(window.QRCode&&typeof window.QRCode.toCanvas==="function")return window.QRCode;
-
-}catch(error){
-
-console.warn("Fonte de QR Code indisponível:",source,error);
-
-}
-
-}
-
-throw new Error("Não foi possível carregar nenhuma fonte do gerador de QR Code.");
-
-}
-
-/* GERA O QR CODE A PARTIR DO PIX COPIA E COLA */
-
-async function generateQrImage(){
-
-const canvas=document.getElementById("pixQrCanvas");
-
-const context=canvas.getContext("2d");
+const image=document.getElementById("pixQrImage");
 
 const token=++qrGenerationToken;
 
-canvas.width=240;
+image.removeAttribute("src");
 
-canvas.height=240;
+if(!currentPixCode||!pendingOrderCode){
 
-canvas.style.width="240px";
-
-canvas.style.height="240px";
-
-context.fillStyle="#ffffff";
-
-context.fillRect(0,0,240,240);
-
-if(!currentPixCode){
-
-showQrError("O código PIX não está disponível para gerar a imagem.");
+showQrError("O código PIX ou o número do pedido não está disponível.");
 
 return;
 
 }
 
-try{
-
 document.getElementById("paymentError").classList.add("hidden");
 
-const library=await loadQrCodeLibrary();
+image.onload=function(){
 
 if(token!==qrGenerationToken)return;
 
-await library.toCanvas(canvas,currentPixCode,{
-
-width:240,
-
-margin:3,
-
-errorCorrectionLevel:"M",
-
-color:{dark:"#000000",light:"#ffffff"}
-
-});
-
-if(token===qrGenerationToken){
-
 document.getElementById("paymentError").classList.add("hidden");
 
-}
+};
 
-}catch(error){
-
-console.error("Erro ao gerar QR Code:",error);
+image.onerror=function(){
 
 if(token!==qrGenerationToken)return;
 
-context.fillStyle="#ffffff";
+showQrError("Não foi possível carregar a imagem do QR Code. O código PIX Copia e Cola continua disponível abaixo.");
 
-context.fillRect(0,0,240,240);
+};
 
-showQrError("Não foi possível carregar o gerador de QR Code. O código PIX Copia e Cola continua disponível abaixo.");
-
-}
+image.src="/api/pedidos/"+encodeURIComponent(pendingOrderCode)+"/qr?t="+Date.now();
 
 }
 
@@ -1413,8 +1291,6 @@ error.textContent=message;
 error.classList.remove("hidden");
 
 }
-
-/* COPIAR PIX COM ALTERNATIVA PARA IPHONE */
 
 async function copyPix(){
 
@@ -1462,15 +1338,11 @@ setTimeout(()=>{button.textContent="COPIAR CÓDIGO PIX"},2500);
 
 }
 
-/* NÃO CRIA NOVA COBRANÇA AUTOMATICAMENTE */
-
 function retryPix(){
 
 alert("Para evitar uma cobrança duplicada, não vamos gerar outro PIX automaticamente. Se o código expirou ou apresentou erro, será necessário verificar a cobrança no sistema antes de tentar novamente.");
 
 }
-
-/* CONSULTA O STATUS REAL DO PEDIDO NO SERVIDOR */
 
 async function checkPaymentNow(){
 
@@ -1532,13 +1404,13 @@ return;
 
 }
 
-statusText.textContent="Ainda aguardando pagamento. A consulta continuará automaticamente.";
+statusText.textContent="Pagamento ainda não confirmado. Continuamos verificando automaticamente.";
 
 }catch(error){
 
 console.warn("Consulta de pagamento:",error.message);
 
-statusText.textContent="Não foi possível consultar agora. Vamos tentar novamente.";
+statusText.textContent="Não conseguimos consultar neste instante. Tentaremos novamente automaticamente.";
 
 }finally{
 
