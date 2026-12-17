@@ -130,6 +130,14 @@ header{position:sticky;top:0;z-index:30;background:#090b09ee;border-bottom:1px s
 
 .gallery-thumb img{width:100%;height:100%;object-fit:contain}
 
+.gallery-main-trigger{width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:transparent;border:0;padding:0}
+
+.gallery-main-trigger:focus-visible{outline:2px solid var(--green);outline-offset:-3px}
+
+.gallery-main-trigger img{cursor:zoom-in}
+
+.detail-visual .gallery-main-trigger{min-height:280px}
+
 .product-info{padding:14px;display:flex;flex-direction:column;flex:1}
 
 .category{color:var(--green);font-size:10px;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
@@ -324,6 +332,42 @@ footer a{color:var(--green);text-decoration:underline}
 
 @keyframes hideSplash{to{opacity:0;visibility:hidden;pointer-events:none}}
 
+/* JANELA AMPLIADA DA GALERIA */
+
+.gallery-modal{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.94);display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s,visibility .2s}
+
+.gallery-modal.open{opacity:1;visibility:visible;pointer-events:auto}
+
+.gallery-modal-content{position:relative;width:min(100%,850px);max-height:95vh;background:#111610;border:1px solid #35402f;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px;box-shadow:0 15px 60px #000}
+
+.gallery-modal-header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+
+.gallery-modal-title{font-size:16px;font-weight:900;color:#fff;line-height:1.4}
+
+.gallery-modal-close{width:39px;height:39px;flex-shrink:0;background:#20291c;color:var(--green);border:1px solid #526b2c;border-radius:9px;font-size:24px;line-height:1}
+
+.gallery-modal-stage{position:relative;min-height:220px;height:min(58vh,540px);background:#080b08;border:1px solid #293126;border-radius:11px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+
+.gallery-modal-stage img{width:100%;height:100%;object-fit:contain;padding:12px}
+
+.gallery-modal-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:42px;height:48px;border:1px solid #526b2c;border-radius:9px;background:#090b09dd;color:var(--green);font-size:28px;display:flex;align-items:center;justify-content:center}
+
+.gallery-modal-arrow.prev{left:10px}
+
+.gallery-modal-arrow.next{right:10px}
+
+.gallery-modal-thumbs{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;padding:3px 0}
+
+.gallery-modal-thumb{width:76px;height:65px;padding:3px;background:#20291c;border:1px solid #526b2c;border-radius:8px;opacity:.65;overflow:hidden}
+
+.gallery-modal-thumb.active{border:2px solid var(--green);opacity:1;box-shadow:0 0 12px #b7ff2840}
+
+.gallery-modal-thumb img{width:100%;height:100%;object-fit:contain}
+
+.gallery-modal-counter{text-align:center;color:var(--muted);font-size:12px}
+
+body.gallery-modal-open{overflow:hidden}
+
 @media(max-width:900px){.products-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 @media(max-width:650px){
@@ -367,6 +411,18 @@ footer a{color:var(--green);text-decoration:underline}
 .gallery-thumb{width:39px;height:36px}
 
 .detail-gallery-thumbs .gallery-thumb{width:54px;height:48px}
+
+.gallery-modal{padding:8px}
+
+.gallery-modal-content{padding:11px;gap:10px;max-height:96vh}
+
+.gallery-modal-title{font-size:14px}
+
+.gallery-modal-stage{height:48vh;min-height:190px}
+
+.gallery-modal-thumb{width:62px;height:55px}
+
+.gallery-modal-arrow{width:35px;height:42px;font-size:23px}
 
 }
 
@@ -712,6 +768,38 @@ footer a{color:var(--green);text-decoration:underline}
 
 </section>
 
+<!-- JANELA DE VISUALIZAÇÃO AMPLIADA -->
+
+<div class="gallery-modal" id="galleryModal" role="dialog" aria-modal="true" aria-label="Galeria de fotos do produto" onclick="handleGalleryBackdrop(event)">
+
+<div class="gallery-modal-content">
+
+<div class="gallery-modal-header">
+
+<h2 class="gallery-modal-title" id="galleryModalTitle">Fotos do produto</h2>
+
+<button type="button" class="gallery-modal-close" onclick="closeProductGallery()" aria-label="Fechar galeria">×</button>
+
+</div>
+
+<div class="gallery-modal-stage">
+
+<button type="button" class="gallery-modal-arrow prev" onclick="moveGalleryImage(-1)" aria-label="Foto anterior">‹</button>
+
+<img id="galleryModalImage" src="" alt="Foto ampliada do produto">
+
+<button type="button" class="gallery-modal-arrow next" onclick="moveGalleryImage(1)" aria-label="Próxima foto">›</button>
+
+</div>
+
+<div class="gallery-modal-thumbs" id="galleryModalThumbs"></div>
+
+<p class="gallery-modal-counter" id="galleryModalCounter">Foto 1 de 4</p>
+
+</div>
+
+</div>
+
 <section class="reviews-section" aria-label="Avaliações dos clientes da VIGORX">
 
 <div class="reviews-heading">
@@ -892,7 +980,13 @@ const images=item.images||[];
 
 if(!images.length){
 
-return `<div class="photo-placeholder">FOTO DO PRODUTO<br>ADICIONAR IMAGEM</div>`;
+return `<div class="${context==="detail"?"detail-visual":"product-visual"}">
+
+${context==="card"?`<span class="visual-tag">${safeText(item.cat)}</span>`:""}
+
+<div class="photo-placeholder">FOTO DO PRODUTO<br>ADICIONAR IMAGEM</div>
+
+</div>`;
 
 }
 
@@ -912,7 +1006,11 @@ return `
 
 ${context==="card"?`<span class="visual-tag">${safeText(item.cat)}</span>`:""}
 
-<img id="${context}-main-image-${item.id}" src="${safeText(first)}" alt="${safeText(item.name)}" loading="lazy">
+<button type="button" class="gallery-main-trigger" onclick="openProductGallery(${item.id},0)" aria-label="Ampliar fotos de ${safeText(item.name)}">
+
+<img id="${context}-main-image-${item.id}" src="${safeText(first)}" alt="${safeText(item.name)} - Foto 1" loading="lazy">
+
+</button>
 
 </div>
 
@@ -938,11 +1036,149 @@ if(!image||!thumbs)return;
 
 image.src=item.images[index];
 
+image.alt=item.name+" - Foto "+(index+1);
+
 const buttons=thumbs.querySelectorAll(".gallery-thumb");
 
 buttons.forEach((button,i)=>button.classList.toggle("active",i===index));
 
 }
+
+/* ABRIR E CONTROLAR A GALERIA AMPLIADA */
+
+let galleryProductId=null;
+
+let galleryImageIndex=0;
+
+let galleryPreviousFocus=null;
+
+function openProductGallery(productId,index=0){
+
+const item=products.find(p=>p.id===productId);
+
+if(!item||!Array.isArray(item.images)||item.images.length===0)return;
+
+galleryProductId=productId;
+
+galleryImageIndex=Math.max(0,Math.min(index,item.images.length-1));
+
+galleryPreviousFocus=document.activeElement;
+
+const modal=document.getElementById("galleryModal");
+
+document.getElementById("galleryModalTitle").textContent=item.name;
+
+renderModalGallery();
+
+modal.classList.add("open");
+
+document.body.classList.add("gallery-modal-open");
+
+document.querySelector(".gallery-modal-close").focus();
+
+}
+
+function renderModalGallery(){
+
+const item=products.find(p=>p.id===galleryProductId);
+
+if(!item||!item.images||!item.images.length)return;
+
+const image=item.images[galleryImageIndex];
+
+const main=document.getElementById("galleryModalImage");
+
+main.src=image;
+
+main.alt=item.name+" - Foto "+(galleryImageIndex+1);
+
+document.getElementById("galleryModalCounter").textContent=
+
+`Foto ${galleryImageIndex+1} de ${item.images.length}`;
+
+document.getElementById("galleryModalThumbs").innerHTML=item.images.map((src,index)=>`
+
+<button type="button" class="gallery-modal-thumb ${index===galleryImageIndex?"active":""}" onclick="selectModalGalleryImage(${index})" aria-label="Selecionar foto ${index+1}">
+
+<img src="${safeText(src)}" alt="Miniatura ${index+1}" loading="lazy">
+
+</button>`).join("");
+
+const arrows=document.querySelectorAll(".gallery-modal-arrow");
+
+arrows.forEach(arrow=>arrow.style.display=item.images.length>1?"flex":"none");
+
+}
+
+function selectModalGalleryImage(index){
+
+const item=products.find(p=>p.id===galleryProductId);
+
+if(!item||!item.images||!item.images[index])return;
+
+galleryImageIndex=index;
+
+renderModalGallery();
+
+}
+
+function moveGalleryImage(direction){
+
+const item=products.find(p=>p.id===galleryProductId);
+
+if(!item||!item.images||item.images.length<2)return;
+
+galleryImageIndex=(galleryImageIndex+direction+item.images.length)%item.images.length;
+
+renderModalGallery();
+
+}
+
+function closeProductGallery(){
+
+const modal=document.getElementById("galleryModal");
+
+modal.classList.remove("open");
+
+document.body.classList.remove("gallery-modal-open");
+
+galleryProductId=null;
+
+if(galleryPreviousFocus&&typeof galleryPreviousFocus.focus==="function"){
+
+galleryPreviousFocus.focus();
+
+}
+
+}
+
+function handleGalleryBackdrop(event){
+
+if(event.target===document.getElementById("galleryModal"))closeProductGallery();
+
+}
+
+document.addEventListener("keydown",function(event){
+
+const modal=document.getElementById("galleryModal");
+
+if(!modal.classList.contains("open"))return;
+
+if(event.key==="Escape"){
+
+closeProductGallery();
+
+}else if(event.key==="ArrowRight"){
+
+moveGalleryImage(1);
+
+}else if(event.key==="ArrowLeft"){
+
+moveGalleryImage(-1);
+
+}
+
+});
 
 function money(value){return Number(value).toLocaleString("pt-BR",{style:"currency",currency:"BRL"})}
 
