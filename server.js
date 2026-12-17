@@ -5,11 +5,7 @@ const crypto = require("crypto");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
-
-// Configurações
-app.use(express.json({ limit: "30kb" }));
-app.use(express.urlencoded({ extended: true }));
-app.use(express.static(path.join(__dirname, "public")));
+const CASHINPAY_URL = "https://api.cashinpaybr.com/api/v1";
 
 // Catálogo oficial de produtos
 const products = [
@@ -45,7 +41,6 @@ const products = [
   [30, "Organizador de Cápsulas", 14.90]
 ];
 
-// Catálogo oficial de kits
 const kits = [
   [101, "VIGORX Iniciante", 104.90],
   [102, "VIGORX Força", 154.90],
@@ -56,10 +51,11 @@ const kits = [
   [107, "VIGORX Nutrição", 89.90]
 ];
 
-// Pedidos temporários em memória
+// Armazenamento temporário: os registros podem ser perdidos
+// se o processo do Render reiniciar ou for implantado novamente.
 const orders = new Map();
+const processedWebhookEvents = new Set();
 
-// Funções auxiliares
 function cleanText(value, maxLength = 120) {
   if (typeof value !== "string") return "";
   return value.trim().slice(0, maxLength);
@@ -71,13 +67,145 @@ function validPhone(value) {
 }
 
 function validEmail(value) {
-  if (!value) return true;
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 }
 
 function createOrderCode() {
   return "VX-" + crypto.randomBytes(5).toString("hex").toUpperCase();
 }
+
+function toCents(value) {
+  return Math.round(Number(value) * 100);
+}
+
+function safeEqualHex(a, b) {
+  if (
+    typeof a !== "string" ||
+    typeof b !== "string" ||
+    !/^[a-f0-9]{64}$/i.test(a) ||
+    !/^[a-f0-9]{64}$/i.test(b)
+  ) {
+    return false;
+  }
+
+  const bufferA = Buffer.from(a, "hex");
+  const bufferB = Buffer.from(b, "hex");
+
+  return bufferA.length === bufferB.length &&
+    crypto.timingSafeEqual(bufferA, bufferB);
+}
+
+// O webhook precisa receber o corpo original.
+// Esta rota deve ficar ANTES do express.json().
+app.post(
+  "/api/cashinpay/webhook",
+  express.raw({ type: "application/json", limit: "100kb" }),
+  (req, res) => {
+    const secret = process.env.CASHINPAY_WEBHOOK_SECRET;
+    const signature = req.get("X-CashinPay-Signature");
+
+    if (!secret) {
+      console.error("Segredo do webhook VIGORX não configurado.");
+      return res.status(500).json({ received: false });
+    }
+
+    if (!Buffer.isBuffer(req.body) || !signature) {
+      return res.status(401).json({ received: false });
+    }
+
+    const expected = crypto
+      .createHmac("sha256", secret)
+      .update(req.body)
+      .digest("hex");
+
+    if (!safeEqualHex(expected, signature)) {
+      console.warn("Webhook VIGORX recebido com assinatura inválida.");
+      return res.status(401).json({ received: false });
+    }
+
+    let event;
+
+    try {
+      event = JSON.parse(req.body.toString("utf8"));
+    } catch (error) {
+      return res.status(400).json({ received: false });
+    }
+
+    const eventName = cleanText(event?.event, 80);
+    const transactionId = cleanText(event?.data?.id, 100);
+
+    if (!transactionId) {
+      return res.status(400).json({ received: false });
+    }
+
+    // O ID da transação é o transaction_id enviado à CashinPay.
+    const order = [...orders.values()].find(
+      item => item.payment?.transactionId === transactionId
+    );
+
+    if (!order) {
+      console.warn("Webhook sem pedido correspondente:", transactionId);
+      // Não confirmar um evento que não conseguimos relacionar.
+      return res.status(404).json({ received: false });
+    }
+
+    // Evita processar repetidamente o mesmo evento.
+    const eventKey = [
+      event?.webhook_id || "sem-id",
+      eventName,
+      transactionId,
+      event?.timestamp || ""
+    ].join(":");
+
+    if (processedWebhookEvents.has(eventKey)) {
+      return res.status(200).json({ received: true, duplicate: true });
+    }
+
+    if (eventName === "transaction.paid") {
+      const receivedCents = toCents(event?.data?.amount?.value);
+      const expectedCents = toCents(order.total);
+
+      if (
+        !Number.isSafeInteger(receivedCents) ||
+        receivedCents !== expectedCents
+      ) {
+        console.error("Valor do webhook não corresponde ao pedido:", transactionId);
+        return res.status(400).json({ received: false });
+      }
+
+      order.status = "pago";
+      order.paymentStatus = "paid";
+      order.paidAt = cleanText(event?.data?.paid_at, 80) ||
+        new Date().toISOString();
+
+      console.log("Pagamento VIGORX confirmado:", order.code);
+    } else if (eventName === "transaction.expired") {
+      if (order.paymentStatus !== "paid") {
+        order.status = "pix_expirado";
+        order.paymentStatus = "expired";
+      }
+
+      console.log("PIX VIGORX expirado:", order.code);
+    } else if (eventName === "transaction.pending") {
+      if (order.paymentStatus !== "paid") {
+        order.status = "aguardando_pagamento";
+        order.paymentStatus = "pending";
+      }
+    } else {
+      // Evento válido, mas não utilizado por esta loja.
+      return res.status(200).json({ received: true, ignored: true });
+    }
+
+    processedWebhookEvents.add(eventKey);
+
+    return res.status(200).json({ received: true });
+  }
+);
+
+// JSON normal para as demais rotas
+app.use(express.json({ limit: "30kb" }));
+app.use(express.urlencoded({ extended: true }));
+app.use(express.static(path.join(__dirname, "public")));
 
 // Status do servidor
 app.get("/api/status", (req, res) => {
@@ -86,6 +214,8 @@ app.get("/api/status", (req, res) => {
     status: "online",
     mensagem: "Servidor funcionando corretamente!",
     sistemaPedidos: "ativo",
+    pagamentos: process.env.CASHINPAY_API_KEY ? "chave_configurada" : "chave_ausente",
+    webhook: process.env.CASHINPAY_WEBHOOK_SECRET ? "segredo_configurado" : "aguardando_configuracao",
     armazenamento: "temporario_em_memoria"
   });
 });
@@ -126,7 +256,7 @@ app.post("/api/pedidos", (req, res) => {
     ) {
       return res.status(400).json({
         sucesso: false,
-        mensagem: "Confira os dados obrigatórios do cliente."
+        mensagem: "Confira os dados obrigatórios. Informe também um e-mail válido."
       });
     }
 
@@ -138,9 +268,9 @@ app.post("/api/pedidos", (req, res) => {
     }
 
     const catalog = new Map(
-      [...products, ...kits].map(([id, name, price]) => [
+      [...products, ...kits].map(([id, itemName, price]) => [
         id,
-        { id, name, price }
+        { id, name: itemName, price }
       ])
     );
 
@@ -168,7 +298,7 @@ app.post("/api/pedidos", (req, res) => {
 
       usedIds.add(id);
 
-      const unitCents = Math.round(product.price * 100);
+      const unitCents = toCents(product.price);
       const subtotalCents = unitCents * qty;
 
       if (!Number.isSafeInteger(subtotalCents)) {
@@ -196,10 +326,10 @@ app.post("/api/pedidos", (req, res) => {
       });
     }
 
-    if (totalCents <= 0) {
+    if (totalCents < 500 || totalCents > 1000000) {
       return res.status(400).json({
         sucesso: false,
-        mensagem: "O valor do pedido é inválido."
+        mensagem: "O PIX deve ter valor entre R$ 5,00 e R$ 10.000,00."
       });
     }
 
@@ -211,7 +341,7 @@ app.post("/api/pedidos", (req, res) => {
       paymentStatus: "nao_iniciado",
       customer: {
         name,
-        phone,
+        phone: phone.replace(/\D/g, ""),
         email,
         zip,
         state,
@@ -224,7 +354,8 @@ app.post("/api/pedidos", (req, res) => {
       },
       items: orderItems,
       total: totalCents / 100,
-      createdAt: new Date().toISOString()
+      createdAt: new Date().toISOString(),
+      payment: null
     };
 
     orders.set(code, order);
@@ -241,7 +372,6 @@ app.post("/api/pedidos", (req, res) => {
         criadoEm: order.createdAt
       }
     });
-
   } catch (error) {
     console.error("Erro ao registrar pedido:", error);
 
@@ -252,7 +382,200 @@ app.post("/api/pedidos", (req, res) => {
   }
 });
 
-// Consultar pedido pelo código
+// Criar ou recuperar cobrança PIX de um pedido
+app.post("/api/pedidos/:codigo/pagamento", async (req, res) => {
+  const code = cleanText(req.params.codigo, 30).toUpperCase();
+  const order = orders.get(code);
+
+  if (!order) {
+    return res.status(404).json({
+      sucesso: false,
+      mensagem: "Pedido não encontrado ou indisponível."
+    });
+  }
+
+  if (order.paymentStatus === "paid") {
+    return res.status(409).json({
+      sucesso: false,
+      mensagem: "Este pedido já consta como pago."
+    });
+  }
+
+  // Se a cobrança já foi criada, devolve os mesmos dados.
+  if (order.payment?.copyPaste && order.payment?.qrCode) {
+    return res.json({
+      sucesso: true,
+      pagamento: {
+        status: order.paymentStatus,
+        qrCode: order.payment.qrCode,
+        copiaECola: order.payment.copyPaste
+      }
+    });
+  }
+
+  const apiKey = process.env.CASHINPAY_API_KEY;
+
+  if (!apiKey) {
+    return res.status(503).json({
+      sucesso: false,
+      mensagem: "A integração de pagamento ainda não está configurada."
+    });
+  }
+
+  const transactionId = "VIGORX-" + order.code;
+
+  try {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 30000);
+
+    let apiResponse;
+
+    try {
+      apiResponse = await fetch(`${CASHINPAY_URL}/transactions`, {
+        method: "POST",
+        headers: {
+          "Authorization": `Bearer ${apiKey}`,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          amount: order.total,
+          transaction_id: transactionId,
+          description: `Pedido VIGORX ${order.code}`,
+          customer: {
+            name: order.customer.name,
+            email: order.customer.email,
+            phone: order.customer.phone
+          }
+        }),
+        signal: controller.signal
+      });
+    } finally {
+      clearTimeout(timeout);
+    }
+
+    let result = {};
+
+    try {
+      result = await apiResponse.json();
+    } catch (error) {
+      throw new Error("A CashinPay retornou uma resposta inválida.");
+    }
+
+    // Se a primeira resposta se perdeu após a criação, consulta
+    // a mesma transaction_id para não gerar outra cobrança.
+    if (apiResponse.status === 409) {
+      const lookupController = new AbortController();
+      const lookupTimeout = setTimeout(
+        () => lookupController.abort(),
+        30000
+      );
+
+      try {
+        const lookup = await fetch(
+          `${CASHINPAY_URL}/transactions/${encodeURIComponent(transactionId)}`,
+          {
+            headers: { "Authorization": `Bearer ${apiKey}` },
+            signal: lookupController.signal
+          }
+        );
+
+        result = await lookup.json();
+
+        if (!lookup.ok) {
+          throw new Error("Não foi possível recuperar a cobrança existente.");
+        }
+      } finally {
+        clearTimeout(lookupTimeout);
+      }
+    } else if (!apiResponse.ok) {
+      const apiMessage = cleanText(
+        result?.error?.message || result?.message,
+        220
+      );
+
+      console.error(
+        "Erro CashinPay:",
+        apiResponse.status,
+        result?.error?.code || "sem código"
+      );
+
+      if (apiResponse.status === 401 || apiResponse.status === 403) {
+        return res.status(502).json({
+          sucesso: false,
+          mensagem: "A CashinPay recusou a chave ou a permissão da integração. Verifique a chave da conta principal e suas permissões."
+        });
+      }
+
+      return res.status(502).json({
+        sucesso: false,
+        mensagem: apiMessage || "A CashinPay não conseguiu criar o PIX. Tente novamente."
+      });
+    }
+
+    const data = result?.data;
+    const qrCode = data?.pix?.qrcode;
+    const copyPaste = data?.pix?.copy_paste;
+
+    if (!data || !qrCode || !copyPaste) {
+      console.error("Resposta CashinPay sem dados PIX esperados.");
+      return res.status(502).json({
+        sucesso: false,
+        mensagem: "A cobrança foi consultada, mas a CashinPay não retornou os dados do PIX esperados."
+      });
+    }
+
+    const returnedAmount = Number(data?.amount?.value);
+
+    if (
+      Number.isFinite(returnedAmount) &&
+      toCents(returnedAmount) !== toCents(order.total)
+    ) {
+      console.error("Valor retornado pela CashinPay não corresponde ao pedido.");
+      return res.status(502).json({
+        sucesso: false,
+        mensagem: "O valor retornado pela operadora não corresponde ao pedido. Não efetue o pagamento."
+      });
+    }
+
+    order.payment = {
+      transactionId,
+      qrCode,
+      copyPaste,
+      createdAt: new Date().toISOString()
+    };
+
+    order.paymentStatus = data.status || "pending";
+    order.status = data.status === "paid"
+      ? "pago"
+      : "aguardando_pagamento";
+
+    if (data.status === "paid") {
+      order.paidAt = new Date().toISOString();
+    }
+
+    console.log("PIX VIGORX criado:", order.code);
+
+    return res.status(201).json({
+      sucesso: true,
+      pagamento: {
+        status: order.paymentStatus,
+        qrCode,
+        copiaECola: copyPaste
+      }
+    });
+  } catch (error) {
+    console.error("Falha ao criar PIX:", error.name || "Erro");
+
+    return res.status(502).json({
+      sucesso: false,
+      mensagem: error.name === "AbortError"
+        ? "A solicitação à CashinPay demorou demais. Consulte o pedido antes de tentar novamente."
+        : "Não foi possível gerar o PIX agora. Tente novamente em instantes."
+    });
+  }
+});
+
+// Consultar pedido pelo código, sem expor dados pessoais
 app.get("/api/pedidos/:codigo", (req, res) => {
   const code = cleanText(req.params.codigo, 30).toUpperCase();
   const order = orders.get(code);
@@ -264,7 +587,6 @@ app.get("/api/pedidos/:codigo", (req, res) => {
     });
   }
 
-  // Não expor dados pessoais nesta consulta pública
   return res.json({
     sucesso: true,
     pedido: {
@@ -275,7 +597,8 @@ app.get("/api/pedidos/:codigo", (req, res) => {
       quantidadeItens: order.items.reduce(
         (sum, item) => sum + item.quantity, 0
       ),
-      criadoEm: order.createdAt
+      criadoEm: order.createdAt,
+      pagoEm: order.paidAt || null
     }
   });
 });
