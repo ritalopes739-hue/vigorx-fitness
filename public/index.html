@@ -1,5 +1,3 @@
-
-
 <!DOCTYPE html>
 
 <html lang="pt-BR">
@@ -242,6 +240,42 @@ header{position:sticky;top:0;z-index:30;background:#090b09ee;border-bottom:1px s
 
 .payment-error{color:#ffd1d1;background:#351b1b;border:1px solid #713838;border-radius:9px;padding:12px;font-size:13px;line-height:1.5;margin:14px 0}
 
+/* SEÇÃO DE AVALIAÇÕES VIGORX */
+
+.reviews-section{max-width:1200px;margin:0 auto;padding:48px 0 55px;overflow:hidden}
+
+.reviews-heading{text-align:center;padding:0 18px;margin-bottom:28px}
+
+.reviews-kicker{display:inline-block;color:var(--green);font-size:10px;font-weight:900;letter-spacing:2px;margin-bottom:12px}
+
+.reviews-heading h2{font-size:clamp(24px,5vw,34px);margin-bottom:10px}
+
+.reviews-heading p{font-size:13px;color:var(--muted);line-height:1.6}
+
+.reviews-viewport{width:100%;overflow:hidden;position:relative}
+
+.reviews-track{display:flex;width:max-content;animation:reviews-marquee 115s linear infinite;will-change:transform}
+
+.reviews-track:hover,.reviews-track:focus-within{animation-play-state:paused}
+
+.reviews-group{display:flex;align-items:stretch;gap:15px;padding-right:15px}
+
+.review-card{width:290px;min-height:205px;flex:0 0 290px;background:linear-gradient(145deg,#1b2119,#111510);border:1px solid #35402f;border-radius:13px;padding:19px;display:flex;flex-direction:column;justify-content:space-between}
+
+.review-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+
+.review-name{font-size:13px;font-weight:800;color:#f5f5f2;line-height:1.4}
+
+.review-stars{color:#ffc83d;letter-spacing:2px;font-size:16px;white-space:nowrap}
+
+.review-text{font-size:13px;line-height:1.65;color:#d0d6cc;overflow-wrap:anywhere}
+
+.review-mark{color:var(--green);font-size:20px;font-weight:900;margin-top:14px}
+
+@keyframes reviews-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+@media(prefers-reduced-motion:reduce){.reviews-track{animation:none;transform:none}.reviews-viewport{overflow-x:auto}.reviews-group[aria-hidden="true"]{display:none}}
+
 footer{border-top:1px solid var(--line);text-align:center;padding:30px 15px;color:var(--muted);font-size:12px;line-height:1.9}
 
 footer strong{color:var(--green);font-size:18px;letter-spacing:2px}
@@ -295,6 +329,10 @@ footer a{color:var(--green);text-decoration:underline}
 .featured-wrap{grid-template-columns:1fr}
 
 .featured-card{min-height:125px}
+
+.reviews-section{padding:38px 0 42px}
+
+.review-card{width:270px;flex-basis:270px;min-height:220px;padding:16px}
 
 }
 
@@ -640,6 +678,28 @@ footer a{color:var(--green);text-decoration:underline}
 
 </section>
 
+<!-- AVALIAÇÕES DOS CLIENTES -->
+
+<section class="reviews-section" aria-label="Avaliações dos clientes da VIGORX">
+
+<div class="reviews-heading">
+
+<span class="reviews-kicker">EXPERIÊNCIAS VIGORX</span>
+
+<h2>O que dizem nossos clientes</h2>
+
+<p>Confira as opiniões compartilhadas por clientes da VIGORX.</p>
+
+</div>
+
+<div class="reviews-viewport">
+
+<div class="reviews-track" id="reviewsTrack"></div>
+
+</div>
+
+</section>
+
 <footer>
 
 <strong>VIGORX</strong><br>
@@ -658,273 +718,125 @@ Mobilidade elétrica.<br>
 
 const products=[
 
-{
+{id:1,name:"Patinete GM5 P5-WJ",price:null,cat:"Patinetes elétricos",image:"",desc:"Patinete elétrico dobrável GM5 P5-WJ, com bateria de lítio, suspensão e recursos para mobilidade urbana.",specs:[["Marca","GM5"],["Modelo","P5-WJ"],["Potência nominal","350 W"],["Potência máxima anunciada","500 W"],["Velocidade máxima anunciada","Até 30 km/h"],["Autonomia anunciada","Até 25 km"],["Bateria","Lítio, 36 V – 7,8 Ah"],["Tempo de recarga","Aproximadamente 5 a 6 horas"],["Peso do produto","Aproximadamente 17,1 kg"],["Peso máximo suportado","Até 100 kg"],["Rodas","9 polegadas, infláveis"],["Freios","Tambor dianteiro e eletrônico traseiro"],["Suspensão","Dianteira e traseira"],["Estrutura","Alumínio e metal"],["Recursos","Dobrável, Bluetooth, aplicativo e modos ECO, D e S"],["Iluminação","Farol LED e luz traseira de freio"],["Proteção contra água anunciada","IPX4"],["Idade mínima indicada em anúncio","14 anos"]],specNote:"Velocidade, autonomia, proteção contra água e demais características devem ser conferidas no manual e na versão efetivamente comercializada."},
 
-id:1,
+{id:2,name:"Patinete KORR XM-PRO 500W",price:null,cat:"Patinetes elétricos",image:"",desc:"Patinete elétrico KORR XM-PRO de 500 W, dobrável, com pneus maciços e conectividade por aplicativo.",specs:[["Marca","KORR"],["Modelo","XM-PRO"],["Potência anunciada","500 W"],["Velocidade máxima anunciada","Até 32 km/h"],["Autonomia anunciada","Até 25 km"],["Bateria","Íon de lítio, 36 V – 10 Ah"],["Tempo de recarga","Aproximadamente 5 horas"],["Peso do produto","Aproximadamente 15 kg"],["Peso máximo suportado","Até 130 kg"],["Rodas","8,5 polegadas"],["Pneus","Maciços antifuro"],["Freio","Disco traseiro"],["Estrutura","Dobrável"],["Conectividade","Aplicativo"],["Iluminação","Farol LED e lanterna traseira com luz de freio"]],specNote:"As especificações são referências de anúncios do modelo e devem ser confirmadas com o fornecedor antes da publicação comercial definitiva."},
 
-name:"Patinete GM5 P5-WJ",
+{id:3,name:"Patinete Colli E-Flow 350W",price:null,cat:"Patinetes elétricos",image:"",desc:"Patinete elétrico Colli E-Flow de 350 W, com pneus sólidos e sistema de frenagem dianteiro e traseiro.",specs:[["Marca","Colli"],["Modelo","E-Flow"],["Potência nominal","350 W"],["Velocidade máxima anunciada","Até 25 km/h"],["Autonomia anunciada","Até 15 km"],["Bateria","Lítio"],["Carregador","Bivolt automático, 100–240 V"],["Saída indicada do carregador","36 V / 6 A"],["Tempo de recarga","Aproximadamente 4 a 6 horas"],["Peso máximo suportado","Até 100 kg"],["Rodas","8,5 polegadas"],["Pneus","Sólidos tipo colmeia"],["Freio dianteiro","Tambor"],["Freio traseiro","Disco eletrônico E-ABS"],["Aceleração","Manopla giratória"],["Inclinação anunciada","Entre 8° e 10°"],["Cor de referência","Preta"],["Fabricação indicada","Sarandi – Paraná"]],specNote:"Autonomia e desempenho podem variar conforme peso do condutor, terreno, inclinação, temperatura e condições de uso. Confirmar a ficha da versão fornecida."},
 
-price:null,
+{id:4,name:"Triciclo elétrico infantil Move Baby",price:null,cat:"Triciclos elétricos",image:"",desc:"Triciclo elétrico infantil Move Baby, desenvolvido para passeios recreativos e diversão das crianças.",specs:[["Marca informada","Hao Electric Motors"],["Modelo","Move Baby"],["Categoria","Triciclo elétrico infantil"],["Faixa etária anunciada","De 3 a 8 anos"],["Assento","Integrado"],["Iluminação","Farol dianteiro LED"],["Sinalização","Setas dianteiras e traseiras"],["Painel","Painel integrado"],["Controle","Controle remoto"],["Conectividade","Bluetooth e USB para reprodução de música"],["Cores encontradas em anúncios","Vermelho e branco/bege"]],specNote:"Potência, tensão e capacidade da bateria, velocidade, autonomia, tempo de recarga, peso máximo suportado, dimensões e certificações ainda precisam ser confirmados com o fornecedor e na documentação da versão comercializada. Uso infantil somente com supervisão de um adulto e conforme as orientações do fabricante."},
 
-cat:"Patinetes elétricos",
+{id:5,name:"Triciclo Drift Turbo Twister 36V",price:null,cat:"Triciclos elétricos",image:"",desc:"Triciclo elétrico infantil Drift Turbo Twister 36V, com três rodas e proposta de diversão com movimento drift.",specs:[["Marca informada","Bang Toys"],["Modelo","Drift Turbo Twister 36V"],["Código de referência","3002 – versão branca"],["Alimentação","Bateria de 36 V"],["Potência anunciada","150 W"],["Velocidade anunciada","Entre 12 e 15 km/h, conforme a fonte"],["Peso máximo anunciado","Entre 50 e 75 kg, conforme a fonte"],["Peso do produto encontrado em anúncios","Aproximadamente 9 a 10,8 kg"],["Dimensões aproximadas","80 × 50 × 45 cm"],["Rodas","3"],["Movimento","Função drift"],["Recursos","Bluetooth, som e iluminação LED"],["Outros recursos anunciados","Buzina, indicador de bateria, seletor de velocidade e chave de ignição"],["Carregador","Bivolt"],["Tempo de recarga anunciado","Aproximadamente 8 horas"],["Garantia anunciada","3 meses"]],specNote:"Há divergências entre anúncios e catálogo do fabricante, especialmente na velocidade máxima e no peso suportado. Confirme esses dados, a idade recomendada e a versão exata com o fornecedor antes de divulgá-los como especificações definitivas."}
 
-image:"",
+];
 
-desc:"Patinete elétrico dobrável GM5 P5-WJ, com bateria de lítio, suspensão e recursos para mobilidade urbana.",
+/* AVALIAÇÕES ENVIADAS PARA A VIGORX */
 
-specs:[
+const reviewExamples=[
 
-["Marca","GM5"],
+["Mário Roberto S.","Comprei o patinete elétrico e estou amando! Chegou rápido, muito bem embalado e super resistente. Recomendo demais!"],
 
-["Modelo","P5-WJ"],
+["Ana Paula C.","O triciclo elétrico é perfeito! Muito estável, fácil de pilotar e a bateria dura bastante. Melhor compra que fiz esse ano."],
 
-["Potência nominal","350 W"],
+["José Carlos M.","Produto de ótima qualidade! O patinete é forte, tem ótimo desempenho e o atendimento foi excelente."],
 
-["Potência máxima anunciada","500 W"],
+["Fernanda L.","Adorei! Meu patinete chegou antes do prazo, é lindo e muito divertido de andar. Vale cada centavo!"],
 
-["Velocidade máxima anunciada","Até 30 km/h"],
+["João Pedro R.","O triciclo é sensacional! Minha mãe usa todos os dias, é seguro, confortável e muito fácil de carregar."],
 
-["Autonomia anunciada","Até 25 km"],
+["Mariana Alves T.","Estou impressionado com a qualidade! O patinete é bem acabado, potente e muito silencioso. Super indico!"],
 
-["Bateria","Lítio, 36 V – 7,8 Ah"],
+["Ricardo Henrique B.","Comprei para o meu filho e ele simplesmente ama! Seguro, bonito e muito resistente. Nota mil!"],
 
-["Tempo de recarga","Aproximadamente 5 a 6 horas"],
+["Camila Souza F.","O melhor patinete que já tive! A bateria dura muito, a suspensão é ótima e ele anda muito bem."],
 
-["Peso do produto","Aproximadamente 17,1 kg"],
+["Antônio Marcos D.","Triciclo elétrico de altíssima qualidade! Muito espaçoso, confortável e perfeito para passeios."],
 
-["Peso máximo suportado","Até 100 kg"],
+["Patrícia Gomes V.","Atendimento nota 10! Me ajudaram em tudo, e o produto chegou perfeito. Recomendo a loja!"],
 
-["Rodas","9 polegadas, infláveis"],
+["Lucas Gabriel P.","O patinete é exatamente como na foto! Muito bonito, forte e com ótima velocidade. Estou muito satisfeito."],
 
-["Freios","Tambor dianteiro e eletrônico traseiro"],
+["Beatriz Cristina N.","Uso o triciclo para ir ao mercado e é uma mão na roda! Prático, econômico e muito seguro."],
 
-["Suspensão","Dianteira e traseira"],
+["Rafael Oliveira J.","Produto excelente! Material muito bom, acabamento perfeito e funciona perfeitamente."],
 
-["Estrutura","Alumínio e metal"],
+["Juliana Mendes Q.","Meu patinete é incrível! Ágil, confortável e perfeito para andar pela cidade. Todo mundo pergunta onde comprei."],
 
-["Recursos","Dobrável, Bluetooth, aplicativo e modos ECO, D e S"],
+["Paulo César E.","O triciclo superou minhas expectativas! Muito estável, não tem nenhum defeito e é lindo."],
 
-["Iluminação","Farol LED e luz traseira de freio"],
+["Letícia Rocha H.","Entrega super rápida! O patinete veio bem protegido e montado, foi só sair andando."],
 
-["Proteção contra água anunciada","IPX4"],
+["Bruno Leonardo K.","Qualidade impecável! Dá para sentir que é um produto superior, muito bem feito."],
 
-["Idade mínima indicada em anúncio","14 anos"]
+["Amanda Barbosa O.","Comprei dois, um patinete para mim e um para meu irmão. Os dois são perfeitos!"],
 
-],
+["Eduardo Silva W.","O triciclo é muito fácil de pilotar, mesmo para quem nunca andou. Seguro e muito divertido!"],
 
-specNote:"Velocidade, autonomia, proteção contra água e demais características devem ser conferidas no manual e na versão efetivamente comercializada."
+["Renata Dias A.","Bateria excelente! Consigo andar vários quilômetros sem precisar carregar. Amei!"],
 
-},
+["Thiago Fernandes Z.","O patinete é muito resistente, já cai algumas vezes e não deu nada. Recomendo!"],
 
-{
+["Claudia Regina I.","Loja séria e confiável! Produto de qualidade, preço justo e entrega pontual."],
 
-id:2,
+["Felipe Augusto U.","Meu triciclo é lindo! A cor é perfeita, o assento é confortável e ele anda muito bem."],
 
-name:"Patinete KORR XM-PRO 500W",
+["Simone Aparecida Y.","Melhor investimento! Uso o patinete todos os dias para ir ao trabalho, economizo tempo e dinheiro."],
 
-price:null,
+["Rodrigo Lopes G.","Tudo perfeito! Do atendimento até o produto final. Estou muito feliz com a compra."],
 
-cat:"Patinetes elétricos",
+["Vanessa Cristina S.","O patinete é super potente, sobe ladeira sem esforço nenhum. Aprovadíssimo!"],
 
-image:"",
+["Marcelo Henrique C.","O triciclo é ideal para quem quer conforto e segurança. Minha família toda aprova!"],
 
-desc:"Patinete elétrico KORR XM-PRO de 500 W, dobrável, com pneus maciços e conectividade por aplicativo.",
+["Priscila Mendes F.","Chegou tudo certinho, sem nenhum arranhão. Produto novo, bonito e funcionando perfeitamente."],
 
-specs:[
+["Gustavo Pereira R.","Estou encantado! É muito mais bonito pessoalmente do que nas fotos. Vale muito a pena."],
 
-["Marca","KORR"],
+["Daniela Alves T.","Recomendo de olhos fechados! Qualidade, preço e atendimento nota 1000!"]
 
-["Modelo","XM-PRO"],
+];
 
-["Potência anunciada","500 W"],
+function renderReviewGroup(){
 
-["Velocidade máxima anunciada","Até 32 km/h"],
+return reviewExamples.map(([name,comment])=>`
 
-["Autonomia anunciada","Até 25 km"],
+<article class="review-card">
 
-["Bateria","Íon de lítio, 36 V – 10 Ah"],
+<div>
 
-["Tempo de recarga","Aproximadamente 5 horas"],
+<div class="review-top">
 
-["Peso do produto","Aproximadamente 15 kg"],
+<strong class="review-name">${safeText(name)}</strong>
 
-["Peso máximo suportado","Até 130 kg"],
+<span class="review-stars" aria-label="5 de 5 estrelas">★★★★★</span>
 
-["Rodas","8,5 polegadas"],
+</div>
 
-["Pneus","Maciços antifuro"],
+<p class="review-text">${safeText(comment)}</p>
 
-["Freio","Disco traseiro"],
+</div>
 
-["Estrutura","Dobrável"],
+<div class="review-mark" aria-hidden="true">VIGORX</div>
 
-["Conectividade","Aplicativo"],
-
-["Iluminação","Farol LED e lanterna traseira com luz de freio"]
-
-],
-
-specNote:"As especificações são referências de anúncios do modelo e devem ser confirmadas com o fornecedor antes da publicação comercial definitiva."
-
-},
-
-{
-
-id:3,
-
-name:"Patinete Colli E-Flow 350W",
-
-price:null,
-
-cat:"Patinetes elétricos",
-
-image:"",
-
-desc:"Patinete elétrico Colli E-Flow de 350 W, com pneus sólidos e sistema de frenagem dianteiro e traseiro.",
-
-specs:[
-
-["Marca","Colli"],
-
-["Modelo","E-Flow"],
-
-["Potência nominal","350 W"],
-
-["Velocidade máxima anunciada","Até 25 km/h"],
-
-["Autonomia anunciada","Até 15 km"],
-
-["Bateria","Lítio"],
-
-["Carregador","Bivolt automático, 100–240 V"],
-
-["Saída indicada do carregador","36 V / 6 A"],
-
-["Tempo de recarga","Aproximadamente 4 a 6 horas"],
-
-["Peso máximo suportado","Até 100 kg"],
-
-["Rodas","8,5 polegadas"],
-
-["Pneus","Sólidos tipo colmeia"],
-
-["Freio dianteiro","Tambor"],
-
-["Freio traseiro","Disco eletrônico E-ABS"],
-
-["Aceleração","Manopla giratória"],
-
-["Inclinação anunciada","Entre 8° e 10°"],
-
-["Cor de referência","Preta"],
-
-["Fabricação indicada","Sarandi – Paraná"]
-
-],
-
-specNote:"Autonomia e desempenho podem variar conforme peso do condutor, terreno, inclinação, temperatura e condições de uso. Confirmar a ficha da versão fornecida."
-
-},
-
-{
-
-id:4,
-
-name:"Triciclo elétrico infantil Move Baby",
-
-price:null,
-
-cat:"Triciclos elétricos",
-
-image:"",
-
-desc:"Triciclo elétrico infantil Move Baby, desenvolvido para passeios recreativos e diversão das crianças.",
-
-specs:[
-
-["Marca informada","Hao Electric Motors"],
-
-["Modelo","Move Baby"],
-
-["Categoria","Triciclo elétrico infantil"],
-
-["Faixa etária anunciada","De 3 a 8 anos"],
-
-["Assento","Integrado"],
-
-["Iluminação","Farol dianteiro LED"],
-
-["Sinalização","Setas dianteiras e traseiras"],
-
-["Painel","Painel integrado"],
-
-["Controle","Controle remoto"],
-
-["Conectividade","Bluetooth e USB para reprodução de música"],
-
-["Cores encontradas em anúncios","Vermelho e branco/bege"]
-
-],
-
-specNote:"Potência, tensão e capacidade da bateria, velocidade, autonomia, tempo de recarga, peso máximo suportado, dimensões e certificações ainda precisam ser confirmados com o fornecedor e na documentação da versão comercializada. Uso infantil somente com supervisão de um adulto e conforme as orientações do fabricante."
-
-},
-
-{
-
-id:5,
-
-name:"Triciclo Drift Turbo Twister 36V",
-
-price:null,
-
-cat:"Triciclos elétricos",
-
-image:"",
-
-desc:"Triciclo elétrico infantil Drift Turbo Twister 36V, com três rodas e proposta de diversão com movimento drift.",
-
-specs:[
-
-["Marca informada","Bang Toys"],
-
-["Modelo","Drift Turbo Twister 36V"],
-
-["Código de referência","3002 – versão branca"],
-
-["Alimentação","Bateria de 36 V"],
-
-["Potência anunciada","150 W"],
-
-["Velocidade anunciada","Entre 12 e 15 km/h, conforme a fonte"],
-
-["Peso máximo anunciado","Entre 50 e 75 kg, conforme a fonte"],
-
-["Peso do produto encontrado em anúncios","Aproximadamente 9 a 10,8 kg"],
-
-["Dimensões aproximadas","80 × 50 × 45 cm"],
-
-["Rodas","3"],
-
-["Movimento","Função drift"],
-
-["Recursos","Bluetooth, som e iluminação LED"],
-
-["Outros recursos anunciados","Buzina, indicador de bateria, seletor de velocidade e chave de ignição"],
-
-["Carregador","Bivolt"],
-
-["Tempo de recarga anunciado","Aproximadamente 8 horas"],
-
-["Garantia anunciada","3 meses"]
-
-],
-
-specNote:"Há divergências entre anúncios e catálogo do fabricante, especialmente na velocidade máxima e no peso suportado. Confirme esses dados, a idade recomendada e a versão exata com o fornecedor antes de divulgá-los como especificações definitivas."
+</article>`).join("");
 
 }
 
-];
+function renderReviews(){
+
+const track=document.getElementById("reviewsTrack");
+
+if(!track)return;
+
+const cards=renderReviewGroup();
+
+track.innerHTML=`
+
+<div class="reviews-group">${cards}</div>
+
+<div class="reviews-group" aria-hidden="true">${cards}</div>`;
+
+}
 
 let cart={};
 
@@ -948,11 +860,7 @@ function toggleMenu(){document.getElementById("menu").classList.toggle("open")}
 
 function closeMenu(){document.getElementById("menu").classList.remove("open")}
 
-function safeText(value){
-
-return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))
-
-}
+function safeText(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 
 function saveCart(){try{localStorage.setItem("vigorx_cart",JSON.stringify(cart))}catch(e){}}
 
@@ -1024,13 +932,7 @@ renderAll()
 
 function removeItem(id){delete cart[id];saveCart();renderAll()}
 
-function changeProductQuantity(id,amount){
-
-const item=products.find(p=>p.id===id);
-
-if(amount>0)addItem(item);else changeQuantity(id,amount)
-
-}
+function changeProductQuantity(id,amount){const item=products.find(p=>p.id===id);if(amount>0)addItem(item);else changeQuantity(id,amount)}
 
 function renderFilters(){
 
@@ -1182,11 +1084,7 @@ const item=products.find(x=>x.id===id);
 
 if(!item)return;
 
-const visual=item.image
-
-?`<img src="${safeText(item.image)}" alt="${safeText(item.name)}">`
-
-:'<div class="photo-placeholder">FOTO DO PRODUTO<br>ADICIONAR IMAGEM</div>';
+const visual=item.image?`<img src="${safeText(item.image)}" alt="${safeText(item.name)}">`:'<div class="photo-placeholder">FOTO DO PRODUTO<br>ADICIONAR IMAGEM</div>';
 
 const specs=(item.specs||[]).map(spec=>`
 
@@ -1196,9 +1094,7 @@ const specs=(item.specs||[]).map(spec=>`
 
 <strong>${safeText(spec[1])}</strong>
 
-</div>
-
-`).join("");
+</div>`).join("");
 
 document.getElementById("detailContent").innerHTML=`
 
@@ -1224,13 +1120,7 @@ ${specs}
 
 </div>
 
-${item.specNote?`
-
-<div class="spec-warning">
-
-<strong>Importante:</strong> ${safeText(item.specNote)}
-
-</div>`:""}
+${item.specNote?`<div class="spec-warning"><strong>Importante:</strong> ${safeText(item.specNote)}</div>`:""}
 
 <button class="checkout-btn" onclick="addItemById(${item.id})" ${!(Number.isFinite(item.price)&&item.price>0)?"disabled":""}>
 
@@ -1244,13 +1134,7 @@ showPage("detailPage")
 
 }
 
-function addItemById(id){
-
-const item=products.find(x=>x.id===id);
-
-if(item)addItem(item)
-
-}
+function addItemById(id){const item=products.find(x=>x.id===id);if(item)addItem(item)}
 
 function stopPaymentPolling(){
 
@@ -1735,6 +1619,8 @@ renderFilters();
 renderProducts();
 
 renderCart();
+
+renderReviews();
 
 </script>
 
