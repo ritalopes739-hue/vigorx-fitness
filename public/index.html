@@ -328,17 +328,17 @@ footer a{color:var(--green);text-decoration:underline}
 
 <nav class="menu" id="menu">
 
-<a href="#inicio" onclick="closeMenu()">Início</a>
+<a href="#inicio" onclick="navigateMenu('inicio');return false">Início</a>
 
-<a href="#destaques" onclick="closeMenu()">Destaques</a>
+<a href="#destaques" onclick="navigateMenu('destaques');return false">Destaques</a>
 
-<a href="#produtos" onclick="closeMenu()">Todos os produtos</a>
+<a href="#produtos" onclick="navigateMenu('produtos');return false">Todos os produtos</a>
 
-<a href="#kits" onclick="closeMenu()">Kits especiais</a>
+<a href="#kits" onclick="navigateMenu('kits');return false">Kits especiais</a>
 
-<a href="#carrinho" onclick="closeMenu()">Meu carrinho</a>
+<a href="#carrinho" onclick="navigateMenu('carrinho');return false">Meu carrinho</a>
 
-<a href="#privacidade" onclick="showPrivacy()">Política de Privacidade</a>
+<a href="#privacidade" onclick="navigateMenu('privacidade');return false">Política de Privacidade</a>
 
 </nav>
 
@@ -1030,7 +1030,33 @@ window.scrollTo({top:0,behavior:"smooth"});
 
 function showPrivacy(){showPage("privacyPage")}
 
-function goToProducts(){backToStore();setTimeout(()=>document.getElementById("produtos").scrollIntoView({behavior:"smooth"}),50)}
+// Faz cada opção do menu funcionar mesmo quando o cliente está no checkout,
+
+// na tela do PIX ou nos detalhes de um produto. Não apaga o carrinho nem o pedido.
+
+function navigateMenu(destination){
+
+closeMenu();
+
+if(destination==="privacidade"){showPrivacy();return}
+
+const allowedSections=["inicio","destaques","produtos","kits","carrinho"];
+
+if(!allowedSections.includes(destination))return;
+
+backToStore();
+
+setTimeout(()=>{
+
+const section=document.getElementById(destination);
+
+if(section)section.scrollIntoView({behavior:"smooth",block:"start"});
+
+},80);
+
+}
+
+function goToProducts(){navigateMenu("produtos")}
 
 function startCheckout(){
 
