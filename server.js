@@ -8,53 +8,48 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 const CASHINPAY_URL = "https://api.cashinpaybr.com/api/v1";
 
-// Catálogo oficial de produtos
+// =====================================================
+// CONFIGURAÇÕES DA VIGORX
+// =====================================================
+
+const PROMO_DURATION_MS = 10 * 60 * 1000;
+const PROMO_DISCOUNT_CENTS = 19999;
+const PROMO_PRODUCT_ID = 3;
+
+const PROMO_COOKIE_NAME = "vigorx_promo";
+const PROMO_COOKIE_MAX_AGE = 30 * 24 * 60 * 60 * 1000;
+
+// Utilize um segredo estável em produção.
+// A chave da CashinPay ou do webhook serve como alternativa.
+const PROMO_SECRET =
+  process.env.PROMO_SESSION_SECRET ||
+  process.env.CASHINPAY_API_KEY ||
+  process.env.CASHINPAY_WEBHOOK_SECRET ||
+  "VIGORX-PROMO-SECRET-TROCAR-EM-PRODUCAO-2026";
+
+// Catálogo oficial atualizado: somente os cinco produtos da loja.
 const products = [
-  [1, "Creatina Monohidratada 100g", 39.90],
-  [2, "Whey Protein Sachê", 14.90],
-  [3, "Barra de Proteína", 9.90],
-  [4, "Cápsulas de Cafeína", 34.90],
-  [5, "Multivitamínico", 39.90],
-  [6, "Beta-Alanina 100g", 59.90],
-  [7, "Sachês de Eletrólitos", 24.90],
-  [8, "Pasta de Amendoim 500g", 29.90],
-  [9, "Shaker 600ml", 24.90],
-  [10, "Squeeze 700ml", 29.90],
-  [11, "Garrafa 2,2 Litros", 69.90],
-  [12, "Toalha Fitness", 24.90],
-  [13, "Luvas de Academia", 34.90],
-  [14, "Straps de Musculação", 39.90],
-  [15, "Munhequeiras", 24.90],
-  [16, "Hand Grip Ajustável", 24.90],
-  [17, "Cinturão de Musculação", 79.90],
-  [18, "Joelheiras de Suporte", 39.90],
-  [19, "Caneleiras com Peso", 69.90],
-  [20, "Kit Mini Bands", 29.90],
-  [21, "Kit Faixas Elásticas", 39.90],
-  [22, "Corda de Pular", 29.90],
-  [23, "Roda Abdominal", 49.90],
-  [24, "Tapete de Yoga", 79.90],
-  [25, "Pochete Esportiva", 29.90],
-  [26, "Braçadeira para Celular", 39.90],
-  [27, "Rolo de Liberação", 69.90],
-  [28, "Bola de Massagem", 19.90],
-  [29, "Fita Métrica Corporal", 14.90],
-  [30, "Organizador de Cápsulas", 14.90]
+  [1, "Patinete GM5 P5-WJ", 1199.90],
+  [2, "Patinete KORR XM-PRO 500W", 1199.90],
+  [3, "Patinete Colli E-Flow 350W", 1999.92],
+  [4, "Triciclo elétrico infantil Move Baby", 699.00],
+  [5, "Triciclo Drift Turbo Twister 36V", 919.92]
 ];
 
-const kits = [
-  [101, "VIGORX Iniciante", 104.90],
-  [102, "VIGORX Força", 154.90],
-  [103, "VIGORX Home", 184.90],
-  [104, "VIGORX Cardio", 104.90],
-  [105, "VIGORX Hidratação", 114.90],
-  [106, "VIGORX Recovery", 144.90],
-  [107, "VIGORX Nutrição", 89.90]
-];
+const catalog = new Map(
+  products.map(([id, name, price]) => [
+    id,
+    { id, name, price }
+  ])
+);
 
-// Armazenamento temporário em memória
+// Armazenamento temporário em memória.
 const orders = new Map();
 const processedWebhookEvents = new Set();
+
+// =====================================================
+// FUNÇÕES AUXILIARES
+// =====================================================
 
 function cleanText(value, maxLength = 120) {
   if (typeof value !== "string") return "";
@@ -78,6 +73,10 @@ function toCents(value) {
   return Math.round(Number(value) * 100);
 }
 
+function moneyFromCents(cents) {
+  return cents / 100;
+}
+
 function safeEqualHex(a, b) {
   if (
     typeof a !== "string" ||
@@ -95,7 +94,143 @@ function safeEqualHex(a, b) {
     crypto.timingSafeEqual(bufferA, bufferB);
 }
 
-// Webhook: recebe o corpo original antes do express.json()
+// =====================================================
+// PROMOÇÃO POR VISITANTE — COOKIE ASSINADO
+// =====================================================
+
+function signPromoPayload(payload) {
+  return crypto
+    .createHmac("sha256", PROMO_SECRET)
+    .update(payload)
+    .digest("hex");
+}
+
+function readCookie(req, name) {
+  const cookieHeader = req.headers.cookie || "";
+
+  const cookies = cookieHeader.split(";");
+
+  for (const cookie of cookies) {
+    const separator = cookie.indexOf("=");
+
+    if (separator === -1) continue;
+
+    const key = cookie.slice(0, separator).trim();
+    const value = cookie.slice(separator + 1).trim();
+
+    if (key === name) {
+      return decodeURIComponent(value);
+    }
+  }
+
+  return null;
+}
+
+function createPromoCookie(res) {
+  const now = Date.now();
+
+  const session = {
+    startedAt: now,
+    expiresAt: now + PROMO_DURATION_MS,
+    nonce: crypto.randomBytes(16).toString("hex")
+  };
+
+  const payload = Buffer
+    .from(JSON.stringify(session))
+    .toString("base64url");
+
+  const signature = signPromoPayload(payload);
+
+  const cookieValue = `${payload}.${signature}`;
+
+  const secure = process.env.NODE_ENV === "production"
+    ? "; Secure"
+    : "";
+
+  res.append(
+    "Set-Cookie",
+    `${PROMO_COOKIE_NAME}=${encodeURIComponent(cookieValue)}; Max-Age=${Math.floor(PROMO_COOKIE_MAX_AGE / 1000)}; Path=/; HttpOnly; SameSite=Lax${secure}`
+  );
+
+  return session;
+}
+
+function getPromoSession(req, res) {
+  const cookieValue = readCookie(req, PROMO_COOKIE_NAME);
+
+  if (cookieValue) {
+    const parts = cookieValue.split(".");
+
+    if (parts.length === 2) {
+      const [payload, signature] = parts;
+      const expectedSignature = signPromoPayload(payload);
+
+      const validSignature = safeEqualHex(
+        signature,
+        expectedSignature
+      );
+
+      if (validSignature) {
+        try {
+          const session = JSON.parse(
+            Buffer.from(payload, "base64url").toString("utf8")
+          );
+
+          const validSession =
+            Number.isSafeInteger(session.startedAt) &&
+            Number.isSafeInteger(session.expiresAt) &&
+            typeof session.nonce === "string" &&
+            session.expiresAt - session.startedAt === PROMO_DURATION_MS &&
+            session.startedAt <= Date.now() + 60000;
+
+          if (validSession) {
+            return session;
+          }
+        } catch (error) {
+          // Cookie inválido: será substituído por uma nova sessão.
+        }
+      }
+    }
+  }
+
+  return createPromoCookie(res);
+}
+
+function getPromoStatus(session) {
+  const now = Date.now();
+  const active = now < session.expiresAt;
+
+  return {
+    active,
+    startedAt: session.startedAt,
+    expiresAt: session.expiresAt,
+    serverTime: now,
+    remainingMs: active
+      ? Math.max(0, session.expiresAt - now)
+      : 0,
+    discountCents: PROMO_DISCOUNT_CENTS,
+    productId: PROMO_PRODUCT_ID
+  };
+}
+
+// Consultar ou iniciar o prazo promocional do visitante.
+app.get("/api/promocao", (req, res) => {
+  const session = getPromoSession(req, res);
+  const promo = getPromoStatus(session);
+
+  res.set("Cache-Control", "no-store");
+
+  return res.json({
+    sucesso: true,
+    promocao: promo
+  });
+});
+
+// =====================================================
+// WEBHOOK CASHINPAY
+// Recebe o corpo original antes do express.json().
+// =====================================================
+
 app.post(
   "/api/cashinpay/webhook",
   express.raw({ type: "application/json", limit: "100kb" }),
@@ -154,7 +289,10 @@ app.post(
     ].join(":");
 
     if (processedWebhookEvents.has(eventKey)) {
-      return res.status(200).json({ received: true, duplicate: true });
+      return res.status(200).json({
+        received: true,
+        duplicate: true
+      });
     }
 
     if (eventName === "transaction.paid") {
@@ -165,7 +303,11 @@ app.post(
         !Number.isSafeInteger(receivedCents) ||
         receivedCents !== expectedCents
       ) {
-        console.error("Valor do webhook não corresponde ao pedido:", transactionId);
+        console.error(
+          "Valor do webhook não corresponde ao pedido:",
+          transactionId
+        );
+
         return res.status(400).json({ received: false });
       }
 
@@ -191,7 +333,10 @@ app.post(
       }
 
     } else {
-      return res.status(200).json({ received: true, ignored: true });
+      return res.status(200).json({
+        received: true,
+        ignored: true
+      });
     }
 
     processedWebhookEvents.add(eventKey);
@@ -200,15 +345,21 @@ app.post(
   }
 );
 
-// JSON normal para as demais rotas
+// =====================================================
+// MIDDLEWARES
+// =====================================================
+
 app.use(express.json({ limit: "30kb" }));
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, "public")));
 
-// Status do servidor
+// =====================================================
+// STATUS DO SERVIDOR
+// =====================================================
+
 app.get("/api/status", (req, res) => {
   res.json({
-    loja: "VIGORX Fitness",
+    loja: "VIGORX Mobilidade Elétrica",
     status: "online",
     mensagem: "Servidor funcionando corretamente!",
     sistemaPedidos: "ativo",
@@ -218,11 +369,16 @@ app.get("/api/status", (req, res) => {
     webhook: process.env.CASHINPAY_WEBHOOK_SECRET
       ? "segredo_configurado"
       : "aguardando_configuracao",
+    promocao: "10_minutos_por_visitante",
     armazenamento: "temporario_em_memoria"
   });
 });
 
-// Receber e registrar pedido
+// =====================================================
+// REGISTRAR PEDIDO
+// O servidor calcula todos os preços.
+// =====================================================
+
 app.post("/api/pedidos", (req, res) => {
   try {
     const customer = req.body?.customer;
@@ -262,23 +418,22 @@ app.post("/api/pedidos", (req, res) => {
       });
     }
 
-    if (!Array.isArray(items) || items.length === 0 || items.length > 37) {
+    if (!Array.isArray(items) || items.length === 0 || items.length > 5) {
       return res.status(400).json({
         sucesso: false,
         mensagem: "O carrinho está vazio ou contém itens inválidos."
       });
     }
 
-    const catalog = new Map(
-      [...products, ...kits].map(([id, itemName, price]) => [
-        id,
-        { id, name: itemName, price }
-      ])
-    );
+    // O cookie é verificado pelo servidor.
+    const promoSession = getPromoSession(req, res);
+    const promo = getPromoStatus(promoSession);
 
     const orderItems = [];
     const usedIds = new Set();
-    let totalCents = 0;
+
+    let subtotalCents = 0;
+    let discountCents = 0;
 
     for (const entry of items) {
       const id = Number(entry?.id);
@@ -299,38 +454,77 @@ app.post("/api/pedidos", (req, res) => {
       }
 
       usedIds.add(id);
-      const unitCents = toCents(product.price);
-      const subtotalCents = unitCents * qty;
 
-      if (!Number.isSafeInteger(subtotalCents)) {
+      const originalUnitCents = toCents(product.price);
+
+      const itemDiscountCents =
+        id === PROMO_PRODUCT_ID && promo.active
+          ? PROMO_DISCOUNT_CENTS * qty
+          : 0;
+
+      const finalUnitCents =
+        id === PROMO_PRODUCT_ID && promo.active
+          ? originalUnitCents - PROMO_DISCOUNT_CENTS
+          : originalUnitCents;
+
+      const itemSubtotalCents = originalUnitCents * qty;
+      const finalSubtotalCents = finalUnitCents * qty;
+
+      if (
+        !Number.isSafeInteger(itemSubtotalCents) ||
+        !Number.isSafeInteger(finalSubtotalCents) ||
+        !Number.isSafeInteger(itemDiscountCents)
+      ) {
         return res.status(400).json({
           sucesso: false,
           mensagem: "Quantidade inválida."
         });
       }
 
-      totalCents += subtotalCents;
-
-      if (!Number.isSafeInteger(totalCents)) {
-        return res.status(400).json({
-          sucesso: false,
-          mensagem: "Valor total inválido."
-        });
-      }
+      subtotalCents += itemSubtotalCents;
+      discountCents += itemDiscountCents;
 
       orderItems.push({
         id,
         name: product.name,
         quantity: qty,
-        unitPrice: unitCents / 100,
-        subtotal: subtotalCents / 100
+        originalUnitPrice: moneyFromCents(originalUnitCents),
+        unitPrice: moneyFromCents(finalUnitCents),
+        originalSubtotal: moneyFromCents(itemSubtotalCents),
+        discount: moneyFromCents(itemDiscountCents),
+        subtotal: moneyFromCents(finalSubtotalCents)
       });
     }
 
-    if (totalCents < 500 || totalCents > 1000000) {
+    const totalCents = subtotalCents - discountCents;
+
+    if (
+      !Number.isSafeInteger(totalCents) ||
+      totalCents < 500 ||
+      totalCents > 1000000
+    ) {
       return res.status(400).json({
         sucesso: false,
         mensagem: "O PIX deve ter valor entre R$ 5,00 e R$ 10.000,00."
+      });
+    }
+
+    // Se o navegador informou que ainda estava na promoção,
+    // mas o prazo expirou antes de registrar o pedido,
+    // o servidor não cria o pedido com um preço inesperado.
+    const promoExpected = req.body?.promoExpected === true;
+
+    if (promoExpected && !promo.active) {
+      return res.status(409).json({
+        sucesso: false,
+        promocaoExpirada: true,
+        mensagem: "O prazo da promoção terminou. O desconto foi retirado. Confira o novo valor antes de confirmar seu pedido.",
+        promocao: promo,
+        resumo: {
+          subtotal: moneyFromCents(subtotalCents),
+          desconto: moneyFromCents(discountCents),
+          total: moneyFromCents(totalCents)
+        }
       });
     }
 
@@ -354,14 +548,31 @@ app.post("/api/pedidos", (req, res) => {
         reference
       },
       items: orderItems,
-      total: totalCents / 100,
+      subtotal: moneyFromCents(subtotalCents),
+      discount: moneyFromCents(discountCents),
+      total: moneyFromCents(totalCents),
+      promotion: {
+        applied: discountCents > 0,
+        productId: PROMO_PRODUCT_ID,
+        discountPerUnit: moneyFromCents(PROMO_DISCOUNT_CENTS),
+        expiresAt: promo.expiresAt
+      },
       createdAt: new Date().toISOString(),
       payment: null
     };
 
     orders.set(code, order);
 
-    console.log("Novo pedido VIGORX:", code, order.total);
+    console.log(
+      "Novo pedido VIGORX:",
+      code,
+      "Subtotal:",
+      order.subtotal,
+      "Desconto:",
+      order.discount,
+      "Total:",
+      order.total
+    );
 
     return res.status(201).json({
       sucesso: true,
@@ -369,7 +580,10 @@ app.post("/api/pedidos", (req, res) => {
       pedido: {
         codigo: order.code,
         status: order.status,
+        subtotal: order.subtotal,
+        desconto: order.discount,
         total: order.total,
+        promocaoAplicada: order.promotion.applied,
         criadoEm: order.createdAt
       }
     });
@@ -384,7 +598,10 @@ app.post("/api/pedidos", (req, res) => {
   }
 });
 
-// Criar ou recuperar cobrança PIX de um pedido
+// =====================================================
+// CRIAR OU RECUPERAR COBRANÇA PIX
+// =====================================================
+
 app.post("/api/pedidos/:codigo/pagamento", async (req, res) => {
   const code = cleanText(req.params.codigo, 30).toUpperCase();
   const order = orders.get(code);
@@ -409,7 +626,8 @@ app.post("/api/pedidos/:codigo/pagamento", async (req, res) => {
       pagamento: {
         status: order.paymentStatus,
         qrCode: order.payment.qrCode,
-        copiaECola: order.payment.copyPaste
+        copiaECola: order.payment.copyPaste,
+        amount: order.total
       }
     });
   }
@@ -510,7 +728,8 @@ app.post("/api/pedidos/:codigo/pagamento", async (req, res) => {
 
       return res.status(502).json({
         sucesso: false,
-        mensagem: apiMessage || "A CashinPay não conseguiu criar o PIX. Tente novamente."
+        mensagem: apiMessage ||
+          "A CashinPay não conseguiu criar o PIX. Tente novamente."
       });
     }
 
@@ -533,7 +752,9 @@ app.post("/api/pedidos/:codigo/pagamento", async (req, res) => {
       Number.isFinite(returnedAmount) &&
       toCents(returnedAmount) !== toCents(order.total)
     ) {
-      console.error("Valor retornado pela CashinPay não corresponde ao pedido.");
+      console.error(
+        "Valor retornado pela CashinPay não corresponde ao pedido."
+      );
 
       return res.status(502).json({
         sucesso: false,
@@ -558,14 +779,15 @@ app.post("/api/pedidos/:codigo/pagamento", async (req, res) => {
       order.paidAt = new Date().toISOString();
     }
 
-    console.log("PIX VIGORX criado:", order.code);
+    console.log("PIX VIGORX criado:", order.code, order.total);
 
     return res.status(201).json({
       sucesso: true,
       pagamento: {
         status: order.paymentStatus,
         qrCode,
-        copiaECola: copyPaste
+        copiaECola: copyPaste,
+        amount: order.total
       }
     });
 
@@ -581,8 +803,10 @@ app.post("/api/pedidos/:codigo/pagamento", async (req, res) => {
   }
 });
 
-// NOVA ROTA: gerar e entregar a imagem PNG do QR Code
-// Não cria cobrança e não chama a CashinPay.
+// =====================================================
+// IMAGEM PNG DO QR CODE
+// =====================================================
+
 app.get("/api/pedidos/:codigo/qr", async (req, res) => {
   const code = cleanText(req.params.codigo, 30).toUpperCase();
   const order = orders.get(code);
@@ -633,7 +857,10 @@ app.get("/api/pedidos/:codigo/qr", async (req, res) => {
   }
 });
 
-// Consultar pedido pelo código, sem expor dados pessoais
+// =====================================================
+// CONSULTAR PEDIDO
+// =====================================================
+
 app.get("/api/pedidos/:codigo", (req, res) => {
   const code = cleanText(req.params.codigo, 30).toUpperCase();
   const order = orders.get(code);
@@ -651,9 +878,13 @@ app.get("/api/pedidos/:codigo", (req, res) => {
       codigo: order.code,
       status: order.status,
       paymentStatus: order.paymentStatus,
+      subtotal: order.subtotal,
+      desconto: order.discount,
       total: order.total,
+      promocaoAplicada: order.promotion.applied,
       quantidadeItens: order.items.reduce(
-        (sum, item) => sum + item.quantity, 0
+        (sum, item) => sum + item.quantity,
+        0
       ),
       criadoEm: order.createdAt,
       pagoEm: order.paidAt || null
@@ -661,12 +892,18 @@ app.get("/api/pedidos/:codigo", (req, res) => {
   });
 });
 
-// Página principal
+// =====================================================
+// PÁGINA PRINCIPAL
+// =====================================================
+
 app.get("/", (req, res) => {
   res.sendFile(path.join(__dirname, "public", "index.html"));
 });
 
-// Inicialização
+// =====================================================
+// INICIALIZAÇÃO
+// =====================================================
+
 app.listen(PORT, "0.0.0.0", () => {
   console.log(`VIGORX funcionando na porta ${PORT}`);
 });
