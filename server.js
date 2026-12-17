@@ -2,6 +2,7 @@
 const express = require("express");
 const path = require("path");
 const crypto = require("crypto");
+const QRCode = require("qrcode");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -51,8 +52,7 @@ const kits = [
   [107, "VIGORX Nutrição", 89.90]
 ];
 
-// Armazenamento temporário: os registros podem ser perdidos
-// se o processo do Render reiniciar ou for implantado novamente.
+// Armazenamento temporário em memória
 const orders = new Map();
 const processedWebhookEvents = new Set();
 
@@ -95,8 +95,7 @@ function safeEqualHex(a, b) {
     crypto.timingSafeEqual(bufferA, bufferB);
 }
 
-// O webhook precisa receber o corpo original.
-// Esta rota deve ficar ANTES do express.json().
+// Webhook: recebe o corpo original antes do express.json()
 app.post(
   "/api/cashinpay/webhook",
   express.raw({ type: "application/json", limit: "100kb" }),
@@ -138,18 +137,15 @@ app.post(
       return res.status(400).json({ received: false });
     }
 
-    // O ID da transação é o transaction_id enviado à CashinPay.
     const order = [...orders.values()].find(
       item => item.payment?.transactionId === transactionId
     );
 
     if (!order) {
       console.warn("Webhook sem pedido correspondente:", transactionId);
-      // Não confirmar um evento que não conseguimos relacionar.
       return res.status(404).json({ received: false });
     }
 
-    // Evita processar repetidamente o mesmo evento.
     const eventKey = [
       event?.webhook_id || "sem-id",
       eventName,
@@ -195,7 +191,6 @@ app.post(
       }
 
     } else {
-      // Evento válido, mas não utilizado por esta loja.
       return res.status(200).json({ received: true, ignored: true });
     }
 
@@ -217,8 +212,12 @@ app.get("/api/status", (req, res) => {
     status: "online",
     mensagem: "Servidor funcionando corretamente!",
     sistemaPedidos: "ativo",
-    pagamentos: process.env.CASHINPAY_API_KEY ? "chave_configurada" : "chave_ausente",
-    webhook: process.env.CASHINPAY_WEBHOOK_SECRET ? "segredo_configurado" : "aguardando_configuracao",
+    pagamentos: process.env.CASHINPAY_API_KEY
+      ? "chave_configurada"
+      : "chave_ausente",
+    webhook: process.env.CASHINPAY_WEBHOOK_SECRET
+      ? "segredo_configurado"
+      : "aguardando_configuracao",
     armazenamento: "temporario_em_memoria"
   });
 });
@@ -404,7 +403,6 @@ app.post("/api/pedidos/:codigo/pagamento", async (req, res) => {
     });
   }
 
-  // Se a cobrança já foi criada, devolve os mesmos dados.
   if (order.payment?.copyPaste && order.payment?.qrCode) {
     return res.json({
       sucesso: true,
@@ -465,8 +463,6 @@ app.post("/api/pedidos/:codigo/pagamento", async (req, res) => {
       throw new Error("A CashinPay retornou uma resposta inválida.");
     }
 
-    // Se a primeira resposta se perdeu após a criação, consulta
-    // a mesma transaction_id para não gerar outra cobrança.
     if (apiResponse.status === 409) {
       const lookupController = new AbortController();
       const lookupTimeout = setTimeout(
@@ -581,6 +577,58 @@ app.post("/api/pedidos/:codigo/pagamento", async (req, res) => {
       mensagem: error.name === "AbortError"
         ? "A solicitação à CashinPay demorou demais. Consulte o pedido antes de tentar novamente."
         : "Não foi possível gerar o PIX agora. Tente novamente em instantes."
+    });
+  }
+});
+
+// NOVA ROTA: gerar e entregar a imagem PNG do QR Code
+// Não cria cobrança e não chama a CashinPay.
+app.get("/api/pedidos/:codigo/qr", async (req, res) => {
+  const code = cleanText(req.params.codigo, 30).toUpperCase();
+  const order = orders.get(code);
+
+  if (!order) {
+    return res.status(404).json({
+      sucesso: false,
+      mensagem: "Pedido não encontrado ou indisponível."
+    });
+  }
+
+  const pixPayload = order.payment?.qrCode || order.payment?.copyPaste;
+
+  if (!pixPayload) {
+    return res.status(404).json({
+      sucesso: false,
+      mensagem: "O QR Code ainda não está disponível para este pedido."
+    });
+  }
+
+  try {
+    const imageBuffer = await QRCode.toBuffer(pixPayload, {
+      type: "png",
+      width: 300,
+      margin: 3,
+      errorCorrectionLevel: "M",
+      color: {
+        dark: "#000000",
+        light: "#FFFFFF"
+      }
+    });
+
+    res.set({
+      "Content-Type": "image/png",
+      "Cache-Control": "no-store, no-cache, must-revalidate, private",
+      "X-Content-Type-Options": "nosniff"
+    });
+
+    return res.status(200).send(imageBuffer);
+
+  } catch (error) {
+    console.error("Erro ao gerar imagem do QR Code:", error.message);
+
+    return res.status(500).json({
+      sucesso: false,
+      mensagem: "Não foi possível gerar a imagem do QR Code."
     });
   }
 });
