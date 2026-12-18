@@ -802,23 +802,13 @@ id:4,
 
 name:"Triciclo elétrico infantil Move Baby",
 
-price:899.90,
+price:699.90,
 
 cat:"Triciclos elétricos infantis",
 
 image:"/imagens/move-baby-1.png.PNG",
 
-images:[
-
-"/imagens/move-baby-1.png.PNG",
-
-"/imagens/move-baby-2.png.PNG",
-
-"/imagens/move-baby-3.png.PNG",
-
-"/imagens/move-baby-4.png.PNG"
-
-],
+images:["/imagens/move-baby-1.png.PNG","/imagens/move-baby-2.png.PNG","/imagens/move-baby-3.png.PNG","/imagens/move-baby-4.png.PNG"],
 
 desc:"Triciclo elétrico infantil Move Baby. Modelo infantil de passeio e diversão."
 
@@ -836,17 +826,7 @@ cat:"Triciclos elétricos infantis",
 
 image:"/imagens/drift-turbo-twister-36v-1.png.PNG",
 
-images:[
-
-"/imagens/drift-turbo-twister-36v-1.png.PNG",
-
-"/imagens/drift-turbo-twister-36v-2.png.PNG",
-
-"/imagens/drift-turbo-twister-36v-3.png.PNG",
-
-"/imagens/drift-turbo-twister-36v-4.png.PNG"
-
-],
+images:["/imagens/drift-turbo-twister-36v-1.png.PNG","/imagens/drift-turbo-twister-36v-2.png.PNG","/imagens/drift-turbo-twister-36v-3.png.PNG","/imagens/drift-turbo-twister-36v-4.png.PNG"],
 
 desc:"Triciclo elétrico infantil Drift Turbo Twister 36V, da Bang Toys. Bateria de 36V; motor de 150W; velocidade informada entre 12 e 15 km/h; recarga aproximada de 8 horas. Possui três rodas, função drift, Bluetooth, som, iluminação LED, buzina, indicador de bateria, seletor de velocidade e chave de ignição. Autonomia, faixa etária e peso máximo exato: confirmar com o fabricante. Carregador bivolt."
 
@@ -918,7 +898,7 @@ const reviews=[
 
 ];
 
-let cart={},activeCategory="Todos",promoActive=false,promoRemainingMs=0,promoProductIds=[1,2,3],promoTickTimer=null;
+let cart={},activeCategory="Todos",promoActive=false,promoRemainingMs=0,promoProductIds=[1,2,3],promoDiscountCents=19999,promoTickTimer=null;
 
 let customerData={},pendingOrderCode=null,currentPixCode="",paymentPollTimer=null,paymentCheckRunning=false;
 
@@ -928,7 +908,7 @@ const escapeHtml=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;"
 
 function effectivePrice(item){
 
-return item&&promoActive&&promoProductIds.includes(item.id)?1000:item.price;
+return item&&promoActive&&promoProductIds.includes(Number(item.id))?1000:item.price;
 
 }
 
@@ -1028,15 +1008,19 @@ if(!response.ok)throw new Error("Promoção indisponível");
 
 const data=await response.json();
 
-promoActive=Boolean(data.active);
+const promo=data.promocao||data;
 
-promoProductIds=Array.isArray(data.productIds)?data.productIds.map(Number):[1,2,3];
+promoActive=Boolean(promo.active);
 
-promoRemainingMs=Math.max(0,Number(data.remainingMs)||0);
+promoProductIds=Array.isArray(promo.productIds)?promo.productIds.map(Number):[1,2,3];
 
-if(!promoRemainingMs&&data.expiresAt&&data.serverTime){
+promoDiscountCents=Number(promo.discountCents)||19999;
 
-promoRemainingMs=Math.max(0,new Date(data.expiresAt).getTime()-new Date(data.serverTime).getTime());
+promoRemainingMs=Math.max(0,Number(promo.remainingMs)||0);
+
+if(!promoRemainingMs&&promo.expiresAt&&promo.serverTime){
+
+promoRemainingMs=Math.max(0,new Date(promo.expiresAt).getTime()-new Date(promo.serverTime).getTime());
 
 }
 
@@ -1456,7 +1440,15 @@ button.textContent="REGISTRANDO PEDIDO...";
 
 try{
 
-const items=Object.values(cart).map(item=>({id:item.id,quantity:item.qty}));
+const items=Object.values(cart).map(item=>({
+
+id:item.id,
+
+qty:item.qty
+
+}));
+
+const promoExpected=promoActive&&items.some(item=>promoProductIds.includes(Number(item.id)));
 
 const response=await fetch("/api/pedidos",{
 
@@ -1466,19 +1458,67 @@ headers:{"Content-Type":"application/json"},
 
 credentials:"same-origin",
 
-body:JSON.stringify({customer:customerData,items})
+body:JSON.stringify({
+
+customer:customerData,
+
+items,
+
+promoExpected
+
+})
 
 });
 
 const data=await response.json();
 
-if(!response.ok)throw new Error(data.message||data.error||"Não foi possível registrar o pedido.");
+if(!response.ok){
 
-pendingOrderCode=data.orderCode||data.orderId||data.id||null;
+throw new Error(data.message||data.error||data.erro||"Não foi possível registrar o pedido.");
 
-showPayment(data);
+}
+
+pendingOrderCode=data.orderCode||data.orderId||data.id||data.pedido?.codigo;
+
+if(!pendingOrderCode){
+
+throw new Error("O servidor não retornou o código do pedido.");
+
+}
+
+button.textContent="GERANDO PIX...";
+
+const paymentResponse=await fetch(`/api/pedidos/${encodeURIComponent(pendingOrderCode)}/pagamento`,{
+
+method:"POST",
+
+headers:{"Content-Type":"application/json"},
+
+credentials:"same-origin"
+
+});
+
+const paymentData=await paymentResponse.json();
+
+if(!paymentResponse.ok||!paymentData.pagamento){
+
+throw new Error(paymentData.message||paymentData.error||paymentData.erro||"O pedido foi registrado, mas não foi possível gerar o PIX. Tente novamente.");
+
+}
+
+showPayment({
+
+orderCode:pendingOrderCode,
+
+total:data.total??data.pedido?.total??cartTotal(),
+
+pagamento:paymentData.pagamento
+
+});
 
 }catch(error){
+
+console.error("Erro ao finalizar pedido:",error);
 
 alert(error.message||"Erro ao registrar pedido.");
 
@@ -1502,35 +1542,31 @@ document.getElementById("paymentTitle").textContent="Pague com PIX";
 
 document.getElementById("paymentIntro").textContent="Escaneie o QR Code pelo aplicativo do seu banco ou copie o código PIX.";
 
-document.getElementById("paymentOrderInfo").textContent=`Pedido ${pendingOrderCode||""} · Total ${money(data.total??cartTotal())}`;
+document.getElementById("paymentOrderInfo").textContent=`Pedido ${pendingOrderCode||data.orderCode||""} · Total ${money(data.total??cartTotal())}`;
 
-const pix=data.pix||data.payment||data;
+const payment=data.pagamento||{};
 
-const code=pix.copyPaste||pix.copy_paste||pix.pixCopiaECola||pix.qrCodeText||pix.qr_code_text||pix.payload||"";
+currentPixCode=payment.copiaECola||"";
 
-const image=pix.qrCodeImage||pix.qr_code_image||pix.qrCodeBase64||pix.qr_code_base64||pix.qrCode||pix.qr_code||"";
-
-currentPixCode=code;
-
-document.getElementById("pixCopyPaste").value=code;
+document.getElementById("pixCopyPaste").value=currentPixCode;
 
 const qr=document.getElementById("pixQrImage");
 
-if(image){
+if(pendingOrderCode){
 
-qr.src=String(image).startsWith("data:")?image:`data:image/png;base64,${image}`;
+qr.src=`/api/pedidos/${encodeURIComponent(pendingOrderCode)}/qr`;
 
-}else if(code){
-
-qr.src=`https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(code)}`;
+qr.style.display="block";
 
 }else{
 
 qr.removeAttribute("src");
 
+qr.style.display="none";
+
 }
 
-document.getElementById("pixArea").classList.toggle("hidden",!code&&!image);
+document.getElementById("pixArea").classList.toggle("hidden",!currentPixCode&&!pendingOrderCode);
 
 startPaymentPolling();
 
@@ -1584,13 +1620,21 @@ paymentCheckRunning=true;
 
 try{
 
-const response=await fetch(`/api/pedidos/${encodeURIComponent(pendingOrderCode)}`,{cache:"no-store",credentials:"same-origin"});
+const response=await fetch(`/api/pedidos/${encodeURIComponent(pendingOrderCode)}`,{
+
+cache:"no-store",
+
+credentials:"same-origin"
+
+});
 
 if(!response.ok)return;
 
 const data=await response.json();
 
-const status=String(data.status||data.paymentStatus||"").toLowerCase();
+const order=data.pedido||data;
+
+const status=String(order.paymentStatus||order.status||"").toLowerCase();
 
 if(["paid","approved","pago","aprovado","confirmed","confirmado"].includes(status)){
 
@@ -1605,6 +1649,8 @@ document.getElementById("paymentIntro").textContent="Seu pagamento PIX foi receb
 document.getElementById("paymentStatusText").textContent="Pagamento aprovado.";
 
 document.getElementById("paymentWaitingMessage").classList.add("hidden");
+
+document.getElementById("pixArea").classList.add("hidden");
 
 }else{
 
