@@ -1,3 +1,4 @@
+
 const express = require("express");
 const path = require("path");
 const crypto = require("crypto");
@@ -29,7 +30,7 @@ const products = [
   [1, "Patinete GM5 P5-WJ", 1199.99],
   [2, "Patinete KORR XM-PRO 500W", 1199.99],
   [3, "Patinete Colli E-Flow 350W", 1199.99],
-  [4, "Triciclo elétrico infantil Move Baby", 699.00],
+  [4, "Triciclo elétrico infantil Move Baby", 699.90],
   [5, "Triciclo Drift Turbo Twister 36V", 919.92]
 ];
 
